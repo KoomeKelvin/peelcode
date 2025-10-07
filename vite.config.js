@@ -3,11 +3,13 @@ import { defineConfig } from 'vite';
 import { resolve } from 'path';
 
 export default defineConfig({
-  root: '.', // project root (peelcode)
+  root: '.', // project root is peelcode
   resolve: {
     alias: {
-      // Explicitly tell Vite where to find codeshoot CSS
+      // Fix CSS path for codeshoot
       'codeshoot/dist/style.css': resolve(__dirname, 'node_modules/codeshoot/dist/style.css'),
+      // Force Vite to resolve 'codeshoot' to its JS file
+      codeshoot: resolve(__dirname, 'node_modules/codeshoot/dist/codeshoot.js'),
     },
   },
   build: {
