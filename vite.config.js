@@ -1,17 +1,21 @@
+// vite.config.js
 import { defineConfig } from 'vite';
-import { resolve } from 'path';
+import { fileURLToPath } from 'url';
+import { dirname, resolve } from 'path';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
 
 export default defineConfig({
   build: {
     rollupOptions: {
-      // You can build multiple entry points (closure, patterns, etc.)
       input: {
-        closure: resolve(__dirname, 'closure/index.html'),
+        closure: resolve(__dirname, 'peel/closure/index.html'), // ✅ no leading slash
       },
     },
     outDir: 'dist',
   },
   server: {
-    open: '/closure/index.html', // default when running `npm run dev`
+    open: '/peel/closure/index.html', // ✅ relative to dev server
   },
 });
