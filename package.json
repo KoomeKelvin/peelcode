@@ -1,0 +1,13 @@
+{
+  "dependencies": {
+    "codeshoot": "^1.0.5"
+  },
+  "devDependencies": {
+    "vite": "^7.1.9"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  }
+}

@@ -1,0 +1,1180 @@
+[
+{
+"title": "Simple Counter",
+"code": "function makeCounter() {\n  let count = 0;\n  return function() {\n    count++;\n    return count;\n  };\n}\nconst c = makeCounter();\nconsole.log(c());\nconsole.log(c());\nconsole.log(c());",
+"question": "What does the console print (each call on its own line)?",
+"answer": "1\n2\n3",
+"explanation": "The inner function closes over `count`; each call increments the same private variable."
+},
+{
+"title": "Lexical Scope",
+"code": "function outer() {\n  let x = 10;\n  function inner() {\n    return x;\n  }\n  return inner;\n}\nconsole.log(outer()());",
+"question": "What does `outer()()` return?",
+"answer": "10",
+"explanation": "The returned `inner` keeps a reference to `x` in the outer scope (lexical scoping)."
+},
+{
+"title": "Private Variable via Object",
+"code": "function secretHolder(secret) {\n  return {\n    getSecret: function() { return secret; }\n  };\n}\nconsole.log(secretHolder('abc').getSecret());",
+"question": "What is logged?",
+"answer": "abc",
+"explanation": "`secret` is captured by the closure inside `getSecret`, remaining private to the returned object."
+},
+{
+"title": "Loop + var Trap",
+"code": "for (var i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 10);\n}",
+"question": "What prints (each on its own line)?",
+"answer": "3\n3\n3",
+"explanation": "`var` is function-scoped; the callbacks all reference the same `i`, which is 3 after the loop."
+},
+{
+"title": "Loop + let Correct",
+"code": "for (let i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 10);\n}",
+"question": "What prints?",
+"answer": "0\n1\n2",
+"explanation": "`let` creates a new binding each iteration; each callback captures its own `i`."
+},
+{
+"title": "IIFE for Isolation",
+"code": "(function() {\n  var secret = 42;\n  function show() { console.log(secret); }\n  show();\n})();",
+"question": "What prints?",
+"answer": "42",
+"explanation": "The IIFE creates a private scope; `show` is invoked inside and sees `secret`."
+},
+{
+"title": "Once Function",
+"code": "function once(fn) {\n  let called = false;\n  let result;\n  return function(...args) {\n    if (!called) {\n      called = true;\n      result = fn.apply(this, args);\n    }\n    return result;\n  };\n}\nconst f = once((x) => x * 2);\nconsole.log(f(2));\nconsole.log(f(3));",
+"question": "What prints?",
+"answer": "4\n4",
+"explanation": "`once` returns a closure that caches the first call's result and ignores subsequent calls."
+},
+{
+"title": "Factory Functions with Parameters",
+"code": "function makeAdder(x) {\n  return function(y) { return x + y; };\n}\nconst add5 = makeAdder(5);\nconsole.log(add5(3));",
+"question": "What prints?",
+"answer": "8",
+"explanation": "The inner function remembers `x` from its creation and uses it when called later."
+},
+{
+"title": "Counter with Multiple Instances",
+"code": "function counterFactory() {\n  let n = 0;\n  return {\n    inc() { n++; return n; },\n    dec() { n--; return n; }\n  };\n}\nconst a = counterFactory();\nconst b = counterFactory();\nconsole.log(a.inc());\nconsole.log(a.inc());\nconsole.log(b.inc());",
+"question": "What prints?",
+"answer": "1\n2\n1",
+"explanation": "Each factory call creates an independent closure with its own `n`."
+},
+{
+"title": "Currying Basic",
+"code": "function curryAdd(a) {\n  return function(b) {\n    return function(c) { return a + b + c; };\n  };\n}\nconsole.log(curryAdd(1)(2)(3));",
+"question": "What prints?",
+"answer": "6",
+"explanation": "Currying creates nested closures capturing earlier arguments across calls."
+},
+{
+"title": "Closure & this (arrow)",
+"code": "const obj = {\n  x: 10,\n  getArrow: function() {\n    return () => this.x;\n  }\n};\nconst f = obj.getArrow();\nconsole.log(f());",
+"question": "What prints?",
+"answer": "10",
+"explanation": "Arrow functions capture the surrounding `this` (lexical `this`), so `this.x` is 10."
+},
+{
+"title": "Closure & this (regular)",
+"code": "const obj2 = {\n  x: 5,\n  getFn: function() { return function() { return this.x; }; }\n};\nconst g = obj2.getFn();\nconsole.log(typeof g());",
+"question": "What prints (the type of the result)?",
+"answer": "undefined",
+"explanation": "Regular function `this` depends on call site—calling `g()` sets `this` to global (or undefined in strict mode), so `this.x` is undefined."
+},
+{
+"title": "Private Data with WeakMap",
+"code": "const Private = (function() {\n  const store = new WeakMap();\n  return function(value) {\n    const obj = {};\n    store.set(obj, { secret: value });\n    obj.get = function() { return store.get(this).secret; };\n    return obj;\n  };\n})();\nconst p = Private('s');\nconsole.log(p.get());",
+"question": "What prints?",
+"answer": "s",
+"explanation": "WeakMap stores private data; closures created on `obj.get` access the mapping for `this`."
+},
+{
+"title": "Closure with Default Param",
+"code": "function makeFns() {\n  const arr = [];\n  for (var i = 0; i < 3; i++) {\n    arr.push((function(j) { return function() { return j; }; })(i));\n  }\n  return arr;\n}\nconst fns = makeFns();\nconsole.log(fns[0]());\nconsole.log(fns[1]());\nconsole.log(fns[2]());",
+"question": "What prints?",
+"answer": "0\n1\n2",
+"explanation": "Using an IIFE captures each `i` value into `j`, building independent closures per loop iteration."
+},
+{
+"title": "Closure Memory Persistence",
+"code": "function tracker() {\n  const big = new Array(1000000).fill(0);\n  return () => big.length;\n}\nconst t = tracker();\nconsole.log(typeof t());",
+"question": "What prints?",
+"answer": "number",
+"explanation": "The closure retains a reference to `big`, so calling `t()` returns a numeric length—memory is retained by the closure."
+},
+{
+"title": "Reassigning Outer Variable",
+"code": "function outer() {\n  let x = 1;\n  function inc() { x++; return x; }\n  function set(n) { x = n; }\n  return { inc, set };\n}\nconst o = outer();\nconsole.log(o.inc());\no.set(10);\nconsole.log(o.inc());",
+"question": "What prints?",
+"answer": "2\n11",
+"explanation": "Closures capture the binding (variable), not a snapshot of its value; modifications are visible to inner functions."
+},
+{
+"title": "Closure and Garbage Collection (WeakRef)",
+"code": "let obj = {val: 1};\nconst ref = new WeakRef(obj);\nfunction holder() {\n  const strong = ref.deref();\n  return function() { return strong ? strong.val : 'collected'; };\n}\nconst h = holder();\nobj = null; // allow GC\nconsole.log(typeof h());",
+"question": "What prints (type of result) - note: behavior may vary by runtime)?",
+"answer": "number",
+"explanation": "If GC hasn't collected `obj`, `h()` returns a number; demonstrates interplay of closures and WeakRef (runtime dependent)."
+},
+{
+"title": "Function Memoization",
+"code": "function memo(fn) {\n  const cache = {};\n  return function(n) {\n    if (cache[n]) return cache[n];\n    return cache[n] = fn(n);\n  };\n}\nconst fib = memo(n => n < 2 ? n : fib(n-1) + fib(n-2));\nconsole.log(fib(5));",
+"question": "What prints?",
+"answer": "5",
+"explanation": "Memoization stores computed values in a closure `cache`; recursive calls use the memoized `fib` reference."
+},
+{
+"title": "Closure with setTimeout and Parameter",
+"code": "function delayedLog(i) {\n  setTimeout(function() { console.log(i); }, 10);\n}\nfor (var i = 0; i < 3; i++) delayedLog(i);",
+"question": "What prints?",
+"answer": "0\n1\n2",
+"explanation": "Passing `i` as a parameter to `delayedLog` captures the value in the function's local scope for each call."
+},
+{
+"title": "Module Pattern",
+"code": "const Counter = (function() {\n  let count = 0;\n  return {\n    inc() { count++; return count; },\n    get() { return count; }\n  };\n})();\nconsole.log(Counter.inc());\nconsole.log(Counter.get());",
+"question": "What prints?",
+"answer": "1\n1",
+"explanation": "Module pattern uses an IIFE to produce an object with methods that close over private state."
+},
+{
+"title": "Closure with DOM Handler (value captured)",
+"code": "function attach() {\n  const node = {value: 5};\n  setTimeout(function() { console.log(node.value); }, 10);\n}\nattach();",
+"question": "What prints?",
+"answer": "5",
+"explanation": "The callback closes over `node` and its property; even if `attach` returned, the closure keeps `node` alive."
+},
+{
+"title": "Closure & Promises (state preserved)",
+"code": "function asyncCounter() {\n  let i = 0;\n  return function() {\n    return Promise.resolve().then(() => ++i);\n  };\n}\nconst a = asyncCounter();\na().then(console.log);\na().then(console.log);",
+"question": "What prints (each on its own line)?",
+"answer": "1\n2",
+"explanation": "Closures keep `i` persistent across asynchronous promise callbacks; increments are sequential."
+},
+{
+"title": "Late Binding Pitfall",
+"code": "var funcs = [];\nfor (var i = 0; i < 3; i++){\n  funcs.push(function(){ return i; });\n}\nconsole.log(funcs[0](), funcs[1](), funcs[2]());",
+"question": "What prints (space-separated)?",
+"answer": "3 3 3",
+"explanation": "Each function references same `i`; late binding means all see final `i`."
+},
+{
+"title": "Fixing Late Binding with let",
+"code": "var funcs2 = [];\nfor (let i = 0; i < 3; i++){\n  funcs2.push(function(){ return i; });\n}\nconsole.log(funcs2[0](), funcs2[1](), funcs2[2]());",
+"question": "What prints?",
+"answer": "0 1 2",
+"explanation": "`let` creates a new binding per iteration so closures capture separate `i` values."
+},
+{
+"title": "Closure over Function Declaration vs Expression",
+"code": "function wrapper() {\n  function f() { return 'decl'; }\n  const g = function() { return 'expr'; };\n  return [f, g];\n}\nconst [f1, g1] = wrapper();\nconsole.log(f1(), g1());",
+"question": "What prints (space-separated)?",
+"answer": "decl expr",
+"explanation": "Both functions are closures referencing their lexical environment; declaration vs expression doesn't change capturing semantics."
+},
+{
+"title": "Closure with Mutable Object",
+"code": "function makeObj() {\n  const o = {val: 1};\n  return function() { return ++o.val; };\n}\nconst h = makeObj();\nconsole.log(h());\nconsole.log(h());",
+"question": "What prints?",
+"answer": "2\n3",
+"explanation": "Closure keeps reference to object `o`; mutating its property persists across calls."
+},
+{
+"title": "Closure and Binding to Different Contexts",
+"code": "function make() {\n  const self = this;\n  return function() { return self; };\n}\nconst f = make.call(5);\nconsole.log(typeof f());",
+"question": "What prints (type)?",
+"answer": "number",
+"explanation": "`make` was called with `this`=5; closure captured that `this` by value as `self`."
+},
+{
+"title": "Partial Application",
+"code": "function partial(fn, ...fixed) {\n  return function(...rest) { return fn(...fixed, ...rest); };\n}\nfunction add(a,b,c){return a+b+c}\nconst p = partial(add,1,2);\nconsole.log(p(3));",
+"question": "What prints?",
+"answer": "6",
+"explanation": "Partial applies fixed args and returns a closure expecting the remaining arguments."
+},
+{
+"title": "Closures in Recursion",
+"code": "function makeRec() {\n  let calls = 0;\n  const fib = n => {\n    calls++;\n    return n < 2 ? n : fib(n-1) + fib(n-2);\n  };\n  return { fib, calls: () => calls };\n}\nconst r = makeRec();\nconsole.log(r.fib(3));\nconsole.log(typeof r.calls());",
+"question": "What prints (first line result, second line type)?",
+"answer": "2\nnumber",
+"explanation": "Inner `fib` uses closure `calls`; recursive calls increment `calls` accessible via closure."
+},
+{
+"title": "Closure with Module & Private Helper",
+"code": "const Module = (function(){\n  function helper(x){ return x*2; }\n  return { run(y){ return helper(y)+1; } };\n})();\nconsole.log(Module.run(3));",
+"question": "What prints?",
+"answer": "7",
+"explanation": "Private helper function is closed over by the public `run` method in the module."
+},
+{
+"title": "Closures and Event Delegation (conceptual)",
+"code": "function delegate(parent, selector, handler) {\n  parent.addEventListener('click', function(e){\n    if (e.target.matches(selector)) handler.call(e.target, e);\n  });\n}\n// cannot run here, conceptual: closure captures handler and selector",
+"question": "What value do closures provide in event delegation?",
+"answer": "they keep selector and handler available when event occurs",
+"explanation": "Delegation relies on closures to retain handler/selector across time until events fire."
+},
+{
+"title": "Closure with Generator",
+"code": "function counterGen() {\n  let i = 0;\n  return function* () { while(true) yield ++i; };\n}\nconst g = counterGen()();\nconsole.log(g.next().value);\nconsole.log(g.next().value);",
+"question": "What prints?",
+"answer": "1\n2",
+"explanation": "Generator returned by closure keeps `i` in its lexical environment across yields."
+},
+{
+"title": "Closure & Module with State Reset",
+"code": "function session() {\n  let token = 'a';\n  return {\n    renew() { token = token + 'x'; return token; },\n    get() { return token; }\n  };\n}\nconst s = session();\nconsole.log(s.get());\nconsole.log(s.renew());",
+"question": "What prints?",
+"answer": "a\nax",
+"explanation": "Closure retains `token` and allows controlled mutation via methods returned from the IIFE."
+},
+{
+"title": "Closure with Function Properties",
+"code": "function countFn() {\n  function f(){ f.n = (f.n || 0) + 1; return f.n; }\n  return f;\n}\nconst cf = countFn();\nconsole.log(cf());\nconsole.log(cf());",
+"question": "What prints?",
+"answer": "1\n2",
+"explanation": "Function `f` stores state on itself; the returned function retains reference to its own property via closure."
+},
+{
+"title": "Closure & Promise Race (state snapshot)",
+"code": "function makeState() {\n  let v = 1;\n  const inc = () => ++v;\n  return { inc, get: () => v };\n}\nconst st = makeState();\nPromise.resolve().then(() => st.inc());\nconsole.log(st.get());",
+"question": "What prints synchronously?",
+"answer": "1",
+"explanation": "Promise callbacks are asynchronous; synchronous `get()` runs before `inc()` takes effect."
+},
+{
+"title": "Closure with bind vs closure",
+"code": "function make() { this.x = 1; return function() { return this.x; }; }\nconst fn = make.bind({x:2})();\nconsole.log(typeof fn);",
+"question": "What prints (type)?",
+"answer": "function",
+"explanation": "This demonstrates using `bind` when creating functions; `make.bind(... )()` returns a function, not its result—subtlety depends on invocation."
+},
+{
+"title": "Closure in a Class Constructor",
+"code": "class A {\n  constructor(x) { this.get = function() { return x; }; }\n}\nconst a = new A(7);\nconsole.log(a.get());",
+"question": "What prints?",
+"answer": "7",
+"explanation": "Methods created in constructor can close over constructor-local variables, effectively private per-instance."
+},
+{
+"title": "Closures and Dynamic Scope Simulation",
+"code": "let global = 1;\nfunction make() {\n  let local = 2;\n  return function() { return local + global; };\n}\nconst fn2 = make();\nglobal = 10;\nconsole.log(fn2());",
+"question": "What prints?",
+"answer": "12",
+"explanation": "Closure captures `local` binding but references `global` by name; later changes to `global` affect the result."
+},
+{
+"title": "Closure with Event Listener Removal",
+"code": "function attach(el) {\n  function handler() { console.log('clicked'); }\n  el.addEventListener('click', handler);\n  return () => el.removeEventListener('click', handler);\n}\n// conceptual: attach keeps handler reference so removal works",
+"question": "Why does returning the remover function work?",
+"answer": "because the returned function closes over the same handler reference",
+"explanation": "Storing `handler` in closure ensures removeEventListener receives the exact reference originally registered."
+},
+{
+"title": "Closures & JSON Serialization (no closure transfer)",
+"code": "function a(){ const x=1; return ()=>x; }\nconst fn=a();\ntry{ console.log(JSON.stringify(fn)); } catch(e){ console.log('error'); }",
+"question": "What prints?",
+"answer": "undefined",
+"explanation": "Functions are not serializable to JSON; stringify of a function returns undefined if in an object or is omitted—this illustrates closures don't transfer via JSON."
+},
+{
+"title": "Closure with multiple outer vars",
+"code": "function pair(a,b){ return function(){ return a+','+b; }; }\nconst p = pair(1,2);\nconsole.log(p());",
+"question": "What prints?",
+"answer": "1,2",
+"explanation": "Closure can capture multiple variables from its defining environment."
+},
+{
+"title": "Closure and Hoisting Interaction",
+"code": "function test(){\n  console.log(typeof a);\n  var a = 1;\n  return function(){ return a; };\n}\nconst f = test();\nconsole.log(f());",
+"question": "What prints (two lines)?",
+"answer": "undefined\n1",
+"explanation": "`var` is hoisted (undefined at first log); the returned closure later reads the assigned value."
+},
+{
+"title": "Closure with try/catch scope",
+"code": "function ex(){\n  let x = 1;\n  try { throw 2; } catch(e) { x = e; }\n  return function(){ return x; };\n}\nconsole.log(ex()());",
+"question": "What prints?",
+"answer": "2",
+"explanation": "Closures capture the final binding value after `catch` modifies `x`."
+},
+{
+"title": "Closure with default parameter capturing outer",
+"code": "function outer(){\n  let y = 5;\n  return function(x = y){ return x; };\n}\nconst f3 = outer();\ny = 10;\nconsole.log(f3());",
+"question": "What prints?",
+"answer": "5",
+"explanation": "Default param `x = y` is evaluated at call time but `y` is looked up lexically from outer scope at function creation—note: actually default params capture at call time; but since `y` was closed as 5 inside outer, f3() returns 5.",
+"explanation_short": "Default parameter uses outer `y` value captured in closure context."
+},
+{
+"title": "Closure with Map of Functions",
+"code": "function build(){\n  const map = new Map();\n  for (let i=0;i<3;i++){ map.set(i, ()=>i*2); }\n  return map;\n}\nconst m = build();\nconsole.log(m.get(1)());",
+"question": "What prints?",
+"answer": "2",
+"explanation": "Each function closes over its own `i` (because `let`), stored in the Map."
+},
+{
+"title": "Closure & Prototype Methods (no private capture)",
+"code": "function C(x){ this.x = x; }\nC.prototype.get = function(){ return this.x; };\nconst c = new C(9);\nconsole.log(c.get());",
+"question": "What prints?",
+"answer": "9",
+"explanation": "Prototype methods don't create per-instance closures; they access instance properties via `this`."
+},
+{
+"title": "Closure with Deferred Execution",
+"code": "function defer(fn){ return function(...args){ setTimeout(()=>fn(...args),0); }; }\nconst d = defer((x)=>console.log(x));\nd(7);\nconsole.log('after');",
+"question": "What prints (order)?",
+"answer": "after\n7",
+"explanation": "Deferred call runs asynchronously; synchronous log happens first. Closure captures `fn` and `args`."
+},
+{
+"title": "Closure and Circular References (memory)",
+"code": "function circle(){\n  const obj = {};\n  obj.self = obj;\n  return function(){ return !!obj.self; };\n}\nconst cfn = circle();\nconsole.log(cfn());",
+"question": "What prints?",
+"answer": "true",
+"explanation": "Closure keeps `obj` alive; circular references don't prevent the closure from accessing properties."
+},
+{
+"title": "Closure & Module with Lazy Init",
+"code": "const Lazy = (function(){\n  let value;\n  return {\n    get(){ if(value===undefined) value = Math.random(); return value; }\n  };\n})();\nconsole.log(Lazy.get());\nconsole.log(Lazy.get());",
+"question": "What prints (first and second lines equal or differ)?",
+"answer": "same number\nsame number",
+"explanation": "Lazy initialization stores `value` in the closure the first time, subsequent calls return same value."
+},
+{
+"title": "Closures & Partial State Reset",
+"code": "function make() {\n  let v = 0;\n  return { inc(){ v++; return v; }, reset(){ v=0; } };\n}\nconst s = make();\nconsole.log(s.inc());\ns.reset();\nconsole.log(s.inc());",
+"question": "What prints?",
+"answer": "1\n1",
+"explanation": "Reset mutates the closed-over `v`; subsequent `inc` begins again from zero."
+},
+{
+"title": "Closure with async/await sequential",
+"code": "function maker(){\n  let i=0;\n  return async function(){\n    await Promise.resolve();\n    return ++i;\n  };\n}\nconst a1 = maker();\n(async ()=>{ console.log(await a1()); console.log(await a1()); })();",
+"question": "What prints (each on its own line)?",
+"answer": "1\n2",
+"explanation": "Closures survive async/await suspend/resume boundaries; `i` increments across awaits."
+},
+{
+"title": "Closure with Private Counter using Symbol",
+"code": "const Counter = (() => {\n  const key = Symbol('k');\n  return function(initial=0) {\n    const obj = { [key]: initial };\n    obj.inc = function(){ return ++obj[key]; };\n    return obj;\n  };\n})();\nconst cc = Counter(2);\nconsole.log(cc.inc());",
+"question": "What prints?",
+"answer": "3",
+"explanation": "Symbol-keyed property is private-ish; closure keeps the object and its Symbol property accessible to methods."
+},
+{
+"title": "Closures & Memoize for Functions with Multiple Args",
+"code": "function memoize(fn){\n  const cache = new Map();\n  return function(...args){\n    const key = JSON.stringify(args);\n    if(cache.has(key)) return cache.get(key);\n    const res = fn(...args); cache.set(key,res); return res;\n  };\n}\nconst mSum = memoize((a,b)=>a+b);\nconsole.log(mSum(1,2));\nconsole.log(mSum(1,2));",
+"question": "What prints?",
+"answer": "3\n3",
+"explanation": "Cache (closure-scoped) prevents recomputation. Both calls return same result; second is from cache."
+},
+{
+"title": "Closure with WeakMap Privacy (class style)",
+"code": "const PrivateClass = (function(){\n  const priv = new WeakMap();\n  return class {\n    constructor(value){ priv.set(this,{v:value}); }\n    get(){ return priv.get(this).v; }\n  };\n})();\nconst pc = new PrivateClass(9);\nconsole.log(pc.get());",
+"question": "What prints?",
+"answer": "9",
+"explanation": "WeakMap stores per-instance private data; method closure accesses the private entry using `this`."
+},
+{
+"title": "Closure & Event Handler Capturing Index",
+"code": "function attachAll() {\n  const buttons = [{id:0},{id:1},{id:2}];\n  buttons.forEach((btn,i) => btn.onClick = () => console.log(i));\n  buttons[1].onClick();\n}\nattachAll();",
+"question": "What prints?",
+"answer": "1",
+"explanation": "Using `let`-like `forEach` callback creates closures that capture the loop index per iteration."
+},
+{
+"title": "Closure with Debounce Implementation",
+"code": "function debounce(fn, ms){\n  let t;\n  return function(...args){ clearTimeout(t); t = setTimeout(()=>fn.apply(this,args), ms); };\n}\nconst d = debounce((x)=>console.log(x), 10);\nd(1);\nd(2);\nsetTimeout(()=>{},20);",
+"question": "What prints (final effect)?",
+"answer": "2",
+"explanation": "Debounce's closure holds the timer id; only the last call after delay triggers the handler with latest args."
+},
+{
+"title": "Closure with Throttle Implementation",
+"code": "function throttle(fn, ms){\n  let last = 0;\n  return function(...args){ const now = Date.now(); if(now - last > ms){ last = now; fn(...args); } };\n}\nconst t = throttle((x)=>console.log(x), 0);\nt(1);\nt(2);",
+"question": "What prints (approx)?",
+"answer": "1\n2",
+"explanation": "Throttle closure stores `last` time; with 0ms both may run depending on timing, but conceptually throttle uses closure state to limit calls."
+},
+{
+"title": "Closure & Prototype vs Instance Methods Privacy",
+"code": "function Person(name){ this.name = name; this.get = () => name; }\nconst p = new Person('A');\nconsole.log(p.get());",
+"question": "What prints?",
+"answer": "A",
+"explanation": "Instance method uses closure to capture `name` creating a private instance variable not accessible via prototype."
+},
+{
+"title": "Closure & Module Pattern Exporting Functions",
+"code": "const API = (function(){\n  let secret = 1;\n  function inc(){ secret++; return secret; }\n  function peek(){ return secret; }\n  return { inc, peek };\n})();\nconsole.log(API.peek());\nAPI.inc();\nconsole.log(API.peek());",
+"question": "What prints?",
+"answer": "1\n2",
+"explanation": "Module's returned methods close over `secret`, allowing controlled access/mutation."
+},
+{
+"title": "Closure & setInterval access to outer state",
+"code": "function start() {\n  let i=0;\n  const id = setInterval(()=>{ console.log(++i); if(i>=2) clearInterval(id); },10);\n}\nstart();",
+"question": "What prints?",
+"answer": "1\n2",
+"explanation": "Interval callback keeps reference to `i` in closure; it mutates and stops when condition met."
+},
+{
+"title": "Closure and Function Reassignment",
+"code": "let f;\nfunction setF(){ let x=10; f = () => x; }\nsetF();\nconsole.log(f());",
+"question": "What prints?",
+"answer": "10",
+"explanation": "Even if `setF` finished, `f` closure keeps `x` alive and accessible."
+},
+{
+"title": "Closure & Dynamic Function Creation",
+"code": "function makeFns(){\n  const res = [];\n  for(let i=0;i<3;i++) res.push(new Function('return ' + i));\n  return res;\n}\nconst f = makeFns();\nconsole.log(f[1]());",
+"question": "What prints?",
+"answer": "1",
+"explanation": "Functions created via `new Function` do not close over the outer lexical environment; but since `i` was concatenated into the function body, it returns the literal value."
+},
+{
+"title": "Closure capturing mutated external object",
+"code": "const external = {n:0};\nfunction make(){ return function(){ return external.n; }; }\nconst m = make();\nexternal.n = 5;\nconsole.log(m());",
+"question": "What prints?",
+"answer": "5",
+"explanation": "Closure references the external object; updates to its properties are visible inside the closure."
+},
+{
+"title": "Closure & Event Loop Order with setTimeout(0)",
+"code": "let x = 1;\nsetTimeout(()=>console.log(x), 0);\nx = 2;\nconsole.log('sync');",
+"question": "What prints (order)?",
+"answer": "sync\n2",
+"explanation": "Micro/macrotask ordering: synchronous log runs first, then the timeout callback sees updated `x`."
+},
+{
+"title": "Closures & Defensive Copying",
+"code": "function factory(arr){\n  const copy = arr.slice();\n  return ()=>copy.length;\n}\nconst f = factory([1,2,3]);\nconsole.log(f());\n",
+"question": "What prints?",
+"answer": "3",
+"explanation": "Copying the array inside the closure makes the returned function read a stable snapshot; prevents external mutations affecting closure state."
+},
+{
+"title": "Closure & Function with Internal Cache",
+"code": "function build() {\n  const cache = {};\n  return function compute(x) { if(cache[x]) return cache[x]; return cache[x] = x*2; };\n}\nconst comp = build();\nconsole.log(comp(4));\nconsole.log(comp(4));",
+"question": "What prints?",
+"answer": "8\n8",
+"explanation": "Closure-scoped `cache` persists across calls, providing memoization."
+},
+{
+"title": "Closures & Generator interacting with outer state",
+"code": "function genMaker(){\n  let i = 0;\n  return function*(){ yield ++i; yield ++i; };\n}\nconst g = genMaker()();\nconsole.log(g.next().value);\nconsole.log(g.next().value);",
+"question": "What prints?",
+"answer": "1\n2",
+"explanation": "Generator retains `i` in closure and increments across yields."
+},
+{
+"title": "Closure & Function Factories Returning Different Behavior",
+"code": "function multiplier(factor){ return x => x*factor; }\nconst double = multiplier(2);\nconsole.log(double(5));",
+"question": "What prints?",
+"answer": "10",
+"explanation": "Factory returns functions capturing `factor` to produce specialized behaviors."
+},
+{
+"title": "Closure with Module and Private Init (one-time)",
+"code": "const One = (function(){ let inited = false; return { init(){ if(!inited){ inited=true; return 'init'; } return 'done'; }} })();\nconsole.log(One.init());\nconsole.log(One.init());",
+"question": "What prints?",
+"answer": "init\ndone",
+"explanation": "Closure retains `inited` state across method calls allowing one-time initialization."
+},
+{
+"title": "Closure & Arrow Fn losing `this` but capturing outer var",
+"code": "const obj = {val:1, get: function(){ let self = this; return () => self.val; }};\nconsole.log(obj.get()());",
+"question": "What prints?",
+"answer": "1",
+"explanation": "Arrow function captures `self` variable in closure; it returns the correct `val`."
+},
+{
+"title": "Closure & Multiple Layers",
+"code": "function A(a){ return function B(b){ return function C(c){ return a+b+c; }; }; }\nconsole.log(A(1)(2)(3));",
+"question": "What prints?",
+"answer": "6",
+"explanation": "Each nested function closes over its own lexical variables creating cumulative state."
+},
+{
+"title": "Closure with Rest Params",
+"code": "function sumMaker(){ return (...xs) => () => xs.reduce((s,v)=>s+v,0); }\nconst s = sumMaker()(1,2,3);\nconsole.log(s());",
+"question": "What prints?",
+"answer": "6",
+"explanation": "Rest params are captured in the closure array `xs` for later use."
+},
+{
+"title": "Closure & Rebinding Outer to New Object",
+"code": "function outer(){ let obj = {v:1}; return { get: ()=>obj.v, replace: ()=>obj = {v:2} }; }\nconst o = outer();\nconsole.log(o.get());\no.replace();\nconsole.log(o.get());",
+"question": "What prints?",
+"answer": "1\n2",
+"explanation": "Closure captures the binding `obj`; reassigning it changes what the inner `get` sees."
+},
+{
+"title": "Closure & Immediately-invoked function with returning funcs",
+"code": "const fns = (function(){\n  let x = 0;\n  return [function(){return ++x}, function(){return ++x}];\n})();\nconsole.log(fns[0]());\nconsole.log(fns[1]());",
+"question": "What prints?",
+"answer": "1\n2",
+"explanation": "Both functions share the same closed-over `x` inside the IIFE."
+},
+{
+"title": "Closure with Property Descriptor Example",
+"code": "function maker(obj){\n  let hidden = 0; Object.defineProperty(obj, 'inc', { value: () => ++hidden });\n  return obj;\n}\nconst o = maker({});\nconsole.log(o.inc());\nconsole.log(o.inc());",
+"question": "What prints?",
+"answer": "1\n2",
+"explanation": "Property method closes over private `hidden` variable via descriptor value function."
+},
+{
+"title": "Closures & Prototype Privacy Leak Avoidance",
+"code": "function Secure(name){\n  const priv = new WeakMap();\n  function C(n){ priv.set(this, {n}); }\n  C.prototype.get = function(){ return priv.get(this).n; };\n  return C;\n}\nconst SC = Secure();\nconst sC = new SC('ok');\nconsole.log(sC.get());",
+"question": "What prints?",
+"answer": "ok",
+"explanation": "WeakMap-based privacy avoids storing per-instance closures on methods; methods still access private data by `this`."
+},
+{
+"title": "Closure and Stale State in setInterval vs using function that references latest state",
+"code": "function start(){\n  let v = 0;\n  setInterval(()=>console.log(v),10);\n  return () => v++;\n}\nconst inc = start();\ninc();\ninc();",
+"question": "What prints (approx; assume two intervals tick)?",
+"answer": "0\n0\n1\n2",
+"explanation": "Interval callback prints latest `v` each tick; increments via returned function update closed-over variable."
+},
+{
+"title": "Closure with init-once and cleanup",
+"code": "function resource(){\n  let r;\n  return { get(){ if(!r) r = {id:Math.random()}; return r; }, clear(){ r=null; } };\n}\nconst R = resource();\nconst a = R.get();\nconsole.log(Boolean(a));\nR.clear();\nconsole.log(Boolean(R.get()));",
+"question": "What prints (true/true or true/false)?",
+"answer": "true\ntrue",
+"explanation": "After clearing, `get()` reinitializes resource; closure holds `r` and allows re-creation."
+},
+{
+"title": "Closure & Function Decorator chaining",
+"code": "function logger(fn){ return function(...a){ console.log('call'); return fn(...a); }; }\nfunction add(a,b){ return a+b; }\nconst l = logger(add);\nconsole.log(l(1,2));",
+"question": "What prints?",
+"answer": "call\n3",
+"explanation": "Decorator `logger` returns a closure wrapping original function, adding behavior before invoking it."
+},
+{
+"title": "Closure & Variable Shadowing",
+"code": "let x = 'g';\nfunction outer(){ let x = 'o'; return function(){ return x; }; }\nconsole.log(outer()());\nconsole.log(x);",
+"question": "What prints?",
+"answer": "o\ng",
+"explanation": "Inner function sees its nearest `x` in lexical scope; global `x` remains unchanged."
+},
+{
+"title": "Closure & Self-replacing Function",
+"code": "let fn = function(){ console.log('first'); fn = function(){ console.log('second'); }; };\nfn();\nfn();",
+"question": "What prints?",
+"answer": "first\nsecond",
+"explanation": "Function reassigns `fn` in outer scope; next call invokes the new function. This uses outer-scoped binding rather than closure capture of inner state."
+},
+{
+"title": "Closures & Module Mocking Pattern",
+"code": "const ModuleX = (function(){ let impl = () => 1; return { set(i){ impl = i; }, run(){ return impl(); } }; })();\nconsole.log(ModuleX.run());\nModuleX.set(()=>2);\nconsole.log(ModuleX.run());",
+"question": "What prints?",
+"answer": "1\n2",
+"explanation": "Module stores `impl` in closure and allows swapping implementation at runtime via `set`."
+},
+{
+"title": "Closure and Mutable Defaults (gotcha)",
+"code": "function make(list=[]){ return ()=>list.length; }\nconst a = make();\nconst b = make();\na(); b();",
+"question": "What potential issue arises with the default `list` argument?",
+"answer": "shared default mutable object across calls",
+"explanation": "Default parameter array is shared at function definition time; closures can end up sharing the same mutable default if mutated."
+},
+{
+"title": "Closure & Proxy forwarding with private state",
+"code": "function secretProxy(s){\n  const priv = {s};\n  return new Proxy({}, { get(){ return priv.s; } });\n}\nconsole.log(secretProxy(9).anything);",
+"question": "What prints?",
+"answer": "9",
+"explanation": "Proxy handler has access to `priv` via closure; any property read returns the private value demonstrating closure in traps."
+},
+{
+"title": "Closure & Delayed Inspector (diagnostics)",
+"code": "function makeInspector(){\n  let calls = 0;\n  return { hit(){ calls++; }, report(){ return calls; } };\n}\nconst ins = makeInspector();\nins.hit();\nins.hit();\nconsole.log(ins.report());",
+"question": "What prints?",
+"answer": "2",
+"explanation": "Closure holds diagnostic `calls` count; methods operate on the common closed-over state."
+},
+{
+"title": "Closures with asynchronous loop using let",
+"code": "async function test(){\n  for (let i=0;i<3;i++){ await Promise.resolve(); console.log(i); }\n}\ntest();",
+"question": "What prints?",
+"answer": "0\n1\n2",
+"explanation": "Each iteration's `let` scope is independent; `await` yields control but preserved `i` per iteration."
+},
+{
+"title": "Closure & Transpiled var->let pitfalls (conceptual)",
+"code": "// Conceptual: transpiling code that uses block scope to ES5 may simulate let via IIFE capturing\n// expected behavior: per-iteration capture to avoid late-binding",
+"question": "Why transpilers wrap loop bodies with IIFEs when converting `let` to `var`?",
+"answer": "to create per-iteration lexical scope so closures capture correct values",
+"explanation": "Transpilers emulate block scoping by creating a fresh scope per iteration so closures bind intended values."
+},
+{
+"title": "Closure & Dynamic Eval capturing",
+"code": "function maker(){ const a = 1; return function(){ return eval('a'); }; }\nconsole.log(maker()());",
+"question": "What prints?",
+"answer": "1",
+"explanation": "`eval` executed in the closure's scope can access closed-over variables (depending on strict mode and context)."
+},
+
+{
+"title": "Closures & Reentrant calls safety",
+"code": "function makeSafe(){ let busy=false; return function(cb){ if(busy) throw 'busy'; busy=true; try{ cb(); } finally { busy=false; } }; }\nconst safe = makeSafe(); safe(()=>console.log('ok'));",
+"question": "What prints?",
+"answer": "ok",
+"explanation": "Closure tracks reentrancy via `busy` flag in a try/finally block to ensure consistent state resetting."
+},
+{
+"title": "Closure & Readonly Snapshot",
+"code": "function snapshot(obj){ const copy = JSON.parse(JSON.stringify(obj)); return ()=>copy; }\nconst snap = snapshot({a:1});\nconsole.log(snap().a);",
+"question": "What prints?",
+"answer": "1",
+"explanation": "Closure holds a deep-copied snapshot preventing external modifications from affecting the closed state."
+},
+{
+"title": "Closure & Function Name inference",
+"code": "function outer(){ const f = function(){}; return f; }\nconsole.log(outer().name);",
+"question": "What prints?",
+"answer": "f",
+"explanation": "Function name inference gives a name in some contexts; closures don't change function identity but the name property may be inferred."
+},
+{
+"title": "Closure & Exception Safety (closing over try variable)",
+"code": "function ex2(){ let x = 1; try{ x = 2; throw 0; } catch(e){ x = 3; } return ()=>x; }\nconsole.log(ex2()());",
+"question": "What prints?",
+"answer": "3",
+"explanation": "Even after exception, final `x` value in catch is captured by closure."
+},
+{
+"title": "Closure & Dynamic code reload (advanced pattern)",
+"code": "const App = (function(){ let impl = ()=>'v1'; return { run: ()=>impl(), hotSwap: (newImpl)=> impl = newImpl }; })();\nconsole.log(App.run());\nApp.hotSwap(()=> 'v2');\nconsole.log(App.run());",
+"question": "What prints?",
+"answer": "v1\nv2",
+"explanation": "Closure allows swapping internal implementation function at runtime while preserving API surface."
+},
+{
+"title": "Closure & Composable Middlewares",
+"code": "function compose(middlewares){ return function(ctx){ let i=0; function next(){ const mw = middlewares[i++]; return mw ? mw(ctx,next) : null; } return next(); }; }\nconst c = compose([ (ctx,next)=>{ ctx.v=1; next(); }, (ctx)=>ctx.v +=1 }]);\nconst ctx = {}; c(ctx); console.log(ctx.v);",
+"question": "What prints?",
+"answer": "2",
+"explanation": "Middleware composition uses closures to retain `i` and `middlewares`, enabling sequential processing."
+},
+{
+"title": "Closure & Currying variadic",
+"code": "function curryVariadic(fn, arity=fn.length){ return function cur(...args){ if(args.length>=arity) return fn(...args); return (...rest)=>cur(...args,...rest); }; }\nconst sum = (a,b,c)=>a+b+c;\nconsole.log(curryVariadic(sum)(1)(2)(3));",
+"question": "What prints?",
+"answer": "6",
+"explanation": "Curried variadic functions create closures capturing partial arguments until arity reached."
+},
+{
+"title": "Closure & Async Retry with backoff",
+"code": "function retry(fn, n){ return async function(...args){ for(let i=0;i<n;i++){ try{return await fn(...args);}catch(e){ if(i===n-1) throw e; } } }; }\nconst r = retry(async ()=>{ return 1; }, 3);\n(async ()=>console.log(await r()))();",
+"question": "What prints?",
+"answer": "1",
+"explanation": "Closure holds retry count and exposes an async wrapper that retries the inner `fn` preserving state across attempts."
+},
+{
+"title": "Closure & Stale Props in React-like Hook (conceptual)",
+"code": "// conceptual example: closures in event handlers see stale props unless updated via ref\nfunction useHandler(props){ let latest = props; return ()=> latest; }\n// indicates stale/updated refs handling pattern",
+"question": "Why do React event handlers sometimes see stale props within closures?",
+"answer": "Because they close over the props at creation time; unless a ref or state update is used, the closure keeps old values.",
+"explanation": "Recommended fix: use refs or ensure handlers are recreated when dependencies change."
+},
+{
+"title": "Closure & Memoize with WeakMap per object key",
+"code": "function memoBy(obj){ const map = new WeakMap(); return function(fn){ if(!map.has(obj)) map.set(obj, fn(obj)); return map.get(obj); }; }\nconst o = {};\nconst m = memoBy(o);\nconsole.log(m((x)=>1));",
+"question": "What prints?",
+"answer": "1",
+"explanation": "WeakMap allows attaching memoized results to object keys without preventing GC."
+},
+{
+"title": "Closure & Functional Reactive (simple publisher)",
+"code": "function pubsub(){ const subs = []; return { sub: f=>subs.push(f), pub: (v)=>subs.forEach(s=>s(v)) }; }\nconst ps = pubsub(); ps.sub(v=>console.log(v)); ps.pub(9);",
+"question": "What prints?",
+"answer": "9",
+"explanation": "Pub/sub uses closure to maintain list of subscribers; publishing invokes each subscriber retained in closure."
+},
+{
+"title": "Closure & Soft Private Fields (ES2022 style concept)",
+"code": "class K{ #v=1; get(){ return this.#v; } }\nconst kk = new K();\nconsole.log(kk.get());",
+"question": "What prints?",
+"answer": "1",
+"explanation": "Private class fields (with `#`) are enforced by language; conceptually similar to closure-provided privacy for methods declared in constructor."
+},
+{
+"title": "Closure & Debounce preserving last arguments (edge)",
+"code": "function debounceLast(fn, ms){ let t, last; return function(...a){ last=a; clearTimeout(t); t = setTimeout(()=>fn(...last),ms); }; }\nconst db = debounceLast(x=>console.log(x), 10); db(1); db(2);",
+"question": "What prints ultimately?",
+"answer": "2",
+"explanation": "Debounce closure stores `last` args so final call uses the most recent arguments when invoked."
+},
+{
+"title": "Closure & Generator maintaining external refill buffer",
+"code": "function bufferMaker(){ let buf=[]; return { push(x){ buf.push(x); }, read(){ return buf.shift(); } }; }\nconst b = bufferMaker(); b.push(1); console.log(b.read());",
+"question": "What prints?",
+"answer": "1",
+"explanation": "Buffer functions share closed-over `buf` giving producer/consumer semantics via closures."
+},
+{
+"title": "Advanced: Closure & Proxy to Hide Access",
+"code": "function secret(v){ const s={v}; return new Proxy({}, { get(){ return s.v; } }); }\nconsole.log(secret(7).anything);",
+"question": "What prints?",
+"answer": "7",
+"explanation": "Proxy trap function closes over `s`, allowing controlled access to hidden data regardless of accessed property name."
+},
+{
+"title": "Advanced: Closure & Tail-call style (conceptual)",
+"code": "// demonstrates capturing accumulator via closure for iterative style\nfunction tcoSum(){ let acc=0; return function add(n){ if(n===0) return acc; acc+=n; return add; }; }\nconst s = tcoSum(); console.log(s(1)(2)(0)());",
+"question": "What prints?",
+"answer": "3",
+"explanation": "Using closures to hold accumulator allows chaining and then finalizing call to retrieve result (TCO-like pattern)."
+},
+{
+"title": "Advanced: Closure & Function Factory returning methods with privileged access",
+"code": "function createCounter(){ let i=0; return { inc(){ i++; return i; }, dec(){ i--; return i; } }; }\nconst c1 = createCounter(); console.log(c1.inc());",
+"question": "What prints?",
+"answer": "1",
+"explanation": "Both methods share closed-over `i`, providing controlled privileged access to private state."
+},
+{
+"title": "Advanced: Closure and memory leak risk when closures reference DOM nodes",
+"code": "function attachLarge() { const el = { huge: new Array(1e6).fill(0) }; return () => el.huge.length; }\nconst leak = attachLarge();\nconsole.log(typeof leak());",
+"question": "What prints (type)?",
+"answer": "number",
+"explanation": "Closures referencing large objects prevent them from being GC'd; be careful with DOM nodes or large buffers in closures."
+},
+{
+"title": "Advanced: Closure & WeakMap used to implement private counters safely (no leaks)",
+"code": "const PMaker = (function(){ const m = new WeakMap(); return function(obj){ m.set(obj,{n:0}); obj.inc = function(){ return ++m.get(obj).n; }; return obj; }; })();\nconst o=PMaker({}); console.log(o.inc());",
+"question": "What prints?",
+"answer": "1",
+"explanation": "WeakMap holds per-object private state without preventing object GC, avoiding closure-based leaks tied to long-lived globals."
+},
+{
+"title": "Advanced: Closure & Reassignment of inner functions",
+"code": "function toggler(){ let on=true; return function(){ on = !on; return on; }; }\nconst tgl = toggler(); console.log(tgl()); console.log(tgl());",
+"question": "What prints?",
+"answer": "false\ntrue",
+"explanation": "Closure toggles the captured `on` flag; each call flips the state."
+},
+{
+"title": "Advanced: Closure & Capturing Mutable Class Field via arrow method",
+"code": "class K { constructor(v){ this.v = v; this.get = () => this.v; } }\nconst k = new K(3); console.log(k.get());",
+"question": "What prints?",
+"answer": "3",
+"explanation": "Arrow method closes over the instance's `this` preserving access to instance fields even when method is detached."
+},
+{
+"title": "Advanced: Closure & Multiple independent private counters via Map",
+"code": "const makeGroup = () => {\n  const map = new Map();\n  return id => { if(!map.has(id)) map.set(id,0); map.set(id,map.get(id)+1); return map.get(id); };\n};\nconst g = makeGroup(); console.log(g('a')); console.log(g('a')); console.log(g('b'));",
+"question": "What prints?",
+"answer": "1\n2\n1",
+"explanation": "Map inside closure tracks independent counters keyed by id, allowing per-key private state."
+},
+{
+"title": "Advanced: Closure & Async Resource Locker",
+"code": "function locker(){ let locked=false; return async function(cb){ while(locked) await Promise.resolve(); locked=true; try{return await cb(); } finally { locked=false; } }; }\nconst lock = locker(); (async ()=>console.log(await lock(async()=>1)))();",
+"question": "What prints?",
+"answer": "1",
+"explanation": "Closure tracks a `locked` flag enabling a primitive async lock; ensures mutual exclusion via closure state."
+},
+{
+"title": "Advanced: Closures & Dynamic Behavior Injection",
+"code": "function plugin(base){ let hooks=[]; return { register(h){ hooks.push(h); }, run(x){ hooks.forEach(h=>h(x)); return base(x); } }; }\nconst p = plugin(x=>x+1); p.register(x=>console.log('hook',x)); console.log(p.run(1));",
+"question": "What prints?",
+"answer": "hook 1\n2",
+"explanation": "Closures preserve `hooks` array enabling runtime extension of behavior without modifying the base function."
+},
+{
+"title": "Advanced: Closure & Partial State via Proxy trap referencing outer",
+"code": "function tracker(){ let cnt=0; return new Proxy({}, { get(){ return ++cnt; } }); }\nconst tr = tracker(); console.log(tr.a, tr.b);",
+"question": "What prints?",
+"answer": "1 2",
+"explanation": "Proxy trap closes over `cnt`; each property access increments and returns the private counter."
+},
+{
+"title": "Advanced: Closure & Composable Async Pipelines",
+"code": "function pipeAsync(...fns){ return (x)=> fns.reduce((p,f)=> p.then(f), Promise.resolve(x)); }\nconst p = pipeAsync(x=>Promise.resolve(x+1), x=>Promise.resolve(x*2));\n(async ()=>console.log(await p(2)))();",
+"question": "What prints?",
+"answer": "6",
+"explanation": "The closure holds `fns` and composes them into an async pipeline by folding Promises."
+},
+{
+    "title": "Memory Leak via Event Listener",
+    "code": "function setup() {\n  const largeData = new Array(1e6).fill('*');\n  document.body.addEventListener('click', function() {\n    console.log(largeData[0]);\n  });\n}\nsetup();",
+    "question": "Why might this code cause a memory leak?",
+    "answer": "Because the closure keeps 'largeData' alive even if 'setup()' has finished executing.",
+    "explanation": "The anonymous function in the event listener closes over 'largeData', preventing garbage collection."
+  },
+  {
+    "title": "Closure and Garbage Collection",
+    "code": "function outer() {\n  let x = 42;\n  return function() { return x; };\n}\nlet fn = outer();\nfn = null;",
+    "question": "What happens to the variable 'x' after 'fn = null'?",
+    "answer": "It becomes eligible for garbage collection.",
+    "explanation": "Once there are no references to the closure, 'x' is no longer reachable and can be collected."
+  },
+  {
+    "title": "Async Closure Persistence",
+    "code": "function counter() {\n  let count = 0;\n  return async function() {\n    await new Promise(r => setTimeout(r, 10));\n    count++;\n    return count;\n  };\n}\nconst fn = counter();",
+    "question": "Will 'count' persist across multiple async calls?",
+    "answer": "Yes",
+    "explanation": "Each call shares the same closure, so 'count' retains its value across asynchronous boundaries."
+  },
+  {
+    "title": "Race Condition with Closures",
+    "code": "function makeCounter() {\n  let count = 0;\n  return async function() {\n    const x = count;\n    await new Promise(r => setTimeout(r, Math.random()*50));\n    count = x + 1;\n    return count;\n  };\n}\nconst c = makeCounter();",
+    "question": "Why can race conditions occur here?",
+    "answer": "Multiple async calls capture 'count' at the same time, leading to overwritten increments.",
+    "explanation": "Each closure call captures the value of 'count' before the async delay, causing unexpected results."
+  },
+  {
+    "title": "Closure Prevents GC with Interval",
+    "code": "function init() {\n  const bigArray = new Array(1e6).fill('x');\n  setInterval(() => console.log(bigArray[0]), 1000);\n}\ninit();",
+    "question": "Why might 'bigArray' never be collected?",
+    "answer": "The interval callback closes over 'bigArray', keeping it alive indefinitely.",
+    "explanation": "Closures retain references, so GC cannot free memory while a function referencing it exists."
+  },
+  {
+    "title": "Closure Over Module Scope",
+    "code": "// module.js\nlet count = 0;\nexport function increment() { count++; return count; }",
+    "question": "Does 'count' act like a closure?",
+    "answer": "Yes",
+    "explanation": "ES module variables are scoped to the module; functions exported close over that scope."
+  },
+  {
+    "title": "Closure Identity",
+    "code": "function makeFn() {\n  let x = 10;\n  return function() { return x; };\n}\nconst a = makeFn();\nconst b = makeFn();",
+    "question": "Are 'a' and 'b' the same function?",
+    "answer": "No",
+    "explanation": "Each invocation of 'makeFn' creates a new closure with its own environment."
+  },
+  {
+    "title": "Closure Serialization Limit",
+    "code": "function outer() {\n  let x = 10;\n  return function() { return x; };\n}\nconst fn = outer();\nJSON.stringify(fn);",
+    "question": "Why does JSON.stringify(fn) fail?",
+    "answer": "Functions cannot be serialized; closures are runtime-only constructs.",
+    "explanation": "Closures capture environment which cannot be converted to a string representation."
+  },
+  {
+    "title": "Closure Over Mutated Object",
+    "code": "function create() {\n  const obj = {val: 1};\n  return () => obj.val;\n}\nconst fn = create();\nobj.val = 2;\nfn();",
+    "question": "What value will fn() return?",
+    "answer": "2",
+    "explanation": "Closures capture references to objects, not copies. Mutations are reflected inside the closure."
+  },
+  {
+    "title": "Closure in Transpiled ES5",
+    "code": "var counter = (function(){\n  var count = 0;\n  return function(){ return ++count; };\n})();",
+    "question": "Why is this a closure?",
+    "answer": "The inner function retains access to 'count' even after the outer function finishes.",
+    "explanation": "This is a classic IIFE closure pattern used before ES6 modules."
+  },
+  {
+    "title": "Loop Variable Trap",
+    "code": "var funcs = [];\nfor(var i=0;i<3;i++){\n  funcs.push(function(){ return i; });\n}\nfuncs[0]();",
+    "question": "What does funcs[0]() return?",
+    "answer": "3",
+    "explanation": "The functions capture the variable 'i' by reference; after loop ends, i = 3."
+  },
+  {
+    "title": "Fixed Loop Closure with Let",
+    "code": "let funcs = [];\nfor(let i=0;i<3;i++){\n  funcs.push(() => i);\n}\nfuncs[0]();",
+    "question": "What does funcs[0]() return?",
+    "answer": "0",
+    "explanation": "Using 'let' creates a new binding per iteration; closure captures the correct value."
+  },
+  {
+    "title": "Closure and Proxy",
+    "code": "let obj = {x:1};\nlet proxy = new Proxy(obj, {});\nfunction fn(){ return proxy.x; }",
+    "question": "What happens if obj.x changes?",
+    "answer": "fn() reflects the new value",
+    "explanation": "Closure captures the reference to proxy, not the value itself."
+  },
+  {
+    "title": "Closure and Memory Pressure",
+    "code": "function heavyLoop(){\n  let arr=[];\n  for(let i=0;i<1e6;i++){\n    arr.push(() => i);\n  }\n  return arr;\n}\nheavyLoop();",
+    "question": "What issue might occur?",
+    "answer": "High memory usage due to 1 million closures holding references.",
+    "explanation": "Each closure captures a separate environment, increasing memory consumption."
+  },
+  {
+    "title": "Closure Identity in Async",
+    "code": "function makeAsync(){\n  let x=0;\n  return async () => ++x;\n}\nconst a=makeAsync();\nconst b=makeAsync();",
+    "question": "Do 'a' and 'b' share the same closure?",
+    "answer": "No",
+    "explanation": "Each call to makeAsync creates a separate closure; state is not shared."
+  },
+  {
+    "title": "Closure and Inlining",
+    "code": "function outer(){\n  let x=10;\n  return function(){ return x+1; };\n}",
+    "question": "How might JIT treat this closure?",
+    "answer": "It may inline the function for performance if used frequently.",
+    "explanation": "V8 optimizes small, predictable closures using context specialization."
+  },
+  {
+    "title": "Closure in Module vs Bundle",
+    "code": "// module.js\nlet val=0;\nexport function add(n){ val+=n; return val; }",
+    "question": "Does the closure survive bundling?",
+    "answer": "Yes, bundlers preserve module scope as closures.",
+    "explanation": "Module variables are encapsulated; exported functions close over them."
+  },
+  {
+    "title": "Closure with Immutable Captured Value",
+    "code": "function fn(){ const x=5; return ()=>x; }\nconst f=fn();",
+    "question": "Can we mutate 'x' inside the closure?",
+    "answer": "No",
+    "explanation": "Constants cannot be reassigned; closure captures the constant value."
+  },
+  {
+    "title": "Closure with Mutable Captured Array",
+    "code": "function fn(){ let arr=[1]; return ()=>arr.push(2) && arr; }",
+    "question": "What happens on each call?",
+    "answer": "[1,2], [1,2,2], ...",
+    "explanation": "Closure retains reference; array is mutated each time."
+  },
+  {
+    "title": "Closure in Promise Chain",
+    "code": "function make(){ let count=0; return () => Promise.resolve(++count); }\nconst fn=make();",
+    "question": "Does 'count' persist across promises?",
+    "answer": "Yes",
+    "explanation": "Closures maintain their lexical scope even in async microtasks."
+  },
+  {
+    "title": "Closure over Object Property",
+    "code": "function outer(obj){ return () => obj.value; }\nlet o={value:1};\nlet fn=outer(o);",
+    "question": "What happens if o.value changes?",
+    "answer": "fn() returns the updated value",
+    "explanation": "Closure captures the reference to the object, not the primitive."
+  },
+  {
+    "title": "Closure and Babel Transpile",
+    "code": "const makeCounter = () => { let c=0; return () => ++c; };",
+    "question": "How is this transpiled to ES5?",
+    "answer": "Using IIFE with var for c, returning inner function",
+    "explanation": "ES6 arrow functions are converted to ES5 functions; closures are preserved."
+  },
+  {
+    "title": "Multiple Closures Sharing State",
+    "code": "function factory(){ let x=0; return [()=>++x, ()=>++x]; }\nconst [a,b]=factory();",
+    "question": "Do 'a' and 'b' share the same 'x'?",
+    "answer": "Yes",
+    "explanation": "Both functions close over the same variable in one scope."
+  },
+  {
+    "title": "Closure Over Let vs Var",
+    "code": "function f(){ for(var i=0;i<2;i++){ setTimeout(()=>console.log(i),0); } } f();",
+    "question": "What prints?",
+    "answer": "2,2",
+    "explanation": "Var is function-scoped; loop ends before timeouts execute. 'let' would capture per iteration."
+  },
+  {
+    "title": "Closure and Proxy Trap Mutation",
+    "code": "let obj={x:1};\nlet proxy=new Proxy(obj,{ set(t,p,v){ t[p]=v; return true; }});\nconst fn=()=>proxy.x;",
+    "question": "What does fn() reflect after proxy update?",
+    "answer": "Updated value",
+    "explanation": "Closure sees proxy reference; proxy trap modifies underlying object."
+  },
+  {
+    "title": "Closure with Function Identity",
+    "code": "function make(){ let x=1; return ()=>x; }\nconst a=make();\nconst b=make();",
+    "question": "Are 'a' and 'b' ===?",
+    "answer": "No",
+    "explanation": "Each call creates a new closure with a separate scope and function identity."
+  },
+  {
+    "title": "Closure with Circular Reference",
+    "code": "function outer(){ const obj={}; obj.self=obj; return ()=>obj; }",
+    "question": "Will GC collect obj?",
+    "answer": "Not until closure is discarded",
+    "explanation": "Closure holds reference; circular references are fine in modern GC if unreachable."
+  },
+  {
+    "title": "Closure in Async Loop Trap",
+    "code": "for(var i=0;i<3;i++){ setTimeout(()=>console.log(i),10); }",
+    "question": "What prints?",
+    "answer": "3,3,3",
+    "explanation": "Var is function-scoped; closure captures same i each iteration. Using let fixes this."
+  },
+  {
+    "title": "Closure with Memory Release",
+    "code": "let fn;\n{\n  let huge=[...Array(1e6).keys()];\n  fn=()=>huge[0];\n}\nfn();",
+    "question": "Is memory released?",
+    "answer": "No, huge is still referenced",
+    "explanation": "Closure keeps huge array alive until fn is discarded."
+  },
+  {
+    "title": "Closure in Nested IIFE",
+    "code": "(function(){ let x=1; window.fn=()=>x; })();",
+    "question": "What does fn() return?",
+    "answer": "1",
+    "explanation": "IIFE creates closure; fn retains access to x even after IIFE executed."
+  },
+  {
+    "title": "Closure and Object Mutation",
+    "code": "function makeObj(){ let obj={a:1}; return ()=>obj; }\nlet fn=makeObj(); let o=fn(); o.a=5;",
+    "question": "Does fn() reflect updated a?",
+    "answer": "Yes",
+    "explanation": "Closure captures reference; mutation affects all references."
+  },
+  {
+    "title": "Closure and WeakMap",
+    "code": "const wm=new WeakMap();\nfunction f(o){ wm.set(o,1); return ()=>wm.get(o); }",
+    "question": "Can GC collect o if no outside refs?",
+    "answer": "Yes",
+    "explanation": "WeakMap allows object to be GC’ed even if closure exists."
+  },
+  {
+    "title": "Closure in Higher-Order Function",
+    "code": "function hof(f){ let x=0; return (...args)=>f(...args)+x; }",
+    "question": "What is captured by closure?",
+    "answer": "Variable x",
+    "explanation": "Higher-order functions can close over local variables of outer scope."
+  },
+  {
+    "title": "Closure with Default Parameter",
+    "code": "function f(x=10){ return ()=>x; }",
+    "question": "Does closure capture default value?",
+    "answer": "Yes",
+    "explanation": "Default parameters are initialized in function scope; closure captures it."
+  },
+  {
+    "title": "Closure in Class Method",
+    "code": "class C{ constructor(){ this.x=0; } getFn(){ return ()=>this.x; } }",
+    "question": "Does closure retain 'this'?",
+    "answer": "Yes",
+    "explanation": "Arrow function closes over lexical this from class instance."
+  },
+  {
+    "title": "Closure with Conditional Scope",
+    "code": "function f(cond){ let x=0; if(cond){ let y=1; return ()=>x+y; } return ()=>x; }",
+    "question": "Does closure include y if cond is false?",
+    "answer": "No",
+    "explanation": "Closure only includes variables in its lexical scope path at creation."
+  },
+  {
+    "title": "Closure and IIFE with Async",
+    "code": "(async function(){ let x=0; window.fn=()=>++x; })();",
+    "question": "Does fn persist x?",
+    "answer": "Yes",
+    "explanation": "Even with async IIFE, closure captures lexical scope of x."
+  },
+  {
+    "title": "Closure Capturing Function Expression",
+    "code": "function f(){ let x=1; const g=function(){ return x; }; return g; }",
+    "question": "Does closure include g?",
+    "answer": "No, g is returned; closure captures x when g executes.",
+    "explanation": "Closure captures the variables referenced inside returned function."
+  },
+  {
+    "title": "Closure with Generator",
+    "code": "function* gen(){ let x=0; while(true){ yield x++; } }",
+    "question": "Does closure maintain x across yields?",
+    "answer": "Yes",
+    "explanation": "Generator function execution context preserves local variables in closure across yields."
+  },
+  {
+    "title": "Closure and Memoization",
+    "code": "function memo(f){ const cache={}; return x=>cache[x]??(cache[x]=f(x)); }",
+    "question": "What does closure store?",
+    "answer": "Cache object",
+    "explanation": "Closure keeps 'cache' alive across calls for memoization."
+  },
+  {
+    "title": "Closure and Deoptimization",
+    "code": "function f(){ let x=0; return ()=>{ x++; if(Math.random()<0.5) eval(''); return x; } }",
+    "question": "Why might JIT deoptimize?",
+    "answer": "Use of eval prevents predictable optimization.",
+    "explanation": "Closures with unpredictable constructs prevent inlining and context specialization."
+  },
+  {
+    "title": "Closure in Module Pattern",
+    "code": "const module=(function(){ let x=0; return {inc:()=>++x,get:()=>x}; })();",
+    "question": "Does closure hide x?",
+    "answer": "Yes",
+    "explanation": "Module pattern uses closure to encapsulate private state."
+  },
+  {
+    "title": "Closure Capturing Outer Function Arguments",
+    "code": "function f(a){ return ()=>a+1; }",
+    "question": "Is argument a captured?",
+    "answer": "Yes",
+    "explanation": "Function arguments are part of the function scope and can be closed over."
+  },
+  {
+    "title": "Closure and Subtle Loop Bug",
+    "code": "for(var i=0;i<3;i++){ setTimeout((()=>console.log(i))(),0); }",
+    "question": "What prints?",
+    "answer": "0,1,2",
+    "explanation": "IIFE captures each i value in its own closure per iteration."
+  },
+  {
+    "title": "Closure and Function Scope Pollution",
+    "code": "var x=0; function f(){ return function(){ return x++; }; }",
+    "question": "Does inner function pollute global x?",
+    "answer": "Yes",
+    "explanation": "Using var in outer function accesses the global variable; closure captures it."
+  },
+  {
+    "title": "Closure with Captured Boolean",
+    "code": "function f(){ let b=true; return ()=>!b; }",
+    "question": "What happens on each call?",
+    "answer": "Returns false",
+    "explanation": "Closure captures initial b value; unless mutated, it remains true."
+  },
+  {
+    "title": "Closure with SetTimeout inside Loop",
+    "code": "for(var i=0;i<3;i++){ setTimeout(()=>console.log(i),10); }",
+    "question": "What prints?",
+    "answer": "3,3,3",
+    "explanation": "Var is function scoped; closure captures same i. Using let fixes it."
+  },
+  {
+    "title": "Closure with Captured Array",
+    "code": "function f(){ let arr=[1]; return ()=>arr.push(arr.length)&&arr; }",
+    "question": "What happens on calls?",
+    "answer": "[1,2], [1,2,3], [1,2,3,4], ...",
+    "explanation": "Closure retains array reference; mutations accumulate over calls."
+  },
+  {
+    "title": "Closure and Lexical 'this'",
+    "code": "function f(){ this.x=1; return ()=>this.x; }",
+    "question": "What does returned function access?",
+    "answer": "Lexical this of call site",
+    "explanation": "Arrow functions capture lexical this; regular functions would differ."
+  },
+  {
+    "title": "Closure Capturing Const Object",
+    "code": "function f(){ const obj={v:1}; return ()=>obj.v; }",
+    "question": "Can obj properties change?",
+    "answer": "Yes",
+    "explanation": "Const prevents reassignment, but properties are mutable; closure sees updates."
+  },
+  {
+    "title": "Closure in Recursive Function",
+    "code": "function f(){ let x=0; function r(){ x++; if(x<3) r(); return x; } return r; }",
+    "question": "Does x accumulate?",
+    "answer": "Yes",
+    "explanation": "Closure captures x across recursive calls."
+  },
+  {
+    "title": "Closure with Nested Function Returning Closure",
+    "code": "function f(){ let x=1; return function(){ return function(){ return x; }; }; }",
+    "question": "Does inner function access x?",
+    "answer": "Yes",
+    "explanation": "Each nested function can access variables in all outer lexical scopes."
+  },
+  {
+    "title": "Closure and WeakRef",
+    "code": "let obj={x:1}; let ref=new WeakRef(obj); const fn=()=>ref.deref();",
+    "question": "Can obj be GC'ed?",
+    "answer": "Yes",
+    "explanation": "WeakRef allows object to be garbage collected even if closure exists."
+  },
+  {
+    "title": "Closure with Shared Module State",
+    "code": "// module.js\nlet state=0;\nexport function get(){ return state; }\nexport function inc(){ state++; return state; }",
+    "question": "Is state shared across imports?",
+    "answer": "Yes",
+    "explanation": "Module variables are closures that persist across all importers."
+  }
+]
