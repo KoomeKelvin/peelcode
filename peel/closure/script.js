@@ -1,6 +1,5 @@
-import { createCodeShot } from 'codeshoot';
-import 'codeshoot/dist/style.css';
-
+import { createCodeShot } from '/node_modules/codeshoot/dist/codeshoot.js';
+import '/node_modules/codeshoot/dist/style.css';
 
 
 let challenges = [];
