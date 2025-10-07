@@ -1,5 +1,9 @@
 import { createCodeShot } from 'codeshoot';
-import 'codeshoot/dist/style.css';
+//import 'codeshoot/dist/style.css';
+import '../../node_modules/codeshoot/dist/style.css';
+
+
+
 
 let challenges = [];
 let current = Number(localStorage.getItem('currentChallengeIndex')) || 0;
