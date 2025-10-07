@@ -1,4 +1,4 @@
-import { createCodeShot } from './codeshoot.js';
+import { createCodeShot } from '../../node_modules/codeshoot/dist/codeshoot.js';
 
 
 let challenges = [];
