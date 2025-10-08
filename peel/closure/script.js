@@ -29,7 +29,7 @@ function getRandomTheme() {
 
 // Load challenges from JSON
 async function loadChallenges() {
-  const res = await fetch('peel/closure/challenges.json');
+  const res = await fetch('/peel/closure/challenges.json');
   challenges = await res.json();
   showChallenge();
   updateProgressBar();
