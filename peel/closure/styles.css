@@ -209,6 +209,7 @@ button:hover { background: var(--btn-hover); transform: scale(1.03); }
   .answer-area {
     width: 100%;
     max-width: 100%;
+    overflow-x:auto;
   }
 
   /* add slight bottom padding to avoid visual crowding */
