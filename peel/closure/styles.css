@@ -149,7 +149,8 @@ main {
   padding: 1rem;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  overflow-x: auto;       /* ✅ allow horizontal scroll */
+  overflow-y: visible;
   box-shadow: 0 4px 20px rgba(0,0,0,0.15);
   transition: background 0.4s, color 0.4s, border 0.4s;
   min-height: 320px;
@@ -201,7 +202,8 @@ button:hover { background: var(--btn-hover); transform: scale(1.03); }
 /* Responsive */
 @media (max-width: 900px) {
   .challenge-area { flex-direction: column; }
-  .code-area, .answer-area { width: 95%; max-width: 95%; min-height: 260px; }
+  .code-area, .answer-area { width: 95%; max-width: 95%; min-height: 260px; overflow-x: auto;
+  overflow-y: visible; }
   textarea { min-height: 90px; font-size: 0.85rem; }
   button { min-width: 100px; }
   header { flex-direction: column; align-items: flex-start; }
