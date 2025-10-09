@@ -154,7 +154,6 @@ main {
   box-shadow: 0 4px 20px rgba(0,0,0,0.15);
   transition: background 0.4s, color 0.4s, border 0.4s;
   min-height: 320px;
-  max-width:500px;
 }
 
 .question { margin-bottom: 0.5rem; font-weight: bold; color: var(--accent); line-height: 1.4; }
