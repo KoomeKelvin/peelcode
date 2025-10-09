@@ -201,28 +201,57 @@ button:hover { background: var(--btn-hover); transform: scale(1.03); }
 /* Responsive */
 @media (max-width: 900px) {
   .challenge-area {
-    flex-direction: column;
-    gap: 1rem;
-  }
+  flex-direction: column;
+  gap: 1rem;
+}
 
-  .code-area,
-  .answer-area {
-    width: 95%;
-    max-width: 95%;
-    min-height: 260px;
-    overflow: hidden; /* prevent visual overlap */
-  }
-  /* Preserve built-in CodeShoot scroll */
-  .code-area .codeshoot pre {
-    overflow-x: auto;
-    max-width: 100%;
-    white-space: pre;
-    -webkit-overflow-scrolling: touch;
-  }
-  textarea { min-height: 90px; font-size: 0.85rem; }
-  button { min-width: 100px; }
-  header { flex-direction: column; align-items: flex-start; }
-  .theme-btn { width: 30px; height: 30px; align-self: flex-end; }
+.code-area,
+.answer-area {
+  width: 95%;
+  max-width: 95%;
+  min-height: 260px;
+  overflow: visible;           /* let content breathe */
+  position: relative;          /* contain visuals */
+  margin-bottom: 1.5rem;       /* avoid stacking overlap */
+  z-index: 1;                  /* keep next section below */
+}
+
+/* Preserve built-in CodeShoot scroll */
+.code-area .codeshoot,
+.answer-area .codeshoot {
+  max-width: 100%;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.code-area .codeshoot pre {
+  overflow-x: auto;
+  max-width: 100%;
+  white-space: pre;
+  -webkit-overflow-scrolling: touch;
+}
+
+textarea {
+  min-height: 90px;
+  font-size: 0.85rem;
+}
+
+button {
+  min-width: 100px;
+}
+
+header {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.theme-btn {
+  width: 30px;
+  height: 30px;
+  align-self: flex-end;
+}
+
 }
 
 @media (max-width: 480px) {
