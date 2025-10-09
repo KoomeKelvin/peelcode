@@ -20,11 +20,6 @@ body.light {
 
 * { box-sizing: border-box; }
 
-.codeshoot-container pre {
-  overflow-x: auto !important;
-  white-space: pre !important;
-}
-
 
 body {
   background: var(--bg-color);
@@ -219,4 +214,25 @@ button:hover { background: var(--btn-hover); transform: scale(1.03); }
   h1 { font-size: 1.3rem; }
   #xp-display { font-size: 0.85rem; }
   button { padding: 8px 12px; font-size: 0.85rem; }
+}
+
+/* Make only the CodeShoot code block scrollable */
+.codeshoot-container pre,
+.codeshoot pre {
+  overflow-x: auto !important;
+  white-space: pre !important;
+  max-width: 100%;
+  display: block;
+}
+
+/* Optional: smoother scrollbar styling */
+.codeshoot-container pre::-webkit-scrollbar,
+.codeshoot pre::-webkit-scrollbar {
+  height: 8px;
+}
+
+.codeshoot-container pre::-webkit-scrollbar-thumb,
+.codeshoot pre::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
 }
