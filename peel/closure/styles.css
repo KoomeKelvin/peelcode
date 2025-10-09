@@ -20,6 +20,12 @@ body.light {
 
 * { box-sizing: border-box; }
 
+.codeshoot-container pre {
+  overflow-x: auto !important;
+  white-space: pre !important;
+}
+
+
 body {
   background: var(--bg-color);
   color: var(--text-color);
