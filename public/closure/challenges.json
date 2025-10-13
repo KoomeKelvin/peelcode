@@ -210,13 +210,6 @@
 "explanation": "Private helper function is closed over by the public `run` method in the module."
 },
 {
-"title": "Closures and Event Delegation (conceptual)",
-"code": "function delegate(parent, selector, handler) {\n  parent.addEventListener('click', function(e){\n    if (e.target.matches(selector)) handler.call(e.target, e);\n  });\n}\n// cannot run here, conceptual: closure captures handler and selector",
-"question": "What value do closures provide in event delegation?",
-"answer": "they keep selector and handler available when event occurs",
-"explanation": "Delegation relies on closures to retain handler/selector across time until events fire."
-},
-{
 "title": "Closure with Generator",
 "code": "function counterGen() {\n  let i = 0;\n  return function* () { while(true) yield ++i; };\n}\nconst g = counterGen()();\nconsole.log(g.next().value);\nconsole.log(g.next().value);",
 "question": "What prints?",
@@ -264,13 +257,6 @@
 "question": "What prints?",
 "answer": "12",
 "explanation": "Closure captures `local` binding but references `global` by name; later changes to `global` affect the result."
-},
-{
-"title": "Closure with Event Listener Removal",
-"code": "function attach(el) {\n  function handler() { console.log('clicked'); }\n  el.addEventListener('click', handler);\n  return () => el.removeEventListener('click', handler);\n}\n// conceptual: attach keeps handler reference so removal works",
-"question": "Why does returning the remover function work?",
-"answer": "because the returned function closes over the same handler reference",
-"explanation": "Storing `handler` in closure ensures removeEventListener receives the exact reference originally registered."
 },
 {
 "title": "Closures & JSON Serialization (no closure transfer)",
@@ -603,13 +589,6 @@
 "explanation": "Each iteration's `let` scope is independent; `await` yields control but preserved `i` per iteration."
 },
 {
-"title": "Closure & Transpiled var->let pitfalls (conceptual)",
-"code": "// Conceptual: transpiling code that uses block scope to ES5 may simulate let via IIFE capturing\n// expected behavior: per-iteration capture to avoid late-binding",
-"question": "Why transpilers wrap loop bodies with IIFEs when converting `let` to `var`?",
-"answer": "to create per-iteration lexical scope so closures capture correct values",
-"explanation": "Transpilers emulate block scoping by creating a fresh scope per iteration so closures bind intended values."
-},
-{
 "title": "Closure & Dynamic Eval capturing",
 "code": "function maker(){ const a = 1; return function(){ return eval('a'); }; }\nconsole.log(maker()());",
 "question": "What prints?",
@@ -672,13 +651,6 @@
 "question": "What prints?",
 "answer": "1",
 "explanation": "Closure holds retry count and exposes an async wrapper that retries the inner `fn` preserving state across attempts."
-},
-{
-"title": "Closure & Stale Props in React-like Hook (conceptual)",
-"code": "// conceptual example: closures in event handlers see stale props unless updated via ref\nfunction useHandler(props){ let latest = props; return ()=> latest; }\n// indicates stale/updated refs handling pattern",
-"question": "Why do React event handlers sometimes see stale props within closures?",
-"answer": "Because they close over the props at creation time; unless a ref or state update is used, the closure keeps old values.",
-"explanation": "Recommended fix: use refs or ensure handlers are recreated when dependencies change."
 },
 {
 "title": "Closure & Memoize with WeakMap per object key",
