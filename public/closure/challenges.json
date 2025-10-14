@@ -326,7 +326,7 @@
 "title": "Closure & Module with Lazy Init",
 "code": "const Lazy = (function(){\n  let value;\n  return {\n    get(){ if(value===undefined) value = Math.random(); return value; }\n  };\n})();\nconsole.log(Lazy.get());\nconsole.log(Lazy.get());",
 "question": "What prints (first and second lines equal or differ)?",
-"answer": "same number\nsame number",
+"answer": "equal",
 "explanation": "Lazy initialization stores `value` in the closure the first time, subsequent calls return same value."
 },
 {
