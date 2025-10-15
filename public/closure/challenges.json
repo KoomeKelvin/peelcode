@@ -522,7 +522,7 @@
 "title": "Closure and Stale State in setInterval vs using function that references latest state",
 "code": "function start(){\n  let v = 0;\n  setInterval(()=>console.log(v),10);\n  return () => v++;\n}\nconst inc = start();\ninc();\ninc();",
 "question": "What prints (approx; assume two intervals tick)?",
-"answer": "0\n0\n1\n2",
+"answer": "2\n2",
 "explanation": "Interval callback prints latest `v` each tick; increments via returned function update closed-over variable."
 },
 {
