@@ -561,13 +561,6 @@
 "explanation": "Module stores `impl` in closure and allows swapping implementation at runtime via `set`."
 },
 {
-"title": "Closure and Mutable Defaults (gotcha)",
-"code": "function make(list=[]){ return ()=>list.length; }\nconst a = make();\nconst b = make();\na(); b();",
-"question": "What potential issue arises with the default `list` argument?",
-"answer": "shared default mutable object across calls",
-"explanation": "Default parameter array is shared at function definition time; closures can end up sharing the same mutable default if mutated."
-},
-{
 "title": "Closure & Proxy forwarding with private state",
 "code": "function secretProxy(s){\n  const priv = {s};\n  return new Proxy({}, { get(){ return priv.s; } });\n}\nconsole.log(secretProxy(9).anything);",
 "question": "What prints?",
