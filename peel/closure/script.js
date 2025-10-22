@@ -12,6 +12,9 @@ const body = document.body;
 const progressBar = document.getElementById('progress-bar');
 const progressText = document.getElementById('progress-text');
 
+const checkBtn = document.getElementById('check-btn');
+const nextBtn = document.getElementById('next-btn');
+
 xpDisplay.innerText = `Peels: ${xp}`;
 
 // Array of available CodeShoot themes
@@ -44,14 +47,36 @@ function showChallenge() {
 
   // ✅ Handle end of challenges gracefully
   if (current >= challenges.length) {
-    app.innerHTML = '';
-    question.innerText = '🎉 All challenges completed!';
+    // Hide interactive buttons
+    checkBtn.style.display = 'none';
+    nextBtn.style.display = 'none';
+    userAnswer.style.display = 'none';
+
+    // Show final message
+    app.innerHTML = `
+      <div style="text-align:center; padding:40px;">
+        <h2 style="color:#2ea043;">🎉 Congratulations!</h2>
+        <p>You’ve completed all ${challenges.length} challenges!</p>
+        <button id="restart-btn" style="margin-top:20px; padding:8px 16px; border-radius:8px; background:#2ea043; color:white; border:none; cursor:pointer;">
+          Restart
+        </button>
+      </div>
+    `;
+
     feedback.style.color = '#2ea043';
     feedback.innerText = '✅ You finished all challenges!';
     progressBar.style.width = '100%';
     progressText.innerText = '100% completed';
+
+    // 🎯 Add restart event
+    document.getElementById('restart-btn').addEventListener('click', resetProgress);
     return;
   }
+
+  // Show buttons normally if not done
+  checkBtn.style.display = 'inline-block';
+  nextBtn.style.display = 'inline-block';
+  userAnswer.style.display = 'block';
 
   const challenge = challenges[current];
 
@@ -85,16 +110,16 @@ function showChallenge() {
   }
 }
 
-// Update progress bar
+// ✅ Always clamp XP and progress
 function updateProgressBar() {
-  const percent = (xp / challenges.length) * 100;
-  const safePercent = Math.min(percent, 100); // avoid overflow
-  progressBar.style.width = safePercent + '%';
+  const safeXp = Math.min(xp, challenges.length);
+  const percent = (safeXp / challenges.length) * 100;
+  progressBar.style.width = percent + '%';
   if (progressText)
-    progressText.innerText = `${Math.round(safePercent)}% completed`;
+    progressText.innerText = `${Math.round(percent)}% completed`;
 }
 
-// Check answer
+// ✅ Fixed XP increment logic
 document.getElementById('check-btn').addEventListener('click', () => {
   const userAnswer = document.getElementById('user-answer').value.trim();
   const feedback = document.getElementById('feedback');
@@ -110,8 +135,8 @@ document.getElementById('check-btn').addEventListener('click', () => {
   }
 
   if (userAnswer === challenge.answer) {
-    // ✅ Increment XP until full completion
-    if (xp < challenges.length) xp += 1;
+    // ✅ sync XP with completed challenge index
+    if (xp < current + 1) xp = current + 1;
 
     feedback.style.color = '#2ea043';
     feedback.innerText = '✅ Correct! +1 Peel';
@@ -133,8 +158,7 @@ document.getElementById('next-btn').addEventListener('click', () => {
   const challenge = challenges[current];
 
   if (current >= challenges.length) {
-    feedback.style.color = '#2ea043';
-    feedback.innerText = '🎉 You already completed all challenges!';
+    showChallenge();
     return;
   }
 
@@ -152,12 +176,10 @@ document.getElementById('next-btn').addEventListener('click', () => {
 
   // ✅ Stop at last challenge
   if (current + 1 >= challenges.length) {
-    feedback.style.color = '#2ea043';
-    feedback.innerText = '🎉 All challenges completed!';
-    progressBar.style.width = '100%';
-    progressText.innerText = '100% completed';
     current = challenges.length;
     localStorage.setItem('currentChallengeIndex', current);
+    updateProgressBar();
+    showChallenge();
     return;
   }
 
@@ -167,6 +189,17 @@ document.getElementById('next-btn').addEventListener('click', () => {
   showChallenge();
   updateProgressBar();
 });
+
+// 🔄 Restart progress
+function resetProgress() {
+  localStorage.removeItem('peels');
+  localStorage.removeItem('currentChallengeIndex');
+  xp = 0;
+  current = 0;
+  xpDisplay.innerText = `Peels: 0`;
+  updateProgressBar();
+  showChallenge();
+}
 
 // Theme toggle (light/dark)
 themeToggle.addEventListener('click', () => {
