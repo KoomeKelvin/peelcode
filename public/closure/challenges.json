@@ -825,7 +825,7 @@
   {
     "title": "Closure with Mutable Captured Array",
     "code": "function fn(){\n   let arr=[1];\n return ()=>arr.push(2) && arr;\n}",
-    "question": "What happens on each call?",
+    "question": "What happens by the second call?",
     "answer": "[1,2], [1,2,2]",
     "explanation": "Closure retains reference; array is mutated each time."
   },
@@ -872,7 +872,7 @@
     "title": "Closure with Memory Release",
     "code": "let fn;\n{\n  let huge=[...Array(1e6).keys()];\n  fn=()=>huge[0];\n}\nfn();",
     "question": "Is memory released?",
-    "answer": "No, huge is still referenced",
+    "answer": "No",
     "explanation": "Closure keeps huge array alive until fn is discarded."
   },
   {
@@ -985,8 +985,8 @@
   {
     "title": "Closure with Captured Array",
     "code": "function f(){\n   let arr=[1];\n return ()=>arr.push(arr.length)&&arr;\n}",
-    "question": "What happens on calls?",
-    "answer": "[1,2], [1,2,3], [1,2,3,4], ...",
+    "question": "What happens on by the second call",
+    "answer": "[1,2], [1,2,3]",
     "explanation": "Closure retains array reference; mutations accumulate over calls."
   },
 
