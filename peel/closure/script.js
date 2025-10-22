@@ -33,6 +33,16 @@ function getRandomTheme() {
 async function loadChallenges() {
   const res = await fetch('/closure/challenges.json');
   challenges = await res.json();
+
+  // ✅ Clamp XP and current index to valid range once challenges are known
+  if (xp > challenges.length) xp = challenges.length;
+  if (current > challenges.length) current = challenges.length - 1;
+  if (current < 0) current = 0;
+
+  localStorage.setItem('peels', xp);
+  localStorage.setItem('currentChallengeIndex', current);
+
+  xpDisplay.innerText = `Peels: ${xp}`;
   showChallenge();
   updateProgressBar();
 }
@@ -47,12 +57,10 @@ function showChallenge() {
 
   // ✅ Handle end of challenges gracefully
   if (current >= challenges.length) {
-    // Hide interactive buttons
     checkBtn.style.display = 'none';
     nextBtn.style.display = 'none';
     userAnswer.style.display = 'none';
 
-    // Show final message
     app.innerHTML = `
       <div style="text-align:center; padding:40px;">
         <h2 style="color:#2ea043;">🎉 Congratulations!</h2>
@@ -68,25 +76,23 @@ function showChallenge() {
     progressBar.style.width = '100%';
     progressText.innerText = '100% completed';
 
-    // 🎯 Add restart event
-    document.getElementById('restart-btn').addEventListener('click', resetProgress);
+    document
+      .getElementById('restart-btn')
+      .addEventListener('click', resetProgress);
     return;
   }
 
-  // Show buttons normally if not done
   checkBtn.style.display = 'inline-block';
   nextBtn.style.display = 'inline-block';
   userAnswer.style.display = 'block';
 
   const challenge = challenges[current];
 
-  // Reset challenge UI
   app.innerHTML = '';
   explanation.innerText = '';
   userAnswer.value = '';
   question.innerText = challenge.question;
 
-  // Random theme per challenge
   const selectedTheme = body.classList.contains('light')
     ? 'default'
     : getRandomTheme();
@@ -104,7 +110,6 @@ function showChallenge() {
     enablePaste: true
   });
 
-  // Clear feedback for new challenge
   if (!feedback.innerText.includes('⚠️')) {
     feedback.innerText = '';
   }
@@ -113,20 +118,22 @@ function showChallenge() {
 // ✅ Always clamp XP and progress
 function updateProgressBar() {
   const safeXp = Math.min(xp, challenges.length);
-  const percent = (safeXp / challenges.length) * 100;
-  progressBar.style.width = percent + '%';
+  const percent =
+    challenges.length > 0 ? (safeXp / challenges.length) * 100 : 0;
+  const safePercent = Math.min(percent, 100);
+  progressBar.style.width = safePercent + '%';
   if (progressText)
-    progressText.innerText = `${Math.round(percent)}% completed`;
+    progressText.innerText = `${Math.round(safePercent)}% completed`;
 }
 
 // ✅ Fixed XP increment logic
-document.getElementById('check-btn').addEventListener('click', () => {
+checkBtn.addEventListener('click', () => {
   const userAnswer = document.getElementById('user-answer').value.trim();
   const feedback = document.getElementById('feedback');
   const explanation = document.getElementById('explanation');
   const challenge = challenges[current];
 
-  if (!challenge) return; // safety guard
+  if (!challenge) return;
 
   if (userAnswer === '') {
     feedback.style.color = '#f85149';
@@ -152,7 +159,7 @@ document.getElementById('check-btn').addEventListener('click', () => {
 });
 
 // Next challenge
-document.getElementById('next-btn').addEventListener('click', () => {
+nextBtn.addEventListener('click', () => {
   const feedback = document.getElementById('feedback');
   const userAnswer = document.getElementById('user-answer').value.trim();
   const challenge = challenges[current];
@@ -170,11 +177,11 @@ document.getElementById('next-btn').addEventListener('click', () => {
 
   if (userAnswer !== challenge.answer) {
     feedback.style.color = '#f85149';
-    feedback.innerText = '⚠️ You must pass the current challenge before moving on!';
+    feedback.innerText =
+      '⚠️ You must pass the current challenge before moving on!';
     return;
   }
 
-  // ✅ Stop at last challenge
   if (current + 1 >= challenges.length) {
     current = challenges.length;
     localStorage.setItem('currentChallengeIndex', current);
@@ -183,7 +190,6 @@ document.getElementById('next-btn').addEventListener('click', () => {
     return;
   }
 
-  // Proceed to next challenge
   current += 1;
   localStorage.setItem('currentChallengeIndex', current);
   showChallenge();
