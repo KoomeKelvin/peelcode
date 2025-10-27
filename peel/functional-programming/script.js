@@ -2,13 +2,15 @@
 import { createCodeShot } from '/node_modules/codeshoot/dist/codeshoot.js';
 import '/node_modules/codeshoot/dist/style.css';
 
-// CONFIG
+// CONFIG: path to the JSON challenges file
 const CHALLENGES_PATH = '/functional-programming/challenges.json';
 
 let challenges = [];
 let currentIndex = Number(localStorage.getItem('currentChallengeIndex')) || 0;
 let xp = parseInt(localStorage.getItem('peels') || '0', 10) || 0;
-let selectedLevelNumber = 1;
+let selectedLevelNumber = 1; // 1..3
+
+// per-challenge level progress persisted as { [id]: { "1":bool, "2":bool, "3":bool } }
 let progress = JSON.parse(localStorage.getItem('fc_progress') || '{}');
 
 const el = {
@@ -38,38 +40,36 @@ const el = {
   sidebarDesc: document.getElementById('sidebar-desc')
 };
 
-// ------------------- Helpers -------------------
-function saveState() {
+const themes = [ 'okaida','default','coy','funky','okadia','tomorrow','solarized','twilight','dark' ];
+const randomTheme = () => themes[Math.floor(Math.random()*themes.length)];
+
+// ---------------- helpers ----------------
+function saveState(){
   localStorage.setItem('peels', String(xp));
   localStorage.setItem('currentChallengeIndex', String(currentIndex));
   localStorage.setItem('fc_progress', JSON.stringify(progress));
   el.xpDisplay.innerText = `Peels: ${xp}`;
 }
 
-function ensureProgressFor(id) {
-  if (!progress[id]) progress[id] = { "1": false, "2": false, "3": false };
+function ensureProgressFor(id){
+  if(!progress[id]) progress[id] = { "1": false, "2": false, "3": false };
 }
 
-function deepEqual(a, b) {
-  try { return JSON.stringify(a) === JSON.stringify(b); }
-  catch { return false; }
+function deepEqual(a,b){
+  try { return JSON.stringify(a) === JSON.stringify(b); } catch(e){ return false; }
 }
 
-function escapeHtml(str = '') {
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
-}
+function escapeHtml(str=''){ return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
-// Deserialize inline functions from test cases
-function deserializeInput(v) {
+// Deserialize inputs (allows inline function descriptors in testcases)
+function deserializeInput(v){
   if (Array.isArray(v)) return v.map(deserializeInput);
   if (v && typeof v === 'object') {
     if (v.type === 'inline' && typeof v.code === 'string') {
       try {
+        // eslint-disable-next-line no-new-func
         return (new Function(`return (${v.code})`))();
-      } catch {
+      } catch(e){
         return v.code;
       }
     }
@@ -80,39 +80,86 @@ function deserializeInput(v) {
   return v;
 }
 
-// Validate purity of user code
-function validatePurity(code, rules = { required: [], forbidden: [] }) {
+// Purity validation with required/forbidden keywords
+function validatePurity(code, rules = { required: [], forbidden: [] }){
   const lower = code.toLowerCase();
   if (!rules) return { passed: true };
-
-  for (const forb of (rules.forbidden || [])) {
-    const rx = new RegExp(`\\b${forb}\\b`, 'i');
+  for (const forb of (rules.forbidden || [])){
+    if (!forb) continue;
+    // word boundary
+    const rx = new RegExp(`\\b${forb.replace(/[-/\\^$*+?.()|[\]{}]/g,'\\$&')}\\b`, 'i');
     if (rx.test(lower)) return { passed: false, reason: `Forbidden: "${forb}"` };
   }
-  for (const req of (rules.required || [])) {
-    const rx = new RegExp(`\\b${req.replace(/\.\.\./g, '')}\\b`, 'i');
+  for (const req of (rules.required || [])){
+    if (!req) continue;
+    const sanitized = req.replace(/\.\.\./g, '').replace(/[-/\\^$*+?.()|[\]{}]/g,'\\$&');
+    const rx = new RegExp(`\\b${sanitized}\\b`, 'i');
     if (!rx.test(lower)) return { passed: false, reason: `Required: "${req}"` };
   }
   return { passed: true };
 }
 
-// Execute user code safely
+// Execute user code in a lightweight wrapper
+// Execute user code in a lightweight wrapper
 function runUserSolve(userCode, args) {
   try {
+    // 🩵 Strip "export" so user can write ES-module style code
     userCode = userCode.replace(/\bexport\s+(function|const|let|var)\s+/g, '$1 ');
+
+    // 🧩 Dynamically build a wrapper returning the solve function
+    // eslint-disable-next-line no-new-func
     const wrapper = new Function(`${userCode}; return typeof solve === 'function' ? solve : null;`);
     const solveFn = wrapper();
-    if (typeof solveFn !== 'function') return { error: 'No function named "solve" found.', result: null };
 
-    const result = Array.isArray(args) ? solveFn.apply(null, args) : solveFn(args);
+    if (typeof solveFn !== 'function') {
+      return { error: 'No function named "solve" found.', result: null };
+    }
+
+    // 🔍 Normalize input for flexible test case structures
+    let result;
+    if (Array.isArray(args)) {
+      // If input looks like [1,2,3] -> pass directly
+      if (!Array.isArray(args[0]) && args.every(v => typeof v !== 'object')) {
+        result = solveFn(args);
+      }
+      // If input is [[1,2,3]] or [obj1, obj2] -> spread as args
+      else {
+        result = solveFn.apply(null, args);
+      }
+    } else {
+      // Non-array input, pass as single argument
+      result = solveFn(args);
+    }
+
     return { error: null, result };
   } catch (err) {
-    return { error: err.message || String(err), result: null };
+    return {
+      error: err && err.message ? String(err.message) : String(err),
+      result: null
+    };
   }
 }
 
-// ------------------- UI -------------------
-function updateProgressUI() {
+
+
+// Show CodeShoot preview
+function renderCodePreview(code, title = 'Code') {
+  el.app.innerHTML = '';
+  createCodeShot({
+    code,
+    title,
+    language: 'javascript',
+    theme: document.body.classList.contains('light') ? 'default' : randomTheme(),
+    container: el.app,
+    enableDownload: true,
+    enableCopy: true,
+    enableFocus: true,
+    enableInput: false
+  });
+}
+
+// ---------------- UI Rendering ----------------
+function updateProgressUI(){
   const total = challenges.length || 0;
   const completed = Object.keys(progress).filter(id => {
     const p = progress[id];
@@ -125,12 +172,12 @@ function updateProgressUI() {
   el.xpDisplay.innerText = `Peels: ${xp}`;
 }
 
-function renderLevelButtons(ch) {
+function renderLevelButtons(ch){
   ensureProgressFor(ch.id);
   el.levelBtns.forEach(btn => {
     const lvl = btn.dataset.level;
     const passed = !!progress[ch.id][lvl];
-    const prevPassed = lvl === "1" ? true : !!progress[ch.id][String(Number(lvl) - 1)];
+    const prevPassed = lvl === "1" ? true : !!progress[ch.id][String(Number(lvl)-1)];
     btn.disabled = !prevPassed;
     btn.classList.toggle('passed', passed);
     btn.classList.toggle('locked', !prevPassed && !passed);
@@ -138,59 +185,63 @@ function renderLevelButtons(ch) {
   });
 }
 
-function renderCodePreview(code, title = 'Code') {
-  el.app.innerHTML = '';
-  createCodeShot({
-    code,
-    title,
-    language: 'javascript',
-    theme: document.body.classList.contains('light') ? 'default' : 'twilight',
-    container: el.app,
-    enableDownload: true,
-    enableCopy: true,
-    enableFocus: true,
-    enableInput: false
-  });
+function loadDraft(chId, lvlNum){
+  const key = `draft_${chId}_L${lvlNum}`;
+  return localStorage.getItem(key) || '';
 }
 
-function renderChallenge() {
+function saveDraft(chId, lvlNum, code){
+  localStorage.setItem(`draft_${chId}_L${lvlNum}`, code);
+}
+
+// Main render
+function renderChallenge(){
   const ch = challenges[currentIndex];
   if (!ch) {
+    // All completed UI
     el.challengeTitle.innerText = 'All challenges complete';
-    el.app.innerHTML = `<div class="done">🎉 You finished all challenges!</div>`;
+    el.challengeCategory.innerText = '';
+    el.challengeDesc.innerText = 'Congratulations — you finished the whole set!';
+    el.app.innerHTML = `<div class="done">🎉 You completed all ${challenges.length} challenges.</div>`;
     return;
   }
-
   ensureProgressFor(ch.id);
   const lvlKey = `Level ${selectedLevelNumber}`;
   const level = ch.levels[lvlKey] || ch.levels['Level 1'];
 
-  el.challengeTitle.innerText = ch.title;
+  el.challengeTitle.innerText = ch.title || ch.id;
   el.challengeCategory.innerText = ch.category || '';
   el.challengeDesc.innerText = ch.description || '';
+
   renderLevelButtons(ch);
 
-  const starter = level.starterCode || level.bestPractice || '// implement solve(...)';
+  const starter = level.starterCode || (level.bestPractice || '// implement solve(...)');
   renderCodePreview(starter, `${ch.title} — ${level.label || lvlKey}`);
-  el.textarea.value = localStorage.getItem(`draft_${ch.id}_L${selectedLevelNumber}`) || starter;
+  el.textarea.value = loadDraft(ch.id, selectedLevelNumber) || starter;
+  el.textarea.placeholder = level.validationHint || '';
 
+  el.sidebarTitle.innerText = `${ch.title}`;
+  el.sidebarDesc.innerText = ch.description || '';
   el.validationHint.innerText = level.validationHint || '—';
-  el.bestPractice.innerText = '';
+  el.bestPractice.innerText = 'Run tests to show canonical best practice snippet.';
   el.feedback.innerText = '';
   el.testConsole.innerHTML = '';
   el.insight.innerHTML = '';
 }
 
-// ------------------- Logic -------------------
-function runTestsForLevel(ch, lvlNum, userCode) {
+// Run tests for current level with user code
+function runTestsForLevel(ch, lvlNum, userCode){
   const lvlKey = `Level ${lvlNum}`;
   const level = ch.levels[lvlKey];
-
-  const purity = validatePurity(userCode, level.validationRules);
-  if (!purity.passed) return { ok: false, message: purity.reason };
-
-  for (const t of (level.testCases || [])) {
-    let inputs = Array.isArray(t.input) ? t.input : [t.input];
+  // purity
+  if (level.validationRules) {
+    const p = validatePurity(userCode, level.validationRules);
+    if (!p.passed) return { ok: false, message: p.reason };
+  }
+  // each test case
+  for (const t of (level.testCases || [])){
+    let inputs = t.input;
+    if (!Array.isArray(inputs)) inputs = [inputs];
     inputs = inputs.map(deserializeInput);
     const run = runUserSolve(userCode, inputs.length === 1 ? inputs[0] : inputs);
     if (run.error) return { ok: false, message: `Runtime error: ${run.error}` };
@@ -201,86 +252,129 @@ function runTestsForLevel(ch, lvlNum, userCode) {
   return { ok: true };
 }
 
-function appendConsoleLine(msg, kind = 'info') {
-  const line = document.createElement('div');
-  line.className = `console-line ${kind}`;
-  line.innerHTML = escapeHtml(msg);
-  el.testConsole.prepend(line);
+// UI: show test-by-test console
+function appendConsoleLine(msg, kind='info'){
+  const eln = document.createElement('div');
+  eln.className = `console-line ${kind}`;
+  eln.innerHTML = escapeHtml(msg);
+  el.testConsole.prepend(eln);
 }
 
-// ------------------- Event Handlers -------------------
-function bindOnce(target, event, handler) {
-  if (!target.dataset.bound) {
-    target.addEventListener(event, handler);
-    target.dataset.bound = 'true';
-  }
-}
-
-// ✅ Run Tests
-bindOnce(el.checkBtn, 'click', async () => {
+// Event handlers
+el.checkBtn.addEventListener('click', async () => {
   const ch = challenges[currentIndex];
   if (!ch) return;
-  const lvl = selectedLevelNumber;
+
+  // 🔒 Disable button while running
+  el.checkBtn.disabled = true;
+  el.checkBtn.textContent = 'Running...';
+
+  const lvlNum = selectedLevelNumber;
   const code = el.textarea.value;
 
-  localStorage.setItem(`draft_${ch.id}_L${lvl}`, code);
+  saveDraft(ch.id, lvlNum, code);
   el.testConsole.innerHTML = '';
   el.feedback.style.color = '#999';
-  el.feedback.innerText = `⏳ Running Level ${lvl} tests...`;
-  appendConsoleLine(`Running Level ${lvl} tests...`, 'meta');
+  el.feedback.innerText = '⏳ Running tests...';
+  appendConsoleLine(`Running Level ${lvlNum} tests...`, 'meta');
 
-  await new Promise(r => setTimeout(r, 300));
+  // Small fake delay for smoother feedback animation
+  await new Promise(r => setTimeout(r, 400));
 
-  const res = runTestsForLevel(ch, lvl, code);
-  el.testConsole.innerHTML = ''; // clear duplicate console
-  appendConsoleLine(`Running Level ${lvl} tests...`, 'meta');
+  const res = runTestsForLevel(ch, lvlNum, code);
+
+  // ♻️ Always re-enable the button afterwards
+  el.checkBtn.disabled = false;
+  el.checkBtn.textContent = 'Run Tests';
+
+  // 🧹 Clear "Running tests..." message once we have feedback
+  el.feedback.innerText = '';
 
   if (!res.ok) {
     el.feedback.style.color = '#f85149';
     el.feedback.innerText = `❌ ${res.message}`;
-    appendConsoleLine(res.message, 'error');
     return;
   }
 
+  // ✅ PASSED
   ensureProgressFor(ch.id);
-  progress[ch.id][String(lvl)] = true;
+  progress[ch.id][String(lvlNum)] = true;
   el.feedback.style.color = '#2ea043';
-  el.feedback.innerText = `✅ Level ${lvl} cleared!`;
-  appendConsoleLine(`✅ Level ${lvl} passed.`, 'success');
+  el.feedback.innerText = `✅ Level ${lvlNum} cleared!`;
+  appendConsoleLine(`✅ Level ${lvlNum} passed.`, 'success');
   renderLevelButtons(ch);
 
-  const allCleared = progress[ch.id]['1'] && progress[ch.id]['2'] && progress[ch.id]['3'];
-  if (allCleared && !localStorage.getItem(`completed_${ch.id}`)) {
-    xp += 1;
-    localStorage.setItem(`completed_${ch.id}`, '1');
-    appendConsoleLine(`🎉 Challenge complete — +1 Peel awarded!`, 'success');
+  // 🥇 XP and next level logic remain unchanged
+  if (progress[ch.id]['1'] && progress[ch.id]['2'] && progress[ch.id]['3']) {
+    const completedKey = `completed_${ch.id}`;
+    if (!localStorage.getItem(completedKey)) {
+      xp += 1;
+      localStorage.setItem(completedKey, '1');
+      appendConsoleLine(`🎉 Challenge complete — +1 Peel awarded!`, 'success');
+      el.bestPractice.innerText =
+        (ch.levels['Level 3'] && ch.levels['Level 3'].bestPractice) ||
+        (ch.levels['Level 1'] && ch.levels['Level 1'].bestPractice) ||
+        '';
+      el.insight.innerHTML = `<div class="bp"><pre>${escapeHtml(el.bestPractice.innerText)}</pre></div>`;
+    }
   }
 
   saveState();
   updateProgressUI();
+
+  // 🚀 Auto move to next level
+  const nextLevel = lvlNum + 1;
+  const hasNext = nextLevel <= 3 && ch.levels[`Level ${nextLevel}`];
+  if (hasNext) {
+    // Show temporary message for "Moving to Level X"
+    el.feedback.style.color = '#2ea043';
+    el.feedback.innerText = `Moving to Level ${nextLevel}...`;
+
+    // Wait before switching level so the message shows briefly
+    setTimeout(() => {
+      selectedLevelNumber = nextLevel;
+      renderChallenge();
+      // 🧹 Remove the "Moving..." message after short delay
+      setTimeout(() => { el.feedback.innerText = ''; }, 1500);
+    }, 1000);
+  } else {
+    el.feedback.style.color = '#2ea043';
+    el.feedback.innerText = '🎉 All levels cleared! Ready for Next Challenge!';
+    // Optional: clear after a few seconds
+    setTimeout(() => { el.feedback.innerText = ''; }, 2500);
+  }
 });
 
-// ✅ Next Challenge
-bindOnce(el.nextBtn, 'click', () => {
+
+
+
+el.nextBtn.addEventListener('click', () => {
   const ch = challenges[currentIndex];
   if (!ch) return;
-  const done = progress[ch.id]['1'] && progress[ch.id]['2'] && progress[ch.id]['3'];
+  const done = progress[ch.id] && progress[ch.id]['1'] && progress[ch.id]['2'] && progress[ch.id]['3'];
   if (!done) {
     el.feedback.style.color = '#f85149';
-    el.feedback.innerText = 'You must clear all levels first.';
+    el.feedback.innerText = 'You must clear all 3 levels before moving on.';
     return;
   }
-  currentIndex = (currentIndex + 1) % challenges.length;
-  selectedLevelNumber = 1;
-  saveState();
-  renderChallenge();
-  updateProgressUI();
+  if (currentIndex + 1 < challenges.length) {
+    currentIndex++;
+    selectedLevelNumber = 1;
+    saveState();
+    renderChallenge();
+    updateProgressUI();
+  } else {
+    el.feedback.style.color = '#2ea043';
+    el.feedback.innerText = 'You completed the final challenge — congrats!';
+  }
 });
 
-// ✅ Reset
-bindOnce(el.resetBtn, 'click', () => {
-  if (!confirm('Reset all progress?')) return;
-  localStorage.clear();
+el.resetBtn.addEventListener('click', () => {
+  if (!confirm('Reset all progress? This cannot be undone.')) return;
+  localStorage.removeItem('peels');
+  localStorage.removeItem('fc_progress');
+  // clear completed_* flags
+  Object.keys(localStorage).forEach(k => { if (k.startsWith('completed_') || k.startsWith('draft_')) localStorage.removeItem(k); });
   xp = 0;
   progress = {};
   saveState();
@@ -288,51 +382,59 @@ bindOnce(el.resetBtn, 'click', () => {
   updateProgressUI();
 });
 
-// ✅ Level select
 el.levelBtns.forEach(btn => {
-  bindOnce(btn, 'click', () => {
+  btn.addEventListener('click', () => {
     const ch = challenges[currentIndex];
     if (!ch) return;
-    const lvl = Number(btn.dataset.level);
-    if (lvl > 1 && !progress[ch.id][String(lvl - 1)]) {
+    const target = Number(btn.dataset.level);
+    ensureProgressFor(ch.id);
+    if (target > 1 && !progress[ch.id][String(target - 1)]) {
       el.feedback.style.color = '#f85149';
-      el.feedback.innerText = `Locked — clear Level ${lvl - 1} first.`;
+      el.feedback.innerText = `Locked — clear Level ${target - 1} first.`;
       return;
     }
-    selectedLevelNumber = lvl;
+    selectedLevelNumber = target;
     renderChallenge();
   });
 });
 
-// ✅ Theme toggle
-bindOnce(el.themeToggle, 'click', () => {
+el.themeToggle.addEventListener('click', () => {
   document.body.classList.toggle('light');
   el.themeToggle.textContent = document.body.classList.contains('light') ? '🌞' : '🌙';
   renderChallenge();
 });
 
-// ------------------- Init -------------------
-async function loadChallenges() {
+// ---------------- Fetch & init ----------------
+async function loadChallenges(){
   try {
+    // show loading overlay
     el.loadingOverlay.classList.remove('hidden');
     const res = await fetch(CHALLENGES_PATH);
-    if (!res.ok) throw new Error(`Failed to fetch: ${res.status}`);
+    if (!res.ok) throw new Error(`Failed to fetch challenges: ${res.status}`);
     const json = await res.json();
     challenges = json.challenges || [];
-    el.loadingCount.innerText = challenges.length;
+    // update loading counter
+    el.loadingCount.innerText = `${challenges.length}`;
+    // ensure progress entries
     challenges.forEach(c => ensureProgressFor(c.id));
-
+    // hide loading after tiny delay to show effect
     setTimeout(() => {
       el.loadingOverlay.classList.add('hidden');
       el.appRoot.classList.remove('hidden');
+      // clamp index
+      if (currentIndex < 0) currentIndex = 0;
+      if (currentIndex >= challenges.length) currentIndex = 0;
       renderChallenge();
       updateProgressUI();
-    }, 500);
-  } catch (err) {
+    }, 650);
+  } catch (err){
     el.loadingOverlay.classList.add('hidden');
-    el.app.innerHTML = `<div class="error">Unable to load challenges: ${escapeHtml(err.message)}</div>`;
+    document.body.classList.remove('hidden');
+    el.app.innerHTML = `<div class="error">Unable to load challenge file: ${escapeHtml(err.message || err)}</div>`;
+    console.error(err);
   }
 }
 
+// kick off
 saveState();
 loadChallenges();
