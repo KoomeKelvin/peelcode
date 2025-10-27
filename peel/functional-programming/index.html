@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Peelcode — Functional Playground</title>
+
+  <!-- CodeShoot (visual code cards) -->
+  <link rel="stylesheet" href="/node_modules/codeshoot/dist/style.css" />
+  <script type="module" src="/node_modules/codeshoot/dist/codeshoot.js" defer></script>
+
+  <!-- App CSS -->
+  <link rel="stylesheet" href="./styles.css" />
+
+  <!-- Fonts (local/optional; fallback to monospace) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <meta name="description" content="Peelcode Functional Playground — 200 real-world FP challenges. Multi-level mastery: Junior → Refactor Guru → Functional Architect." />
+</head>
+<body class="dark">
+
+  <!-- Loading overlay -->
+  <div id="loading-overlay" class="loading-overlay">
+    <div class="loading-inner">
+      <div class="blob"></div>
+      <div class="loading-text">Javascript Functional Programming  Peelcode</div>
+      <div class="loading-sub">Loading challenges &nbsp;•&nbsp; <span id="loading-count">0</span>/200</div>
+    </div>
+  </div>
+
+  <!-- App -->
+  <div id="app-root" class="app-root hidden">
+    <header class="app-header">
+      <div class="brand">
+        <h1>Peelcode FP Arena</h1>
+        <p class="tag">Real-world Functional Programming Challenges</p>
+      </div>
+      <div class="header-controls">
+        <div id="xp-display" class="xp">Peels: 0</div>
+        <button id="theme-toggle" class="icon-btn" title="Toggle theme">🌙</button>
+      </div>
+    </header>
+
+    <div class="progress-zone">
+      <div class="progress-card">
+        <div class="progress-meta">
+          <div id="progress-text">0% completed</div>
+          <div id="progress-count" class="small-muted">0 / 200 challenges</div>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <main class="main-grid">
+      <!-- Left: Challenge & levels -->
+      <section class="challenge-panel">
+        <div class="challenge-header">
+          <div id="challenge-title" class="challenge-title">Loading…</div>
+          <div id="challenge-category" class="challenge-category">—</div>
+        </div>
+
+        <div id="challenge-desc" class="challenge-description">Please wait while challenges load.</div>
+
+        <div class="level-controls">
+          <button class="level-btn active" data-level="1">Junior Dev</button>
+          <button class="level-btn" data-level="2">Refactor Guru</button>
+          <button class="level-btn" data-level="3">Functional Architect</button>
+        </div>
+
+        <div id="app" class="codecard-preview"></div>
+
+        <div class="editor-card">
+          <textarea id="user-answer" spellcheck="false" placeholder="// Type your `solve` function here."></textarea>
+          <div class="editor-actions">
+            <button id="check-btn" class="action-btn">Run Tests</button>
+            <button id="next-btn" class="action-btn secondary">Next Challenge</button>
+            <button id="reset-btn" class="action-btn ghost">Reset Progress</button>
+          </div>
+          <div id="feedback" class="feedback"></div>
+          <div id="test-console" class="console"></div>
+          <div id="insight" class="insight"></div>
+        </div>
+      </section>
+
+      <!-- Right: Sidebar info -->
+      <aside class="sidebar">
+        <div class="card sidecard">
+          <h3>Challenge Info</h3>
+          <p><strong id="sidebar-title">—</strong></p>
+          <p id="sidebar-desc" class="small-muted">Select a level to see requirements and hints.</p>
+        </div>
+
+        <div class="card sidecard">
+          <h3>Validation Rules</h3>
+          <div id="validation-hint" class="small-muted">—</div>
+        </div>
+
+        <div class="card sidecard">
+          <h3>Best Practice</h3>
+          <pre id="best-practice" class="bp-block">Run tests to reveal canonical solution here.</pre>
+        </div>
+
+        <div class="card sidecard small-muted">
+          <p>Peels are awarded once you clear all 3 levels for a challenge. Locked levels enforce mastery ordering.</p>
+        </div>
+      </aside>
+    </main>
+
+  <footer class="app-footer">
+  <div class="footer-left">
+    <p>
+      Made with ❤️ by 
+      <a href="https://x.com/koomekelvink" target="_blank">KOOME KELVIN</a> |
+      <a href="https://leanpub.com/javascriptstarter-ahandsonguide" target="_blank" class="book-link">📖 JS Book</a> |
+      <a href="https://devsip.tech" target="_blank">Devsip</a> |
+      <a href="https://buymeacoffee.com/koome" target="_blank">Buy me Coffee</a>
+    </p>
+  </div>
+  <div class="footer-right small-muted">
+    Note progress stored in your browser (localStorage)
+  </div>
+   <p>Copyright © 2025-present Koome Kelvin</p>
+</footer>
+
+  </div>
+
+  <!-- App script (module) -->
+  <script type="module" src="./script.js"></script>
+</body>
+</html>
