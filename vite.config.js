@@ -25,6 +25,7 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         closure: resolve(__dirname, 'peel/closure/index.html'),
+         functional: resolve(__dirname, 'peel/functional-programming/index.html'),
       },
     },
   },
