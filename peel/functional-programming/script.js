@@ -117,29 +117,29 @@ function runUserSolve(userCode, args) {
 
     // 🔍 Normalize input for flexible test case structures
 
-    let result;
+  let result;
 
-    // 🧩 Normalize array depth for simple one-argument challenges
-    if (Array.isArray(args)) {
+  // 🧩 Normalize array depth for simple one-argument challenges
+  if (Array.isArray(args)) {
 
-      // Case: [[[1,2],[3]]] → unwrap twice
-      if (args.length === 1 && Array.isArray(args[0]) && Array.isArray(args[0][0])) {
-        result = solveFn(args[0]);
-      }
+    // Case: [[[1,2],[3]]] → unwrap twice
+    if (args.length === 1 && Array.isArray(args[0]) && Array.isArray(args[0][0])) {
+      result = solveFn(args[0]);
+    }
 
-      // Case: [[1,2],[3]] → pass directly
-      else if (Array.isArray(args[0])) {
-        result = solveFn(args);
-      }
-
-      // Case: [1,2,3] → pass directly
-      else {
-        result = solveFn(args);
-      }
-
-    } else {
+    // Case: [[1,2],[3]] → pass directly
+    else if (Array.isArray(args[0])) {
       result = solveFn(args);
     }
+
+    // Case: [1,2,3] → pass directly
+    else {
+      result = solveFn(args);
+    }
+
+  } else {
+    result = solveFn(args);
+  }
 
 
     return { error: null, result };
