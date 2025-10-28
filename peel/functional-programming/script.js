@@ -116,16 +116,30 @@ function runUserSolve(userCode, args) {
     }
 
     // 🔍 Normalize input for flexible test case structures
-				let result;
-    if (args.length === 1) {
-    // If first item is still an array, unwrap one more level
-    const first = args[0];
-    result = Array.isArray(first) && first.length === 1
-      ? solveFn(first[0])
-      : solveFn(first);
-    } else {
-    result = solveFn(...args);
-  }			
+  let result;
+
+if (Array.isArray(args)) {
+  //  Case 1: Input like [1,2,3] → pass directly
+  if (!Array.isArray(args[0]) && args.every(v => typeof v !== 'object')) {
+    result = solveFn(args);
+  }
+
+  // Case 2: Input like [[1,2,3]] → unwrap one level
+  else if (Array.isArray(args[0]) && args.length === 1) {
+    result = solveFn(args[0]);
+  }
+
+  //  Case 3: Input like [obj1, obj2] or multiple args → spread
+  else {
+    result = solveFn.apply(null, args);
+  }
+
+} else {
+  //  Non-array input, pass as-is
+  result = solveFn(args);
+}
+
+
     return { error: null, result };
   } catch (err) {
     return {
