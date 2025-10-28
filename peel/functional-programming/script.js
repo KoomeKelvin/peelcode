@@ -117,18 +117,15 @@ function runUserSolve(userCode, args) {
 
     // 🔍 Normalize input for flexible test case structures
 				let result;
-				if (Array.isArray(args)) {
-						// If there’s only one top-level argument (like [[[1,2],[3]]]), pass it directly
-						if (args.length === 1) {
-								result = solveFn(args[0]);
-						} else {
-								// Otherwise spread multiple arguments normally
-								result = solveFn(...args);
-						}
-				} else {
-						result = solveFn(args);
-				}
-				
+    if (args.length === 1) {
+    // If first item is still an array, unwrap one more level
+    const first = args[0];
+    result = Array.isArray(first) && first.length === 1
+      ? solveFn(first[0])
+      : solveFn(first);
+    } else {
+    result = solveFn(...args);
+  }			
     return { error: null, result };
   } catch (err) {
     return {
