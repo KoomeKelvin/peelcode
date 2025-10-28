@@ -116,21 +116,19 @@ function runUserSolve(userCode, args) {
     }
 
     // 🔍 Normalize input for flexible test case structures
-    let result;
-    if (Array.isArray(args)) {
-      // If input looks like [1,2,3] -> pass directly
-      if (!Array.isArray(args[0]) && args.every(v => typeof v !== 'object')) {
-        result = solveFn(args);
-      }
-      // If input is [[1,2,3]] or [obj1, obj2] -> spread as args
-      else {
-        result = solveFn.apply(null, args);
-      }
-    } else {
-      // Non-array input, pass as single argument
-      result = solveFn(args);
-    }
-
+				let result;
+				if (Array.isArray(args)) {
+						// If there’s only one top-level argument (like [[[1,2],[3]]]), pass it directly
+						if (args.length === 1) {
+								result = solveFn(args[0]);
+						} else {
+								// Otherwise spread multiple arguments normally
+								result = solveFn(...args);
+						}
+				} else {
+						result = solveFn(args);
+				}
+				
     return { error: null, result };
   } catch (err) {
     return {
