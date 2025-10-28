@@ -387,7 +387,7 @@
         },
         "Level 3": {
           "label": "Senior Dev",
-          "starterCode": "// Starter: flatten array-of-arrays and increment\nexport function solve(arr){\n  return arr;\n}",
+          "starterCode": "// Starter: flatten array-of-arrays and increment each element\nexport function solve(arr){\n  return arr;\n}",
           "bestPractice": "export const solve = arr => arr.flat().map(x=>x+1);",
           "testCases": [
             {
@@ -2023,7 +2023,6 @@
           "testCases": [
             {
               "input": [
-                [
                   [
                     1,
                     2
@@ -2031,7 +2030,6 @@
                   [
                     3
                   ]
-                ]
               ],
               "output": [
                 2,
@@ -2041,12 +2039,10 @@
             },
             {
               "input": [
-                [
                   [],
                   [
                     0
                   ]
-                ]
               ],
               "output": [
                 1
