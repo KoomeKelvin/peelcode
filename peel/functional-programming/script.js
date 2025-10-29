@@ -120,28 +120,11 @@ function runUserSolve(userCode, args) {
   let result;
 
   // 🧩 Normalize array depth for simple one-argument challenges
-  if (Array.isArray(args)) {
-
-    // Case: [[[1,2],[3]]] → unwrap twice
-    if (args.length === 1 && Array.isArray(args[0]) && Array.isArray(args[0][0])) {
-      result = solveFn(args[0]);
-    }
-
-    // Case: [[1,2],[3]] → pass directly
-    else if (Array.isArray(args[0])) {
+    if (Array.isArray(args)) {
+      result = solveFn(...args); // ✅ spread for multi-arg functions
+    } else {
       result = solveFn(args);
     }
-
-    // Case: [1,2,3] → pass directly
-    else {
-      result = solveFn(args);
-    }
-
-  } else {
-    result = solveFn(args);
-  }
-
-
     return { error: null, result };
   } catch (err) {
     return {
@@ -254,7 +237,8 @@ function runTestsForLevel(ch, lvlNum, userCode){
     let inputs = t.input;
     if (!Array.isArray(inputs)) inputs = [inputs];
     inputs = inputs.map(deserializeInput);
-    const run = runUserSolve(userCode, inputs.length === 1 ? inputs[0] : inputs);
+    const deserialized = deserializeInput(t.input);
+    const run = runUserSolve(userCode, deserialized.length ? deserialized : [deserialized]);
     if (run.error) return { ok: false, message: `Runtime error: ${run.error}` };
     if (!deepEqual(run.result, t.output)) {
       return { ok: false, message: `Failed: expected ${JSON.stringify(t.output)} but got ${JSON.stringify(run.result)}` };

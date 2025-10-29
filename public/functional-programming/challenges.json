@@ -894,7 +894,7 @@
         },
         "Level 3": {
           "label": "Senior Dev",
-          "starterCode": "// Starter: group items by category\nexport function solve(arr){ return arr; }",
+          "starterCode": "// Starter: group items by cat that is category\nexport function solve(arr){ return arr; }",
           "bestPractice": "export const solve = arr => arr.reduce((acc,o)=>{ const k=o.cat; acc[k]=[...(acc[k]||[]), o]; return acc; },{});",
           "testCases": [
             {
@@ -1126,7 +1126,7 @@
       "levels": {
         "Level 1": {
           "label": "Junior Dev",
-          "starterCode": "// Starter: group items by category\nexport function solve(arr){ return arr; }",
+          "starterCode": "// Starter: group items by cat that is category\nexport function solve(arr){ return arr; }",
           "bestPractice": "export const solve = arr => arr.reduce((acc,o)=>{ const k=o.cat; acc[k]=[...(acc[k]||[]), o]; return acc; },{});",
           "testCases": [
             {
