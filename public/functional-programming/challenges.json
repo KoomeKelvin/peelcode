@@ -905,7 +905,7 @@
       "levels": {
         "Level 1": {
           "label": "Junior Dev",
-          "starterCode": "// Group by category property\nexport function solve(items) {\n  // [{cat:'A'},{cat:'B'},{cat:'A'}] -> {A:[...],B:[...]}\n  return items;\n}",
+          "starterCode": "// Group by category property\nexport function solve(items) {\n  // [{category:'A'},{category:'B'},{category:'A'}] -> {A:[...],B:[...]}\n  return items;\n}",
           "bestPractice": "export const solve = items => items.reduce((acc, item) => {\n  const cat = item.category;\n  (acc[cat] = acc[cat] || []).push(item);\n  return acc;\n}, {});",
           "testCases": [
             {
@@ -960,38 +960,27 @@
           "label": "Intermediate Dev",
           "starterCode": "// Group by custom grouping function\nexport function solve(items, groupFn) {\n  return items;\n}",
           "bestPractice": "export const solve = (items, groupFn) => items.reduce((acc, item) => {\n  const key = groupFn(item);\n  (acc[key] = acc[key] || []).push(item);\n  return acc;\n}, {});",
-          "testCases": [
-            {
-              "input": [
-                [
-                  {
-                    "age": 25
-                  },
-                  {
-                    "age": 35
-                  },
-                  {
-                    "age": 28
-                  }
-                ],
-                "(i) => i.age < 30 ? 'young' : 'old'"
-              ],
-              "output": {
-                "young": [
-                  {
-                    "age": 25
-                  },
-                  {
-                    "age": 28
-                  }
-                ],
-                "old": [
-                  {
-                    "age": 35
-                  }
-                ]
-              }
-            }
+      "testCases": [
+      {
+        "input": [
+          [
+            { "age": 25 },
+            { "age": 35 },
+            { "age": 28 }
+          ],
+          { "type": "inline", "code": "(i) => i.age < 30 ? 'young' : 'old'" }
+        ],
+        "output": {
+          "young": [
+            { "age": 25 },
+            { "age": 28 }
+          ],
+          "old": [
+            { "age": 35 }
+          ]
+        }
+      }
+
           ],
           "validationHint": "Apply custom grouping logic.",
           "validationRules": {
