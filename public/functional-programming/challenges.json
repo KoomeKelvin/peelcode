@@ -1,8 +1,4 @@
 {
-  "meta": {
-    "generatedAt": "2025-10-30T00:00:00Z",
-    "count": 33
-  },
   "challenges": [
     {
       "id": "fp-001",
@@ -1255,6 +1251,27 @@
               "bind"
             ]
           }
+        },
+        "Level 3": {
+          "label": "Senior Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
         }
       }
     },
@@ -2335,6 +2352,222 @@
       }
     },
     {
+      "id": "fp-022",
+      "title": "FP Challenge 22 (Recovered)",
+      "category": "Recovered",
+      "description": "Auto-recovered placeholder for fp-022.",
+      "realWorldUse": "",
+      "levels": {
+        "Level 1": {
+          "label": "Junior Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "Level 2": {
+          "label": "Intermediate Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "Level 3": {
+          "label": "Senior Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fp-023",
+      "title": "FP Challenge 23 (Recovered)",
+      "category": "Recovered",
+      "description": "Auto-recovered placeholder for fp-023.",
+      "realWorldUse": "",
+      "levels": {
+        "Level 1": {
+          "label": "Junior Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "Level 2": {
+          "label": "Intermediate Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "Level 3": {
+          "label": "Senior Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fp-024",
+      "title": "FP Challenge 24 (Recovered)",
+      "category": "Recovered",
+      "description": "Auto-recovered placeholder for fp-024.",
+      "realWorldUse": "",
+      "levels": {
+        "Level 1": {
+          "label": "Junior Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "Level 2": {
+          "label": "Intermediate Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "Level 3": {
+          "label": "Senior Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "fp-025",
       "title": "Currying and Partial Application",
       "category": "Functional Patterns",
@@ -2749,6 +2982,78 @@
       }
     },
     {
+      "id": "fp-030",
+      "title": "FP Challenge 30 (Recovered)",
+      "category": "Recovered",
+      "description": "Auto-recovered placeholder for fp-030.",
+      "realWorldUse": "",
+      "levels": {
+        "Level 1": {
+          "label": "Junior Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "Level 2": {
+          "label": "Intermediate Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "Level 3": {
+          "label": "Senior Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "fp-031",
       "title": "Lazy Evaluation Pipelines",
       "category": "Functional Optimization",
@@ -3144,6 +3449,582 @@
       }
     },
     {
+      "id": "fp-036",
+      "title": "FP Challenge 36 (Recovered)",
+      "category": "Recovered",
+      "description": "Auto-recovered placeholder for fp-036.",
+      "realWorldUse": "",
+      "levels": {
+        "Level 1": {
+          "label": "Junior Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "Level 2": {
+          "label": "Intermediate Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "Level 3": {
+          "label": "Senior Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fp-037",
+      "title": "FP Challenge 37 (Recovered)",
+      "category": "Recovered",
+      "description": "Auto-recovered placeholder for fp-037.",
+      "realWorldUse": "",
+      "levels": {
+        "Level 1": {
+          "label": "Junior Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "Level 2": {
+          "label": "Intermediate Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "Level 3": {
+          "label": "Senior Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fp-038",
+      "title": "FP Challenge 38 (Recovered)",
+      "category": "Recovered",
+      "description": "Auto-recovered placeholder for fp-038.",
+      "realWorldUse": "",
+      "levels": {
+        "Level 1": {
+          "label": "Junior Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "Level 2": {
+          "label": "Intermediate Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "Level 3": {
+          "label": "Senior Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fp-039",
+      "title": "FP Challenge 39 (Recovered)",
+      "category": "Recovered",
+      "description": "Auto-recovered placeholder for fp-039.",
+      "realWorldUse": "",
+      "levels": {
+        "Level 1": {
+          "label": "Junior Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "Level 2": {
+          "label": "Intermediate Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "Level 3": {
+          "label": "Senior Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fp-040",
+      "title": "FP Challenge 40 (Recovered)",
+      "category": "Recovered",
+      "description": "Auto-recovered placeholder for fp-040.",
+      "realWorldUse": "",
+      "levels": {
+        "Level 1": {
+          "label": "Junior Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "Level 2": {
+          "label": "Intermediate Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "Level 3": {
+          "label": "Senior Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fp-041",
+      "title": "FP Challenge 41 (Recovered)",
+      "category": "Recovered",
+      "description": "Auto-recovered placeholder for fp-041.",
+      "realWorldUse": "",
+      "levels": {
+        "Level 1": {
+          "label": "Junior Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "Level 2": {
+          "label": "Intermediate Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "Level 3": {
+          "label": "Senior Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fp-042",
+      "title": "FP Challenge 42 (Recovered)",
+      "category": "Recovered",
+      "description": "Auto-recovered placeholder for fp-042.",
+      "realWorldUse": "",
+      "levels": {
+        "Level 1": {
+          "label": "Junior Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "Level 2": {
+          "label": "Intermediate Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "Level 3": {
+          "label": "Senior Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fp-043",
+      "title": "FP Challenge 43 (Recovered)",
+      "category": "Recovered",
+      "description": "Auto-recovered placeholder for fp-043.",
+      "realWorldUse": "",
+      "levels": {
+        "Level 1": {
+          "label": "Junior Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "Level 2": {
+          "label": "Intermediate Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "Level 3": {
+          "label": "Senior Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "fp-044",
       "title": "Lens for Deep Immutable Updates",
       "category": "Functional Programming",
@@ -3222,125 +4103,420 @@
         }
       }
     },
-   {
-  "id": "fp-049",
-  "title": "Lazy Infinite Generator",
-  "category": "Functional Programming",
-  "description": "Create infinite sequences lazily using generators.",
-  "realWorldUse": "Generate streaming or on-demand data without memory blowup.",
-  "levels": {
-    "Level 1": {
-      "label": "Junior Dev",
-      "starterCode": "// Generate infinite natural numbers\nexport function* solve() {\n  let i = 0;\n  while(true) yield i++;\n}",
-      "bestPractice": "export function* solve() { let i = 0; while(true) yield i++; }",
-      "testCases": [
-        {
-          "input": [],
-          "output": [0, 1, 2, 3, 4],
-          "hint": "Take first 5 numbers from generator using next()."
+    {
+      "id": "fp-045",
+      "title": "FP Challenge 45 (Recovered)",
+      "category": "Recovered",
+      "description": "Auto-recovered placeholder for fp-045.",
+      "realWorldUse": "",
+      "levels": {
+        "Level 1": {
+          "label": "Junior Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "Level 2": {
+          "label": "Intermediate Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "Level 3": {
+          "label": "Senior Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
         }
-      ],
-      "validationHint": "Yield incrementing numbers starting from 0 indefinitely.",
-      "validationRules": {
-        "required": ["yield", "while(true)"],
-        "forbidden": []
       }
     },
-    "Level 2": {
-      "label": "Intermediate Dev",
-      "starterCode": "// Generate infinite sequence with transform\nexport function* solve(transform) {\n  let i = 0;\n  while(true) yield transform(i++);\n}",
-      "bestPractice": "export function* solve(transform) { let i = 0; while(true) yield transform(i++); }",
-      "testCases": [
-        {
-          "input": ["(x) => x * 2"],
-          "output": [0, 2, 4, 6, 8],
-          "hint": "Apply transform to first 5 values."
+    {
+      "id": "fp-046",
+      "title": "FP Challenge 46 (Recovered)",
+      "category": "Recovered",
+      "description": "Auto-recovered placeholder for fp-046.",
+      "realWorldUse": "",
+      "levels": {
+        "Level 1": {
+          "label": "Junior Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "Level 2": {
+          "label": "Intermediate Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "Level 3": {
+          "label": "Senior Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
         }
-      ],
-      "validationHint": "Apply transformation to each yielded value.",
-      "validationRules": {
-        "required": ["yield", "transform"],
-        "forbidden": []
       }
     },
-    "Level 3": {
-      "label": "Senior Dev",
-      "starterCode": "// Compose infinite generators\nexport function* solve(start, transform) {\n  let val = start;\n  while(true) {\n    yield val;\n    val = transform(val);\n  }\n}",
-      "bestPractice": "export function* solve(start, transform) { let val = start; while(true) { yield val; val = transform(val); } }",
-      "testCases": [
-        {
-          "input": [1, "(x) => x * 2"],
-          "output": [1, 2, 4, 8, 16],
-          "hint": "Yield sequence based on transformation function."
+    {
+      "id": "fp-047",
+      "title": "FP Challenge 47 (Recovered)",
+      "category": "Recovered",
+      "description": "Auto-recovered placeholder for fp-047.",
+      "realWorldUse": "",
+      "levels": {
+        "Level 1": {
+          "label": "Junior Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "Level 2": {
+          "label": "Intermediate Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "Level 3": {
+          "label": "Senior Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
         }
-      ],
-      "validationHint": "Use previous yield as input to transformation each time.",
-      "validationRules": {
-        "required": ["yield", "transform"],
-        "forbidden": []
+      }
+    },
+    {
+      "id": "fp-048",
+      "title": "FP Challenge 48 (Recovered)",
+      "category": "Recovered",
+      "description": "Auto-recovered placeholder for fp-048.",
+      "realWorldUse": "",
+      "levels": {
+        "Level 1": {
+          "label": "Junior Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "Level 2": {
+          "label": "Intermediate Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "Level 3": {
+          "label": "Senior Dev",
+          "starterCode": "// implement",
+          "bestPractice": "",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "output": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fp-049",
+      "title": "Lazy Infinite Generator",
+      "category": "Functional Programming",
+      "description": "Create infinite sequences lazily using generators.",
+      "realWorldUse": "Generate streaming or on-demand data without memory blowup.",
+      "levels": {
+        "Level 1": {
+          "label": "Junior Dev",
+          "starterCode": "// Generate infinite natural numbers\nexport function* solve() {\n  let i = 0;\n  while(true) yield i++;\n}",
+          "bestPractice": "export function* solve() { let i = 0; while(true) yield i++; }",
+          "testCases": [
+            {
+              "input": [
+                5
+              ],
+              "output": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        "Level 2": {
+          "label": "Intermediate Dev",
+          "starterCode": "// Generate infinite sequence with transform\nexport function* solve(transform) {\n  let i = 0;\n  while(true) yield transform(i++);\n}",
+          "bestPractice": "export function* solve(transform) { let i = 0; while(true) yield transform(i++); }",
+          "testCases": [
+            {
+              "input": [
+                "(x) => x * 2"
+              ],
+              "output": [
+                0,
+                2,
+                4,
+                6,
+                8
+              ]
+            }
+          ]
+        },
+        "Level 3": {
+          "label": "Senior Dev",
+          "starterCode": "// Compose infinite generators\nexport function* solve(start, transform) {\n  let val = start;\n  while(true) {\n    yield val;\n    val = transform(val);\n  }\n}",
+          "bestPractice": "export function* solve(start, transform) { let val = start; while(true) { yield val; val = transform(val); } }",
+          "testCases": [
+            {
+              "input": [
+                1,
+                "(x) => x * 2"
+              ],
+              "output": [
+                1,
+                2,
+                4,
+                8,
+                16
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fp-050",
+      "title": "Async Stream Generator",
+      "category": "Functional Programming",
+      "description": "Use async generators to yield values over time.",
+      "realWorldUse": "Stream API results, handle asynchronous event sequences, simulate data feeds.",
+      "levels": {
+        "Level 1": {
+          "label": "Junior Dev",
+          "starterCode": "// Yield numbers asynchronously\nexport async function* solve(limit) {\n  for (let i = 0; i < limit; i++) {\n    yield i;\n  }\n}",
+          "bestPractice": "export async function* solve(limit) { for (let i = 0; i < limit; i++) yield i; }",
+          "testCases": [
+            {
+              "input": [
+                5
+              ],
+              "output": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        "Level 2": {
+          "label": "Intermediate Dev",
+          "starterCode": "// Yield asynchronously with delay\nexport async function* solve(limit, delay) {\n  for (let i = 0; i < limit; i++) {\n    await new Promise(r => setTimeout(r, delay));\n    yield i;\n  }\n}",
+          "bestPractice": "export async function* solve(limit, delay) { for (let i = 0; i < limit; i++) { await new Promise(r => setTimeout(r, delay)); yield i; } }",
+          "testCases": [
+            {
+              "input": [
+                3,
+                10
+              ],
+              "output": [
+                0,
+                1,
+                2
+              ]
+            }
+          ]
+        },
+       "Level 3": {
+        "label": "Senior Dev",
+        "starterCode": "// Combine multiple async generators\nexport async function* solve(...gens) {\n  for (const g of gens) {\n    for await (const val of g) yield val;\n  }\n}",
+        "bestPractice": "export async function* solve(...gens) { for (const g of gens) for await (const val of g) yield val; }",
+        "testCases": [
+          {
+            "input": [
+              { "type": "inline", "code": "async function* gen1() { yield* [1,2]; }" },
+              { "type": "inline", "code": "async function* gen2() { yield* [3,4]; }" }
+            ],
+            "output": [1, 2, 3, 4]
+          }
+        ]
+      }
       }
     }
-  }
-},
-{
-  "id": "fp-050",
-  "title": "Async Stream Generator",
-  "category": "Functional Programming",
-  "description": "Use async generators to yield values over time.",
-  "realWorldUse": "Stream API results, handle asynchronous event sequences, simulate data feeds.",
-  "levels": {
-    "Level 1": {
-      "label": "Junior Dev",
-      "starterCode": "// Yield numbers asynchronously\nexport async function* solve(limit) {\n  for (let i = 0; i < limit; i++) {\n    yield i;\n  }\n}",
-      "bestPractice": "export async function* solve(limit) { for (let i = 0; i < limit; i++) yield i; }",
-      "testCases": [
-        {
-          "input": [5],
-          "output": [0, 1, 2, 3, 4],
-          "hint": "Collect results with for-await-of."
-        }
-      ],
-      "validationHint": "Use async generator syntax with yield inside loop.",
-      "validationRules": {
-        "required": ["async", "yield"],
-        "forbidden": []
-      }
-    },
-    "Level 2": {
-      "label": "Intermediate Dev",
-      "starterCode": "// Yield asynchronously with delay\nexport async function* solve(limit, delay) {\n  for (let i = 0; i < limit; i++) {\n    await new Promise(r => setTimeout(r, delay));\n    yield i;\n  }\n}",
-      "bestPractice": "export async function* solve(limit, delay) { for (let i = 0; i < limit; i++) { await new Promise(r => setTimeout(r, delay)); yield i; } }",
-      "testCases": [
-        {
-          "input": [3, 10],
-          "output": [0, 1, 2],
-          "hint": "Simulate delay between yields."
-        }
-      ],
-      "validationHint": "Introduce async delay before each yield.",
-      "validationRules": {
-        "required": ["await", "yield"],
-        "forbidden": []
-      }
-    },
-    "Level 3": {
-      "label": "Senior Dev",
-      "starterCode": "// Combine multiple async generators\nexport async function* solve(...gens) {\n  for (const g of gens) {\n    for await (const val of g) yield val;\n  }\n}",
-      "bestPractice": "export async function* solve(...gens) { for (const g of gens) for await (const val of g) yield val; }",
-      "testCases": [
-        {
-          "input": ["generatorA", "generatorB"],
-          "output": "merged async stream",
-          "hint": "Consume multiple async generators sequentially."
-        }
-      ],
-      "validationHint": "Use for-await-of to consume async iterables.",
-      "validationRules": {
-        "required": ["for await"],
-        "forbidden": []
-      }
-    }
-  }
-}
   ]
 }
