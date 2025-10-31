@@ -77,6 +77,14 @@ function deserializeInput(v){
     for (const k of Object.keys(v)) out[k] = deserializeInput(v[k]);
     return out;
   }
+  if (typeof v === 'string' && v.trim().startsWith('(') && v.includes('=>')) {
+    try {
+      // eslint-disable-next-line no-new-func
+      return (new Function(`return ${v}`))();
+    } catch {
+      return v; // fallback
+    }
+  }
   return v;
 }
 
