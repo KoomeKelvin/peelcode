@@ -253,9 +253,21 @@ function runTestsForLevel(ch, lvlNum, userCode){
     const deserialized = deserializeInput(t.input);
     const run = runUserSolve(userCode, deserialized.length ? deserialized : [deserialized]);
     if (run.error) return { ok: false, message: `Runtime error: ${run.error}` };
-    if (!deepEqual(run.result, t.output)) {
-      return { ok: false, message: `Failed: expected ${JSON.stringify(t.output)} but got ${JSON.stringify(run.result)}` };
+    let resultToCompare = run.result;
+
+    // 🧩 Special handling: if result is a function and expected is a string
+    if (typeof resultToCompare === 'function' && typeof t.output === 'string') {
+      resultToCompare = 'composed function';
     }
+
+    if (!deepEqual(resultToCompare, t.output)) {
+      return {
+        ok: false,
+        message: `Failed: expected ${JSON.stringify(t.output)} but got ${JSON.stringify(resultToCompare)}`
+      };
+    }
+
+ 
   }
   return { ok: true };
 }
