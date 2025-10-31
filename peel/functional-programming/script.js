@@ -62,14 +62,15 @@ function deepEqual(a,b){
 function escapeHtml(str=''){ return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
 // Deserialize inputs (allows inline function descriptors in testcases)
-function deserializeInput(v){
+function deserializeInput(v) {
   if (Array.isArray(v)) return v.map(deserializeInput);
+
   if (v && typeof v === 'object') {
     if (v.type === 'inline' && typeof v.code === 'string') {
       try {
         // eslint-disable-next-line no-new-func
-        return (new Function(`return (${v.code})`))();
-      } catch(e){
+        return new Function(`return (${v.code})`)();
+      } catch (e) {
         return v.code;
       }
     }
@@ -77,16 +78,20 @@ function deserializeInput(v){
     for (const k of Object.keys(v)) out[k] = deserializeInput(v[k]);
     return out;
   }
+
+  // ✅ NEW: handle plain arrow function strings
   if (typeof v === 'string' && v.trim().startsWith('(') && v.includes('=>')) {
     try {
       // eslint-disable-next-line no-new-func
-      return (new Function(`return ${v}`))();
+      return new Function(`return ${v}`)();
     } catch {
-      return v; // fallback
+      return v;
     }
   }
+
   return v;
 }
+
 
 // Purity validation with required/forbidden keywords
 function validatePurity(code, rules = { required: [], forbidden: [] }){
