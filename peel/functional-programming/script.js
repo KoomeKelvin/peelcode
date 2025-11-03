@@ -256,21 +256,24 @@ function runTestsForLevel(ch, lvlNum, userCode){
     let resultToCompare = run.result;
 
     // 🧩 Special handling: if result is a function and expected is a string
-   // 🧩 Special handling
     if (typeof resultToCompare === 'function') {
       if (typeof t.output === 'string') {
-        // old behavior: descriptive test
+        // Keep legacy behavior for descriptive challenges
         resultToCompare = 'composed function';
-      } else if (Array.isArray(t.input) && typeof t.input[t.input.length - 1] !== 'function') {
-        // 🧠 new behavior: call the returned function with the last input value
-        const maybeValue = t.input[t.input.length - 1];
-        try {
-          resultToCompare = resultToCompare(maybeValue);
-        } catch (err) {
-          return { ok: false, message: `Error calling composed function: ${err.message}` };
+      } else {
+        // NEW: execute the composed function if a value is provided in input
+        const inputs = Array.isArray(t.input) ? t.input.map(deserializeInput) : [deserializeInput(t.input)];
+        const last = inputs[inputs.length - 1];
+        if (typeof last !== 'function') {
+          try {
+            resultToCompare = resultToCompare(last);
+          } catch (err) {
+            return { ok: false, message: `Error executing returned function: ${err.message}` };
+          }
         }
       }
     }
+
 
 
     if (!deepEqual(resultToCompare, t.output)) {
