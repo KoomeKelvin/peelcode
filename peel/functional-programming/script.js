@@ -81,6 +81,7 @@ function deserializeInput(v) {
 
   // ✅ NEW: Convert "(x)=>x+1" into a real function
   if (typeof v === "string" && v.trim().startsWith("(") && v.includes("=>")) {
+     console.log("🧠 Converting to function:", v);
     try {
       // eslint-disable-next-line no-new-func
       return new Function(`return ${v}`)();
