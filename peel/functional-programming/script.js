@@ -68,7 +68,7 @@ function deserializeInput(v) {
   if (v && typeof v === "object") {
     if (v.type === "inline" && typeof v.code === "string") {
       try {
-        // Convert code string into a real function
+        // ✅ turns "(a,b,c)=>a+b+c" into a real function
         return new Function(`return (${v.code})`)();
       } catch (e) {
         console.error("Failed to parse inline fn:", v.code, e);
@@ -80,18 +80,18 @@ function deserializeInput(v) {
     return out;
   }
 
-  // Convert "(a,b,c)=>a+b+c" to real function
+  // also handle plain arrow function strings
   if (typeof v === "string" && v.trim().startsWith("(") && v.includes("=>")) {
     try {
       return new Function(`return ${v}`)();
     } catch (e) {
-      console.error("Failed to parse string fn:", v, e);
       return v;
     }
   }
 
   return v;
 }
+
 
 
 
