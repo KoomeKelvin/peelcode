@@ -260,55 +260,77 @@ function runTestsForLevel(ch, lvlNum, userCode){
     let resultToCompare = run.result;
 
         //  Special handling: if result is a function and expected is a string
-        if (typeof resultToCompare === 'function') {
-      const inputs = Array.isArray(t.input)
-        ? t.input.map(deserializeInput)
-        : [deserializeInput(t.input)];
-      const expected = t.output;
+    if (typeof resultToCompare === 'function') {
+  // deserialized inputs (ensure we operate on the same deserialized array)
+  const inputs = Array.isArray(t.input)
+    ? t.input.map(deserializeInput)
+    : [deserializeInput(t.input)];
+  const expected = t.output;
 
-      //  CASE 1: Expected is a string — check function shape
+  // CASE A: test only checks for function shape (string output like "curried function")
       if (typeof expected === 'string') {
         resultToCompare = expected;
       }
 
-      //  CASE 2: First is a function and rest are non-functions — curried call chain
+      // CASE B: first item is a function and the rest are plain values
+      // e.g. [fn, 1, 2, 3]  -> solve(fn) returns a curried function; apply remaining args
       else if (typeof inputs[0] === 'function' && inputs.slice(1).every(v => typeof v !== 'function')) {
         try {
-          let fn = resultToCompare(inputs[0]);
+          // resultToCompare is already the returned curry function from solve(...)
+          // apply the non-function args one by one
+          let out = resultToCompare;
           for (let i = 1; i < inputs.length; i++) {
-            fn = fn(inputs[i]);
+            out = out(inputs[i]);
           }
-          resultToCompare = fn;
+          resultToCompare = out;
         } catch (err) {
           return { ok: false, message: `Error executing curried function: ${err.message}` };
         }
       }
 
-      //  CASE 3: All inputs are functions — composition pipeline
+      // CASE C: all inputs are functions (pure composition/pipe case)
+      // e.g. [(x)=>..., (x)=>..., value?] — prefer calling with functions only
       else if (inputs.every(f => typeof f === 'function')) {
         try {
+          // If the returned function expects function arguments, call with them.
+          // If the composed function expects a final value instead, the test case should pass that value separately.
           resultToCompare = resultToCompare(...inputs);
         } catch (err) {
           return { ok: false, message: `Error executing composed function: ${err.message}` };
         }
       }
 
-      // CASE 4: All inputs are values — pure curried call
+      // CASE D: all inputs are non-functions (pure curried call chain)
+      // e.g. [5, 3] where solve(5) returned a function and we need to do solve(...)(5)(3) style
       else if (inputs.every(v => typeof v !== 'function')) {
         try {
-          let fn = resultToCompare;
+          // resultToCompare is a function (returned from solve(...spread...))
+          // apply each input sequentially
+          let out = resultToCompare;
           for (let i = 0; i < inputs.length; i++) {
-            fn = fn(inputs[i]);
+            out = out(inputs[i]);
           }
-          resultToCompare = fn;
+          resultToCompare = out;
         } catch (err) {
           return { ok: false, message: `Error executing curried function: ${err.message}` };
         }
       }
 
-      // Fallback for mixed/unknown combos
+      // CASE E: mixed/unexpected combinations (e.g. functions in middle, etc.)
       else {
-        return { ok: false, message: '❌ Unhandled input pattern — mixed function and non-function arguments' };
+        // Try to be a bit helpful before failing:
+        // - if there's a final non-function and preceding items are functions, treat as composition-with-value
+        const last = inputs[inputs.length - 1];
+        const leadingFns = inputs.slice(0, -1);
+        if (typeof last !== 'function' && leadingFns.length > 0 && leadingFns.every(f => typeof f === 'function')) {
+          try {
+            resultToCompare = resultToCompare(last);
+          } catch (err) {
+            return { ok: false, message: `Error executing composed function: ${err.message}` };
+          }
+        } else {
+          return { ok: false, message: 'Unhandled input pattern — mixed function and non-function arguments' };
+        }
       }
     }
 
