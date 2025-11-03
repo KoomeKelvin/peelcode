@@ -282,7 +282,19 @@ function runTestsForLevel(ch, lvlNum, userCode){
         } catch (err) {
           return { ok: false, message: `Error executing curried function: ${err.message}` };
         }
+      }// 🧠 CASE 2b: first arg is a function, rest are values (curried high-order)
+    else if (typeof inputs[0] === 'function' && inputs.slice(1).every(v => typeof v !== 'function')) {
+      try {
+        let out = resultToCompare(inputs[0]);
+        for (let i = 1; i < inputs.length; i++) {
+          if (typeof out === 'function') out = out(inputs[i]);
+        }
+        resultToCompare = out;
+      } catch (err) {
+        return { ok: false, message: `Error executing curried high-order fn: ${err.message}` };
       }
+    }
+
 
       //  CASE 3: functions as inputs — composition or curry with serialized fn string
       else {
