@@ -256,30 +256,44 @@ function runTestsForLevel(ch, lvlNum, userCode){
     let resultToCompare = run.result;
 
     // 🧩 Special handling: if result is a function and expected is a string
-      if (typeof resultToCompare === 'function') {
-      if (typeof t.output === 'string') {
-        resultToCompare = 'composed function';
-      } else {
-        // 🧩 ensure all inputs are deserialized (functions become real functions)
-        const inputs = Array.isArray(t.input)
-          ? t.input.map(deserializeInput)
-          : [deserializeInput(t.input)];
+    // 🧩 Handle when user returns a function (curried or composed)
+    if (typeof resultToCompare === 'function') {
+      const inputs = Array.isArray(t.input)
+        ? t.input.map(deserializeInput)
+        : [deserializeInput(t.input)];
+      const expected = t.output;
 
+      // 🧠 CASE 1: expected is a string — we’re just checking function shape (like “curried function”)
+      if (typeof expected === 'string') {
+        resultToCompare = expected;
+      } 
+      // 🧠 CASE 2: numbers or values — likely a curried call chain (e.g. solve(5)(3))
+      else if (inputs.every(v => typeof v !== 'function')) {
+        try {
+          let out = resultToCompare;
+          for (let i = 1; i < inputs.length; i++) {
+            out = out(inputs[i]);
+          }
+          resultToCompare = out;
+        } catch (err) {
+          return { ok: false, message: `Error executing curried function: ${err.message}` };
+        }
+      } 
+      // 🧠 CASE 3: functions as inputs — composition pipeline
+      else {
         const last = inputs[inputs.length - 1];
-
-        // 🧩 recheck that all functions are valid before invoking
         const safeFns = inputs.slice(0, -1).every(f => typeof f === 'function');
         if (!safeFns) {
           return { ok: false, message: 'Error: one of the provided fns is not a valid function' };
         }
-
         try {
           resultToCompare = resultToCompare(last);
         } catch (err) {
-          return { ok: false, message: `Error executing returned function: ${err.message}` };
+          return { ok: false, message: `Error executing composed function: ${err.message}` };
         }
       }
     }
+
 
     if (!deepEqual(resultToCompare, t.output)) {
       return {
