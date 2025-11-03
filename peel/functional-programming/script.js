@@ -259,19 +259,19 @@ function runTestsForLevel(ch, lvlNum, userCode){
     if (run.error) return { ok: false, message: `Runtime error: ${run.error}` };
     let resultToCompare = run.result;
 
-    // 🧩 Special handling: if result is a function and expected is a string
-    // 🧩 Handle when user returns a function (curried or composed)
-    if (typeof resultToCompare === 'function') {
+        //  Special handling: if result is a function and expected is a string
+      if (typeof resultToCompare === 'function') {
       const inputs = Array.isArray(t.input)
         ? t.input.map(deserializeInput)
         : [deserializeInput(t.input)];
       const expected = t.output;
 
-      // 🧠 CASE 1: expected is a string — we’re just checking function shape (like “curried function”)
+      //  CASE 1: expected is a string — check function shape only
       if (typeof expected === 'string') {
         resultToCompare = expected;
-      } 
-      // 🧠 CASE 2: numbers or values — likely a curried call chain (e.g. solve(5)(3))
+      }
+
+      //  CASE 2: all non-functions — treat as curried call chain (e.g. solve(fn)(1)(2)(3))
       else if (inputs.every(v => typeof v !== 'function')) {
         try {
           let out = resultToCompare;
@@ -282,22 +282,22 @@ function runTestsForLevel(ch, lvlNum, userCode){
         } catch (err) {
           return { ok: false, message: `Error executing curried function: ${err.message}` };
         }
-      } 
-      // 🧠 CASE 3: functions as inputs — composition pipeline
-      else {
-        const last = inputs[inputs.length - 1];
-        const safeFns = inputs.slice(0, -1).every(f => typeof f === 'function');
-        if (!safeFns) {
-          return { ok: false, message: 'Error: one of the provided fns is not a valid function' };
-        }
+      }
+
+      //  CASE 3: all functions — composition pipeline (pipe/compose)
+      else if (inputs.every(f => typeof f === 'function')) {
         try {
-          resultToCompare = resultToCompare(last);
+          resultToCompare = resultToCompare(...inputs);
         } catch (err) {
           return { ok: false, message: `Error executing composed function: ${err.message}` };
         }
       }
-    }
 
+      //  CASE 4: mixed input types — neither full curry nor full composition
+      else {
+        return { ok: false, message: 'Unhandled input pattern — mixed function and non-function arguments' };
+      }
+    }
 
     if (!deepEqual(resultToCompare, t.output)) {
       return {
