@@ -256,9 +256,22 @@ function runTestsForLevel(ch, lvlNum, userCode){
     let resultToCompare = run.result;
 
     // 🧩 Special handling: if result is a function and expected is a string
-    if (typeof resultToCompare === 'function' && typeof t.output === 'string') {
-      resultToCompare = 'composed function';
+   // 🧩 Special handling
+    if (typeof resultToCompare === 'function') {
+      if (typeof t.output === 'string') {
+        // old behavior: descriptive test
+        resultToCompare = 'composed function';
+      } else if (Array.isArray(t.input) && typeof t.input[t.input.length - 1] !== 'function') {
+        // 🧠 new behavior: call the returned function with the last input value
+        const maybeValue = t.input[t.input.length - 1];
+        try {
+          resultToCompare = resultToCompare(maybeValue);
+        } catch (err) {
+          return { ok: false, message: `Error calling composed function: ${err.message}` };
+        }
+      }
     }
+
 
     if (!deepEqual(resultToCompare, t.output)) {
       return {
