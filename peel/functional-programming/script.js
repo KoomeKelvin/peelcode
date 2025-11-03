@@ -261,78 +261,58 @@ function runTestsForLevel(ch, lvlNum, userCode){
     let resultToCompare = run.result;
 
     //  Special handling: if result is a function and expected is a string
-     if (typeof resultToCompare === 'function') {
-  const inputs = Array.isArray(t.input)
-    ? t.input.map(deserializeInput)
-    : [deserializeInput(t.input)];
-  const expected = t.output;
+     // 🧩 Special handling: if result is a function and expected is a string or value
+    if (typeof resultToCompare === 'function') {
+      const inputs = Array.isArray(t.input)
+        ? t.input.map(deserializeInput)
+        : [deserializeInput(t.input)];
+      const expected = t.output;
 
-  // CASE 1: expected is a string — descriptive test like “curried function”
-  if (typeof expected === 'string') {
-    resultToCompare = expected;
-  }
-
-  // CASE 2: all inputs are simple values (e.g., solve(5)(3))
-  else if (inputs.every(v => typeof v !== 'function')) {
-    try {
-      let out = resultToCompare;
-      for (let i = 0; i < inputs.length; i++) {
-        if (typeof out === 'function') out = out(inputs[i]);
+      // CASE 1: expected is descriptive string (e.g. "auto-curried function")
+      if (typeof expected === 'string') {
+        resultToCompare = expected;
       }
-      resultToCompare = out;
-    } catch (err) {
-      return { ok: false, message: `Error executing curried function: ${err.message}` };
-    }
-  }
 
-  // CASE 3: first arg is a function (high-order curry, e.g., solve((a,b,c)=>...)(1)(2)(3))
-  else if (
-    typeof inputs[0] === 'function' &&
-    inputs.length > 1 &&
-    typeof expected !== 'string'
-  ) {
-    try {
-      let out = resultToCompare(inputs[0]);
-      for (let i = 1; i < inputs.length; i++) {
-        if (typeof out === 'function') out = out(inputs[i]);
-      }
-      resultToCompare = out;
-    } catch (err) {
-      return { ok: false, message: `Error executing curried high-order fn: ${err.message}` };
-    }
-  }
-
-  // CASE 4: composition style — multiple function arguments
-  else {
-    const fixedInputs = inputs.map(i => {
-      if (typeof i === 'string' && i.includes('=>')) {
+      // CASE 2: first input is function, rest are numbers (e.g. curry test)
+      else if (typeof inputs[0] === 'function' && inputs.slice(1).every(v => typeof v !== 'function')) {
         try {
-          const match = i.match(/^\s*\(?([^)]*)\)?\s*=>\s*(.*)$/);
-          if (match) {
-            const [, params, body] = match;
-            return new Function(...params.split(',').map(p => p.trim()), `return ${body}`);
+          let out = resultToCompare(inputs[0]);
+          for (let i = 1; i < inputs.length; i++) {
+            if (typeof out === 'function') out = out(inputs[i]);
           }
-        } catch {}
+          resultToCompare = out;
+        } catch (err) {
+          return { ok: false, message: `Error executing curried higher-order fn: ${err.message}` };
+        }
       }
-      return i;
-    });
 
-    const last = fixedInputs[fixedInputs.length - 1];
-    const safeFns = fixedInputs.slice(0, -1).every(f => typeof f === 'function');
-    if (!safeFns) {
-      return { ok: false, message: 'Error: one of the provided fns is not a valid function' };
+      // CASE 3: simple curried numeric chain (e.g. solve(5)(3))
+      else if (inputs.every(v => typeof v !== 'function')) {
+        try {
+          let out = resultToCompare;
+          for (let i = 1; i < inputs.length; i++) {
+            out = out(inputs[i]);
+          }
+          resultToCompare = out;
+        } catch (err) {
+          return { ok: false, message: `Error executing curried function: ${err.message}` };
+        }
+      }
+
+      // CASE 4: composition pipelines (functions passed in sequence)
+      else {
+        const last = inputs[inputs.length - 1];
+        const safeFns = inputs.slice(0, -1).every(f => typeof f === 'function');
+        if (!safeFns) {
+          return { ok: false, message: 'Error: one of the provided fns is not a valid function' };
+        }
+        try {
+          resultToCompare = resultToCompare(last);
+        } catch (err) {
+          return { ok: false, message: `Error executing composed function: ${err.message}` };
+        }
+      }
     }
-
-    try {
-      resultToCompare = resultToCompare(last);
-    } catch (err) {
-      return { ok: false, message: `Error executing composed function: ${err.message}` };
-    }
-  }
-}
-
-
-
 
     if (!deepEqual(resultToCompare, t.output)) {
       return {
