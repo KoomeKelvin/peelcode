@@ -1093,11 +1093,12 @@
           "bestPractice": "export const solve = (...fns) => x => fns.reduceRight((acc, fn) => fn(acc), x);",
           "testCases": [
             {
-              "input": [
-                "(x) => x * 2",
-                "(x) => x + 1"
-              ],
-              "output": "right-to-left composition"
+               "input": [
+                  "(x) => x * 2",
+                  "(x) => x + 1",
+                  5
+                ],
+              "output": 12
             }
           ],
           "validationHint": "Use reduceRight for right-to-left composition.",
