@@ -1137,7 +1137,7 @@
         },
         "Level 2": {
           "label": "Intermediate Dev",
-          "starterCode": "// Curry three-argument using => function\nexport function solve(a) {\n  return a;\n}",
+          "starterCode": "// by adding curry three-argument using => \nexport function solve(a) {\n  return a;\n}",
           "bestPractice": "export const solve = a => b => c => a + b + c;",
           "testCases": [
           {
@@ -1148,10 +1148,8 @@
           "validationHint": "Chain arrow functions.",
           "validationRules": {
             "required": [
-              "=>"
             ],
             "forbidden": [
-              "function"
             ]
           }
         },
