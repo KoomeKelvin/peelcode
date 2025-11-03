@@ -255,11 +255,47 @@ function runTestsForLevel(ch, lvlNum, userCode){
 
       //  Convert arrow-function strings into real callable functions
       const deserialized = inputs.map(deserializeInput);
+     // --- enhanced test invocation handling (fixes curry case) ---
+        let run;
+        if (
+          Array.isArray(deserialized) &&
+          deserialized.length > 0 &&
+          typeof deserialized[0] === "function"
+        ) {
+          // First input is a function -> call solve(fn), then apply remaining args sequentially
+          const solveCall = runUserSolve(userCode, [deserialized[0]]);
+          if (solveCall.error)
+            return { ok: false, message: `Runtime error: ${solveCall.error}` };
 
-      //  Pass spread args directly to the user’s solve()
-      const run = runUserSolve(userCode, deserialized);
-    if (run.error) return { ok: false, message: `Runtime error: ${run.error}` };
-    let resultToCompare = run.result;
+          let maybeCurried = solveCall.result;
+
+          if (typeof maybeCurried !== "function") {
+            run = { error: null, result: maybeCurried };
+          } else {
+            try {
+              let out = maybeCurried;
+              for (let i = 1; i < deserialized.length; i++) {
+                out = typeof out === "function" ? out(deserialized[i]) : out;
+              }
+              run = { error: null, result: out };
+            } catch (err) {
+              return {
+                ok: false,
+                message: `Error applying curried/composed function: ${err.message}`,
+              };
+            }
+          }
+        } else {
+          // Default path for normal (non-higher-order) challenges
+          run = runUserSolve(
+            userCode,
+            Array.isArray(deserialized) ? deserialized : [deserialized]
+          );
+        }
+
+        if (run.error) return { ok: false, message: `Runtime error: ${run.error}` };
+        let resultToCompare = run.result;
+
 
     //  Special handling: if result is a function and expected is a string
      // 🧩 Special handling: if result is a function and expected is a string or value
