@@ -258,30 +258,25 @@ function runTestsForLevel(ch, lvlNum, userCode){
     // 🧩 Special handling: if result is a function and expected is a string
       if (typeof resultToCompare === 'function') {
       if (typeof t.output === 'string') {
-        // keep legacy behavior for older tests that expect descriptive output
         resultToCompare = 'composed function';
       } else {
-        // only execute composed function automatically for compose-style challenges
-        const isComposeChallenge =
-          (ch.title && /compose/i.test(ch.title)) ||
-          (level.label && /senior/i.test(level.label));
+        // 🧩 ensure all inputs are deserialized (functions become real functions)
+        const inputs = Array.isArray(t.input)
+          ? t.input.map(deserializeInput)
+          : [deserializeInput(t.input)];
 
-        if (isComposeChallenge) {
-          const inputs = Array.isArray(t.input)
-            ? t.input.map(deserializeInput)
-            : [deserializeInput(t.input)];
+        const last = inputs[inputs.length - 1];
 
-          const last = inputs[inputs.length - 1];
-          if (typeof last !== 'function') {
-            try {
-              resultToCompare = resultToCompare(last);
-            } catch (err) {
-              return { ok: false, message: `Error executing returned function: ${err.message}` };
-            }
-          }
-        } else {
-          // for other challenges, just mark as composed function
-          resultToCompare = 'composed function';
+        // 🧩 recheck that all functions are valid before invoking
+        const safeFns = inputs.slice(0, -1).every(f => typeof f === 'function');
+        if (!safeFns) {
+          return { ok: false, message: 'Error: one of the provided fns is not a valid function' };
+        }
+
+        try {
+          resultToCompare = resultToCompare(last);
+        } catch (err) {
+          return { ok: false, message: `Error executing returned function: ${err.message}` };
         }
       }
     }
