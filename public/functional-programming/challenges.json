@@ -1124,14 +1124,9 @@
           "label": "Junior Dev",
           "starterCode": "// Curry an add function\nexport function solve(a) {\n  return a;\n}",
           "bestPractice": "export const solve = a => b => a + b;",
-          "testCases": [
-            {
-              "input": [
-                5
-              ],
-              "output": "function that adds 5"
-            }
-          ],
+           "testCases": [
+             { "input": [5, 3], "output": 8 }
+            ],
           "validationHint": "Return a function that takes second argument.",
           "validationRules": {
             "required": [
@@ -1142,15 +1137,13 @@
         },
         "Level 2": {
           "label": "Intermediate Dev",
-          "starterCode": "// Curry three-argument function\nexport function solve(a) {\n  return a;\n}",
+          "starterCode": "// Curry three-argument using => function\nexport function solve(a) {\n  return a;\n}",
           "bestPractice": "export const solve = a => b => c => a + b + c;",
           "testCases": [
-            {
-              "input": [
-                1
-              ],
-              "output": "curried function"
-            }
+          {
+            "input": [1, 2, 3],
+            "output": 6
+          }
           ],
           "validationHint": "Chain arrow functions.",
           "validationRules": {
@@ -1167,12 +1160,15 @@
           "starterCode": "// Generic curry function for any arity\nexport function solve(fn) {\n  return fn;\n}",
           "bestPractice": "export const solve = fn => {\n  const curry = (...args) => \n    args.length >= fn.length \n      ? fn(...args) \n      : (...more) => curry(...args, ...more);\n  return curry;\n};",
           "testCases": [
-            {
-              "input": [
-                "(a, b, c) => a + b + c"
-              ],
-              "output": "auto-curried function"
-            }
+          {
+          "input": [
+            "(a, b, c) => a + b + c",
+            1,
+            2,
+            3
+          ],
+          "output": 6
+        }
           ],
           "validationHint": "Handle variable arity with recursion.",
           "validationRules": {
