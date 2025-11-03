@@ -1135,7 +1135,6 @@
           "validationHint": "Return a function that takes second argument.",
           "validationRules": {
             "required": [
-              "=>"
             ],
             "forbidden": [
             ]
