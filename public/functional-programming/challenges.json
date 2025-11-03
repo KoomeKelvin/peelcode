@@ -1156,7 +1156,7 @@
         "Level 3": {
           "label": "Senior Dev",
           "starterCode": "// Generic curry function for any arity\nexport function solve(fn) {\n  return fn;\n}",
-          "bestPractice": "export const solve = fn => {\n  const curry = (...args) => \n    args.length >= fn.length \n      ? fn(...args) \n      : (...more) => curry(...args, ...more);\n  return curry;\n};",
+          "bestPractice": "export const solve = fn => { const curry = (...args) => args.length >= fn.length ? fn(...args) : (...more) => curry(...args, ...more); return curry; };",
           "testCases": [
           {
           "input": [
