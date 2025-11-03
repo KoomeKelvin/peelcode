@@ -1158,9 +1158,9 @@
           "starterCode": "// Generic curry function for any arity\nexport function solve(fn) {\n  return fn;\n}",
           "bestPractice": "const solve = fn => { const curry = (...args) => args.length >= fn.length ? fn(...args) : (...more) => curry(...args, ...more); return curry; };",
           "testCases": [
-          {
+            {
           "input": [
-            "(a, b, c) => a + b + c",
+            { "type": "inline", "code": "(a, b, c) => a + b + c" },
             1,
             2,
             3
