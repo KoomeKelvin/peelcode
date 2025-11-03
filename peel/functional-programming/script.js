@@ -260,13 +260,13 @@ function runTestsForLevel(ch, lvlNum, userCode){
     let resultToCompare = run.result;
 
     //  Special handling: if result is a function and expected is a string
-        if (typeof resultToCompare === 'function') {
+      if (typeof resultToCompare === 'function') {
       const inputs = Array.isArray(t.input)
         ? t.input.map(deserializeInput)
         : [deserializeInput(t.input)];
       const expected = t.output;
 
-      //  CASE 1: expected is a string — we’re just checking function shape (like “curried function”)
+      // CASE 1: expected is a string — we’re just checking function shape (like “curried function”)
       if (typeof expected === 'string') {
         resultToCompare = expected;
       }
@@ -284,15 +284,21 @@ function runTestsForLevel(ch, lvlNum, userCode){
         }
       }
 
-      //  CASE 3: functions as inputs — composition pipeline OR generic curry input like Level 3
+      //  CASE 3: functions as inputs — composition or curry with serialized fn string
       else {
-        // Convert serialized function strings into actual functions
+        // Convert stringified arrow functions into real ones without using eval()
         const fixedInputs = inputs.map(i => {
-          if (typeof i === 'string' && i.trim().startsWith('(')) {
+          if (typeof i === 'string' && i.includes('=>')) {
             try {
-              return eval(i); // safe here since test cases are controlled
+              // Extract the parameters and body of the arrow function
+              const match = i.match(/^\s*\(?([^)]*)\)?\s*=>\s*(.*)$/);
+              if (match) {
+                const [, params, body] = match;
+                // Build a real function using the Function constructor
+                return new Function(...params.split(',').map(p => p.trim()), `return ${body}`);
+              }
             } catch {
-              return i;
+              // fall through and return as-is if parsing fails
             }
           }
           return i;
@@ -311,7 +317,6 @@ function runTestsForLevel(ch, lvlNum, userCode){
         }
       }
     }
-
 
 
     if (!deepEqual(resultToCompare, t.output)) {
