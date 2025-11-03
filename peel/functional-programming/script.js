@@ -65,13 +65,14 @@ function escapeHtml(str=''){ return String(str).replace(/&/g,'&amp;').replace(/<
 function deserializeInput(v) {
   if (Array.isArray(v)) return v.map(deserializeInput);
 
-  // ✅ Handle inline code objects correctly
   if (v && typeof v === "object") {
+    // 🧠 Handle { type: "inline", code: "..." }
     if (v.type === "inline" && typeof v.code === "string") {
       try {
-        return new Function(`return (${v.code})`)(); // turn into real function
+        // Convert "(a,b,c)=>a+b+c" into a real function
+        return new Function(`return (${v.code})`)();
       } catch (e) {
-        console.warn("Inline code failed to parse:", v.code, e);
+        console.error("Inline parse failed for:", v.code, e);
         return v.code;
       }
     }
@@ -80,17 +81,19 @@ function deserializeInput(v) {
     return out;
   }
 
-  // ✅ Handle stringified arrow functions "(x)=>x+1"
+  // 🧠 Handle plain function strings
   if (typeof v === "string" && v.trim().startsWith("(") && v.includes("=>")) {
     try {
       return new Function(`return ${v}`)();
-    } catch {
+    } catch (err) {
+      console.error("String parse failed:", v);
       return v;
     }
   }
 
   return v;
 }
+
 
 
 // Purity validation with required/forbidden keywords
