@@ -66,13 +66,12 @@ function deserializeInput(v) {
   if (Array.isArray(v)) return v.map(deserializeInput);
 
   if (v && typeof v === "object") {
-    // 🧠 Handle { type: "inline", code: "..." }
     if (v.type === "inline" && typeof v.code === "string") {
       try {
-        // Convert "(a,b,c)=>a+b+c" into a real function
+        // Convert code string into a real function
         return new Function(`return (${v.code})`)();
       } catch (e) {
-        console.error("Inline parse failed for:", v.code, e);
+        console.error("Failed to parse inline fn:", v.code, e);
         return v.code;
       }
     }
@@ -81,18 +80,19 @@ function deserializeInput(v) {
     return out;
   }
 
-  // 🧠 Handle plain function strings
+  // Convert "(a,b,c)=>a+b+c" to real function
   if (typeof v === "string" && v.trim().startsWith("(") && v.includes("=>")) {
     try {
       return new Function(`return ${v}`)();
-    } catch (err) {
-      console.error("String parse failed:", v);
+    } catch (e) {
+      console.error("Failed to parse string fn:", v, e);
       return v;
     }
   }
 
   return v;
 }
+
 
 
 
