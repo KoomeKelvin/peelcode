@@ -261,18 +261,31 @@ function runTestsForLevel(ch, lvlNum, userCode){
     let resultToCompare = run.result;
 
     //  Special handling: if result is a function and expected is a string
-      if (typeof resultToCompare === 'function') {
-      const inputs = Array.isArray(t.input)
-        ? t.input.map(deserializeInput)
-        : [deserializeInput(t.input)];
-      const expected = t.output;
+     if (typeof resultToCompare === 'function') {
+  const inputs = Array.isArray(t.input)
+    ? t.input.map(deserializeInput)
+    : [deserializeInput(t.input)];
+  const expected = t.output;
 
-      // CASE 1: expected is a string — we’re just checking function shape (like “curried function”)
+  //  CASE 1: expected is a string — descriptive test like “curried function”
       if (typeof expected === 'string') {
         resultToCompare = expected;
       }
 
-      //  CASE 2: numbers or values — likely a curried call chain (e.g. solve(5)(3))
+      //  CASE 2b: first arg is a function (e.g. solve(fn)(1)(2)(3))
+      else if (typeof inputs[0] === 'function' && inputs.slice(1).every(v => typeof v !== 'function')) {
+        try {
+          let out = resultToCompare(inputs[0]);
+          for (let i = 1; i < inputs.length; i++) {
+            if (typeof out === 'function') out = out(inputs[i]);
+          }
+          resultToCompare = out;
+        } catch (err) {
+          return { ok: false, message: `Error executing curried high-order fn: ${err.message}` };
+        }
+      }
+
+      //  CASE 2: all inputs are non-functions — normal currying (solve(5)(3))
       else if (inputs.every(v => typeof v !== 'function')) {
         try {
           let out = resultToCompare;
@@ -283,35 +296,20 @@ function runTestsForLevel(ch, lvlNum, userCode){
         } catch (err) {
           return { ok: false, message: `Error executing curried function: ${err.message}` };
         }
-      }// 🧠 CASE 2b: first arg is a function, rest are values (curried high-order)
-    else if (typeof inputs[0] === 'function' && inputs.slice(1).every(v => typeof v !== 'function')) {
-      try {
-        let out = resultToCompare(inputs[0]);
-        for (let i = 1; i < inputs.length; i++) {
-          if (typeof out === 'function') out = out(inputs[i]);
-        }
-        resultToCompare = out;
-      } catch (err) {
-        return { ok: false, message: `Error executing curried high-order fn: ${err.message}` };
       }
-    }
 
-
-      //  CASE 3: functions as inputs — composition or curry with serialized fn string
+      //  CASE 3: composition or serialized function input
       else {
-        // Convert stringified arrow functions into real ones without using eval()
         const fixedInputs = inputs.map(i => {
           if (typeof i === 'string' && i.includes('=>')) {
             try {
-              // Extract the parameters and body of the arrow function
               const match = i.match(/^\s*\(?([^)]*)\)?\s*=>\s*(.*)$/);
               if (match) {
                 const [, params, body] = match;
-                // Build a real function using the Function constructor
                 return new Function(...params.split(',').map(p => p.trim()), `return ${body}`);
               }
             } catch {
-              // fall through and return as-is if parsing fails
+              // ignore and fallback
             }
           }
           return i;
@@ -330,6 +328,7 @@ function runTestsForLevel(ch, lvlNum, userCode){
         }
       }
     }
+
 
 
     if (!deepEqual(resultToCompare, t.output)) {
