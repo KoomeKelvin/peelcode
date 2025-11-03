@@ -1090,7 +1090,7 @@
         "Level 3": {
           "label": "Senior Dev",
           "starterCode": "// Compose right-to-left (traditional compose)\nexport function solve(...fns) {\n  return (x) => x;\n}",
-          "bestPractice": "export const solve = (...fns) => x => fns.reduceRight((acc, fn) => fn(acc), x);",
+          "bestPractice": "export const solve = (...args) => {\n  const funcs = args.filter(f => typeof f === 'function');\n  const last = args[args.length - 1];\n  const composed = x => funcs.reduceRight((acc, fn) => fn(acc), x);\n  return typeof last === 'function' ? composed : composed(last);\n};",
           "testCases": [
             {
                "input": [
