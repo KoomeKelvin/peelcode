@@ -65,8 +65,8 @@ function escapeHtml(str=''){ return String(str).replace(/&/g,'&amp;').replace(/<
 function deserializeInput(v) {
   if (Array.isArray(v)) return v.map(deserializeInput);
 
-  if (v && typeof v === 'object') {
-    if (v.type === 'inline' && typeof v.code === 'string') {
+  if (v && typeof v === "object") {
+    if (v.type === "inline" && typeof v.code === "string") {
       try {
         // eslint-disable-next-line no-new-func
         return new Function(`return (${v.code})`)();
@@ -79,8 +79,8 @@ function deserializeInput(v) {
     return out;
   }
 
-  // ✅ NEW: handle plain arrow function strings
-  if (typeof v === 'string' && v.trim().startsWith('(') && v.includes('=>')) {
+  // ✅ NEW: Convert "(x)=>x+1" into a real function
+  if (typeof v === "string" && v.trim().startsWith("(") && v.includes("=>")) {
     try {
       // eslint-disable-next-line no-new-func
       return new Function(`return ${v}`)();
@@ -91,6 +91,7 @@ function deserializeInput(v) {
 
   return v;
 }
+
 
 
 // Purity validation with required/forbidden keywords
