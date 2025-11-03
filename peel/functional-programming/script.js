@@ -246,12 +246,15 @@ function runTestsForLevel(ch, lvlNum, userCode){
     if (!p.passed) return { ok: false, message: p.reason };
   }
   // each test case
-  for (const t of (level.testCases || [])){
-    let inputs = t.input;
-    if (!Array.isArray(inputs)) inputs = [inputs];
-    inputs = inputs.map(deserializeInput);
-    const deserialized = deserializeInput(t.input);
-    const run = runUserSolve(userCode, deserialized.length ? deserialized : [deserialized]);
+    for (const t of (level.testCases || [])) {
+      // Always normalize inputs into an array
+      const inputs = Array.isArray(t.input) ? t.input : [t.input];
+
+      // ✅ Convert arrow-function strings into real callable functions
+      const deserialized = inputs.map(deserializeInput);
+
+      // 🧩 Pass spread args directly to the user’s solve()
+      const run = runUserSolve(userCode, deserialized);
     if (run.error) return { ok: false, message: `Runtime error: ${run.error}` };
     let resultToCompare = run.result;
 
