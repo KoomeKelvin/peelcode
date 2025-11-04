@@ -1188,79 +1188,83 @@
       "description": "Pre-fill function arguments. Useful for configuration.",
       "realWorldUse": "Create specialized functions, configure API clients, preset parameters",
       "levels": {
-        "Level 1": {
-          "label": "Junior Dev",
-          "starterCode": "// Partially apply first argument\nexport function solve(fn, preset) {\n  return fn;\n}",
-          "bestPractice": "export const solve = (fn, preset) => (...args) => fn(preset, ...args);",
-          "testCases": [
-            {
-              "input": [
-                "(a, b) => a + b",
-                5,
-                10
-              ],
-              "output": 15
-            }
-          ],
-          "validationHint": "Return a function that always calls fn with the preset as the first argument.",
-          "validationRules": {
-            "required": [
-              "..."
+          "Level 1": {
+            "label": "Junior Dev",
+            "starterCode": "// Partially apply first argument\nexport function solve(fn, preset) {\n  return fn;\n}",
+            "bestPractice": "export const solve = (fn) => (preset) => (...args) => fn(preset, ...args);",
+            "testCases": [
+              {
+                "input": [
+                  "(a, b) => a + b",
+                  5,
+                  10
+                ],
+                "output": 15
+              }
             ],
-            "forbidden": [
-              "bind"
-            ]
-          }
-        },
-        "Level 2": {
-          "label": "Intermediate Dev",
-          "starterCode": "// Partial with multiple preset arguments\nexport function solve(fn, ...presets) {\n  return fn;\n}",
-          "bestPractice": "export const solve = (fn, ...presets) => (...args) => fn(...args, ...presets);",
-          "testCases": [
-            {
-              "input": [
-                "(a, b, c) => a - b - c",
-                2,
-                1
+            "validationHint": "Return a function that always calls fn with the preset as the first argument.",
+            "validationRules": {
+              "required": [
+                "..."
               ],
-              "output": -1
+              "forbidden": [
+                "bind"
+              ]
             }
-          ],
-          "validationHint": "Return a function that applies preset arguments from the right side.",
-          "validationRules": {
-            "required": [
-              "..."
+          },
+          "Level 2": {
+            "label": "Intermediate Dev",
+            "starterCode": "// Partial with multiple preset arguments\nexport function solve(fn, ...presets) {\n  return fn;\n}",
+            "bestPractice": "export const solve = (fn) => (...presets) => (...args) => fn(...args, ...presets);",
+            "testCases": [
+              {
+                "input": [
+                  "(a, b, c) => a - b - c",
+                  2,
+                  1,
+                  4
+                ],
+                "output": 1
+              }
             ],
-            "forbidden": [
-              "bind"
-            ]
-          }
-        },
-        "Level 3": {
-          "label": "Senior Dev",
-          "starterCode": "// Implement a generic partial function that supports presets from either side\nexport function solve(fn, ...presets) {\n  // your code\n}",
-          "bestPractice": "export const solve = (fn, ...presets) => (...args) => fn(...presets, ...args);",
-          "testCases": [
-            {
-              "input": [
-                "(a, b, c) => a * b * c",
-                2,
-                3
+            "validationHint": "Return a function that applies preset arguments from the right side.",
+            "validationRules": {
+              "required": [
+                "..."
               ],
-              "output": 60
+              "forbidden": [
+                "bind"
+              ]
             }
-          ],
-          "validationHint": "Make the function work when presets come first.",
-          "validationRules": {
-            "required": [
-              "..."
+          },
+          "Level 3": {
+            "label": "Senior Dev",
+            "starterCode": "// Implement a generic partial function that supports presets from either side\nexport function solve(fn, ...presets) {\n  // your code\n}",
+            "bestPractice": "export const solve = (fn) => (...presets) => (...args) => fn(...presets, ...args);",
+            "testCases": [
+              {
+                "input": [
+                  "(a, b, c) => a * b * c",
+                  2,
+                  3,
+                  10
+                ],
+                "output": 60
+              }
             ],
-            "forbidden": [
-              "bind"
-            ]
+            "validationHint": "Make the function work when presets come first.",
+            "validationRules": {
+              "required": [
+                "..."
+              ],
+              "forbidden": [
+                "bind"
+              ]
+            }
           }
         }
-        }
+
+
     },
     {
       "id": "fp-012",
