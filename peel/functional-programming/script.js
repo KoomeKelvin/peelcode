@@ -132,7 +132,21 @@ function runUserSolve(userCode, args) {
     }
 
     // If args are given, call immediately
-    const result = Array.isArray(args) ? solveFn(...args) : solveFn(args);
+    // If args are given, call immediately
+    let result = Array.isArray(args) ? solveFn(...args) : solveFn(args);
+
+    // 🧩 If result is a function and there is a nested callArgs test,
+    //     automatically call it with stored test.callArgs (if available)
+    if (typeof result === 'function' && Array.isArray(args?.callArgs)) {
+      try {
+        result = result(...args.callArgs);
+      } catch (err) {
+        return { error: err.message, result: null };
+      }
+    }
+
+    return { error: null, result };
+
     return { error: null, result };
   } catch (err) {
     console.error('runUserSolve error:', err);
