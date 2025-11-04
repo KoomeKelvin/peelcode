@@ -296,9 +296,15 @@ function runTestsForLevel(ch, lvlNum, userCode){
         if (run.error) return { ok: false, message: `Runtime error: ${run.error}` };
         let resultToCompare = run.result;
 
-
-    //  Special handling: if result is a function and expected is a string
-     // 🧩 Special handling: if result is a function and expected is a string or value
+        // 🧩 Handle callArgs if test expects to call returned function
+        if (typeof resultToCompare === 'function' && Array.isArray(t.callArgs)) {
+          try {
+            resultToCompare = resultToCompare(...t.callArgs);
+          } catch (err) {
+            return { ok: false, message: `Error executing returned function: ${err.message}` };
+          }
+        }
+     // Special handling: if result is a function and expected is a string or value
     if (typeof resultToCompare === 'function') {
       const inputs = Array.isArray(t.input)
         ? t.input.map(deserializeInput)
