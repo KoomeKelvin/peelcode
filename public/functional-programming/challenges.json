@@ -1230,29 +1230,29 @@
               ]
             }
           },
-          "Level 3": {
+               "Level 3": {
             "label": "Senior Dev",
-            "starterCode": "// Implement a generic partial function that supports presets from either side\nexport function solve(fn, ...presets) {\n  // your code\n}",
-            "bestPractice": "export const solve = (fn) => (...presets) => (...args) => fn(...presets, ...args);",
-           "testCases": [
-            {
-              "input": [
-                { "type": "inline", "code": "(a, b, c) => a * b * c" },
-                2,
-                3
-              ],
-              "callArgs": [10],
-              "output": 60
-            }
-          ],
-
-            "validationHint": "Make the function work when presets come first.",
+            "starterCode": "// Generic curry function for any arity\nexport function solve(fn) {\n  return fn;\n}",
+            "bestPractice": "const solve = fn => { const curry = (...args) => args.length >= fn.length ? fn(...args) : (...more) => curry(...args, ...more); return curry; };",
+            "testCases": [
+              {
+            "input": [
+            { "type": "inline", "code": "(a, b, c) => a + b + c" },
+            1,
+            2,
+            3
+          ]
+          ,
+            "output": 6
+          }
+            ],
+            "validationHint": "Handle variable arity with recursion.",
             "validationRules": {
               "required": [
                 "..."
               ],
               "forbidden": [
-                "bind"
+                "for"
               ]
             }
           }
