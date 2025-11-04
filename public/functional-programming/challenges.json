@@ -1217,16 +1217,17 @@
             "starterCode": "// Partial with multiple preset arguments\nexport function solve(fn, ...presets) {\n  return fn;\n}",
             "bestPractice": "export const solve = (fn) => (...presets) => (...args) => fn(...args, ...presets);",
             "testCases": [
-              {
-                "input": [
-                  "(a, b, c) => a - b - c",
-                  2,
-                  1,
-                  4
-                ],
-                "output": 1
-              }
-            ],
+          {
+          "input": [
+            "(a, b, c) => a - b - c",
+            2,
+            1
+          ],
+          "callArgs": [4],
+          "output": 1
+        }
+      ],
+
             "validationHint": "Return a function that applies preset arguments from the right side.",
             "validationRules": {
               "required": [
