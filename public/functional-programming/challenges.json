@@ -1212,30 +1212,24 @@
                 ]
               }
             },
-            "Level 2": {
-            "label": "Intermediate Dev",
-            "description": "Extend partial application to handle multiple preset arguments passed directly to solve(fn, ...presets).",
-            "starterCode": "// Partial with multiple preset arguments\nexport function solve(fn, ...presets) {\n  return (...args) => fn(...args, ...presets);\n}",
-            "bestPractice": "export const solve = (fn) => (...presets) => (...args) => fn(...args, ...presets);",
-            "testCases": [
-              {
-                "input": ["(x, y, z) => x * y * z", 2, 3],
-                "callArgs": [4],
-                "output": 24
-              }
-            ],
-            "validationHint": "Return a function that applies preset arguments from the right side.",
-            "validationRules": {
-              "required": [
-                "..."
-              ],
-              "forbidden": [
-                "bind"
-              ]
+      "Level 2": {
+          "label": "Intermediate Dev",
+          "description": "Extend partial application to handle multiple preset arguments passed directly to solve(fn, ...presets).",
+          "starterCode": "// Partial with multiple preset arguments\nexport function solve(fn, ...presets) {\n \n}",
+          "bestPractice": "export const solve = (fn) => (...presets) => (...args) => fn(...presets, ...args);",
+          "testCases": [
+            {
+              "input": ["(x, y, z) => x * y * z", 2, 3],
+              "callArgs": [4],
+              "output": 24
             }
-          },
-
-  
+          ],
+          "validationHint": "Return a function that applies preset arguments from the left side.",
+          "validationRules": {
+            "required": ["..."],
+            "forbidden": ["bind"]
+          }
+        },
           "Level 3": {
             "label": "Senior Dev",
             "starterCode": "// Implement a generic partial function that supports presets from either side\nexport function solve(fn, ...presets) {\n  // your code\n}",
