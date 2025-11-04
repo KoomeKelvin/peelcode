@@ -117,30 +117,40 @@ function validatePurity(code, rules = { required: [], forbidden: [] }){
 
 // Execute user code in a lightweight wrapper
 // Execute user code in a lightweight wrapper
+// Execute user code in a lightweight wrapper (robust + debug)
 function runUserSolve(userCode, args) {
   try {
-    // 🩵 Strip "export" so user can write ES-module style code
-    userCode = userCode.replace(/\bexport\s+(function|const|let|var)\s+/g, '$1 ');
+    // === Robustly strip `export` keywords =================================================
+    userCode = userCode
+      // remove "export default ..."
+      .replace(/\bexport\s+default\s+(function|const|let|var)\s+/g, '$1 ')
+      // remove "export" optionally followed by newline or spaces before the declaration keyword
+      .replace(/\bexport\s*(?:\r?\n|\s)*\s*(function|const|let|var)\s+/g, '$1 ')
+      // remove any remaining leading "export" tokens (safe fallback)
+      .replace(/\bexport\b/g, '');
 
-    // 🧩 Dynamically build a wrapper returning the solve function
-    // eslint-disable-next-line no-new-func
+    // === Build wrapper and run safely =====================================================
     const wrapper = new Function(`${userCode}; return typeof solve === 'function' ? solve : null;`);
-    const solveFn = wrapper();
-
-    if (typeof solveFn !== 'function') {
-      return { error: 'No function named "solve" found.', result: null };
+    let solveFn;
+    try {
+      solveFn = wrapper();
+    } catch (wrapErr) {
+      return { error: `User code execution error: ${wrapErr && wrapErr.message ? wrapErr.message : String(wrapErr)}`, result: null };
     }
 
-    // 🔍 Normalize input for flexible test case structures
+    console.debug('runUserSolve: wrapper returned', solveFn);
 
-  let result;
+    if (typeof solveFn !== 'function') {
+      return { error: 'No function named "solve" found (ensure you defined `function solve(...)` or exported correctly).', result: null };
+    }
 
-  // 🧩 Normalize array depth for simple one-argument challenges
+    let result;
     if (Array.isArray(args)) {
-      result = solveFn(...args); // ✅ spread for multi-arg functions
+      result = solveFn(...args);
     } else {
       result = solveFn(args);
     }
+
     return { error: null, result };
   } catch (err) {
     return {
@@ -149,6 +159,7 @@ function runUserSolve(userCode, args) {
     };
   }
 }
+
 
 
 
