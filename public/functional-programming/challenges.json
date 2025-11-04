@@ -1135,109 +1135,109 @@
             ]
           }
         },
-        "Level 2": {
-          "label": "Intermediate Dev",
-          "starterCode": "// by adding curry three-argument using => \nexport function solve(a) {\n  return a;\n}",
-          "bestPractice": "export const solve = a => b => c => a + b + c;",
-          "testCases": [
-          {
-            "input": [1, 2, 3],
-            "output": 6
-          }
-          ],
-          "validationHint": "Chain arrow functions.",
-          "validationRules": {
-            "required": [
-            ],
-            "forbidden": [
-            ]
-          }
-        },
-        "Level 3": {
-          "label": "Senior Dev",
-          "starterCode": "// Generic curry function for any arity\nexport function solve(fn) {\n  return fn;\n}",
-          "bestPractice": "const solve = fn => { const curry = (...args) => args.length >= fn.length ? fn(...args) : (...more) => curry(...args, ...more); return curry; };",
-          "testCases": [
-            {
-          "input": [
-          { "type": "inline", "code": "(a, b, c) => a + b + c" },
-          1,
-          2,
-          3
-        ]
-        ,
-          "output": 6
-        }
-          ],
-          "validationHint": "Handle variable arity with recursion.",
-          "validationRules": {
-            "required": [
-              "..."
-            ],
-            "forbidden": [
-              "for"
-            ]
-          }
-        }
-      }
-    },
-    {
-      "id": "fp-011",
-      "title": "Partial Application",
-      "category": "Higher-Order Functions",
-      "description": "Pre-fill function arguments. Useful for configuration.",
-      "realWorldUse": "Create specialized functions, configure API clients, preset parameters",
-      "levels": {
-          "Level 1": {
-            "label": "Junior Dev",
-            "starterCode": "// Partially apply first argument\nexport function solve(fn, preset) {\n  return fn;\n}",
-            "bestPractice": "export const solve = (fn) => (preset) => (...args) => fn(preset, ...args);",
-            "testCases": [
-              {
-                "input": [
-                  "(a, b) => a + b",
-                  5,
-                  10
-                ],
-                "output": 15
-              }
-            ],
-            "validationHint": "Return a function that always calls fn with the preset as the first argument.",
-            "validationRules": {
-              "required": [
-                "..."
-              ],
-              "forbidden": [
-                "bind"
-              ]
-            }
-          },
           "Level 2": {
             "label": "Intermediate Dev",
-            "starterCode": "// Partial with multiple preset arguments\nexport const solve = (fn, ...presets) => (...args) => fn(...args, ...presets);",
-            "bestPractice": "export const solve = (fn) => (...presets) => (...args) => fn(...args, ...presets);",
+            "starterCode": "// by adding curry three-argument using => \nexport function solve(a) {\n  return a;\n}",
+            "bestPractice": "export const solve = a => b => c => a + b + c;",
             "testCases": [
-          {
-          "input": [
-            "(a, b, c) => a - b - c",
+            {
+              "input": [1, 2, 3],
+              "output": 6
+            }
+            ],
+            "validationHint": "Chain arrow functions.",
+            "validationRules": {
+              "required": [
+              ],
+              "forbidden": [
+              ]
+            }
+          },
+          "Level 3": {
+            "label": "Senior Dev",
+            "starterCode": "// Generic curry function for any arity\nexport function solve(fn) {\n  return fn;\n}",
+            "bestPractice": "const solve = fn => { const curry = (...args) => args.length >= fn.length ? fn(...args) : (...more) => curry(...args, ...more); return curry; };",
+            "testCases": [
+              {
+            "input": [
+            { "type": "inline", "code": "(a, b, c) => a + b + c" },
+            1,
             2,
-            1
-          ],
-          "callArgs": [4],
-          "output": 1
-        }
-      ],
-
-            "validationHint": "Return a function that applies preset arguments from the right side.",
+            3
+          ]
+          ,
+            "output": 6
+          }
+            ],
+            "validationHint": "Handle variable arity with recursion.",
             "validationRules": {
               "required": [
                 "..."
               ],
               "forbidden": [
-                "bind"
+                "for"
               ]
             }
-          },
+          }
+        }
+      },
+      {
+        "id": "fp-011",
+        "title": "Partial Application",
+        "category": "Higher-Order Functions",
+        "description": "Pre-fill function arguments. Useful for configuration.",
+        "realWorldUse": "Create specialized functions, configure API clients, preset parameters",
+        "levels": {
+            "Level 1": {
+              "label": "Junior Dev",
+              "starterCode": "// Partially apply first argument\nexport function solve(fn, preset) {\n  return fn;\n}",
+              "bestPractice": "export const solve = (fn) => (preset) => (...args) => fn(preset, ...args);",
+              "testCases": [
+                {
+                  "input": [
+                    "(a, b) => a + b",
+                    5,
+                    10
+                  ],
+                  "output": 15
+                }
+              ],
+              "validationHint": "Return a function that always calls fn with the preset as the first argument.",
+              "validationRules": {
+                "required": [
+                  "..."
+                ],
+                "forbidden": [
+                  "bind"
+                ]
+              }
+            },
+            "Level 2": {
+    "label": "Intermediate Dev",
+    "description": "Extend partial application to handle multiple preset arguments passed directly to solve(fn, ...presets).",
+    "starterCode": "// Partial with multiple preset arguments\nexport const solve = (fn, ...presets) => (...args) => fn(...args, ...presets);",
+    "bestPractice": "export const solve = (fn) => (...presets) => (...args) => fn(...args, ...presets);",
+    "testCases": [
+      {
+        "input": [
+          "(a, b, c) => a - b - c",
+          2,
+          1
+        ],
+        "callArgs": [4],
+        "output": 1
+      }
+    ],
+    "validationHint": "Return a function that applies preset arguments from the right side.",
+    "validationRules": {
+      "required": [
+        "..."
+      ],
+      "forbidden": [
+        "bind"
+      ]
+    }
+  },
           "Level 3": {
             "label": "Senior Dev",
             "starterCode": "// Implement a generic partial function that supports presets from either side\nexport function solve(fn, ...presets) {\n  // your code\n}",
