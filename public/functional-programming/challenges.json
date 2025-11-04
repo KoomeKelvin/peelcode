@@ -1214,7 +1214,7 @@
           },
           "Level 2": {
             "label": "Intermediate Dev",
-            "starterCode": "// Partial with multiple preset arguments\nexport function solve(fn, ...presets) {\n  return fn;\n}",
+            "starterCode": "// Partial with multiple preset arguments\nexport const solve = (fn, ...presets) => (...args) => fn(...args, ...presets);",
             "bestPractice": "export const solve = (fn) => (...presets) => (...args) => fn(...args, ...presets);",
             "testCases": [
           {
