@@ -1264,69 +1264,83 @@
       "id": "fp-012",
       "title": "Memoization",
       "category": "Higher-Order Functions",
-      "description": "Cache function results. Performance optimization.",
-      "realWorldUse": "Cache expensive calculations, avoid redundant API calls, optimize recursion",
+      "description": "Cache results of expensive function calls to avoid redundant computation.",
+      "realWorldUse": "Memoization is used to speed up repeated computations — e.g., caching API results, factorial, Fibonacci, or expensive calculations.",
       "levels": {
         "Level 1": {
           "label": "Junior Dev",
+          "description": "Memoize a single-argument function using a Map cache.",
           "starterCode": "// Memoize single-argument function\nexport function solve(fn) {\n  return fn;\n}",
           "bestPractice": "export const solve = fn => {\n  const cache = new Map();\n  return x => {\n    if (cache.has(x)) return cache.get(x);\n    const result = fn(x);\n    cache.set(x, result);\n    return result;\n  };\n};",
           "testCases": [
             {
-              "input": [
-                "(x) => x * 2"
-              ],
-              "output": "memoized function"
+              "input": ["(x) => x * 2"],
+              "callArgs": [5],
+              "output": 10
+            },
+            {
+              "input": ["(x) => x * 2"],
+              "callArgs": [5],
+              "output": 10
             }
           ],
-          "validationHint": "Use Map for caching.",
+          "validationHint": "Use Map to cache previously computed values.",
           "validationRules": {
-            "required": [
-              "Map"
-            ],
+            "required": ["Map"],
             "forbidden": []
           }
         },
         "Level 2": {
           "label": "Intermediate Dev",
+          "description": "Extend memoization to support functions with multiple arguments.",
           "starterCode": "// Memoize multi-argument function\nexport function solve(fn) {\n  return fn;\n}",
           "bestPractice": "export const solve = fn => {\n  const cache = new Map();\n  return (...args) => {\n    const key = JSON.stringify(args);\n    if (cache.has(key)) return cache.get(key);\n    const result = fn(...args);\n    cache.set(key, result);\n    return result;\n  };\n};",
           "testCases": [
             {
-              "input": [
-                "(a, b) => a + b"
-              ],
-              "output": "multi-arg memoized"
+              "input": ["(a, b) => a + b"],
+              "callArgs": [3, 7],
+              "output": 10
+            },
+            {
+              "input": ["(a, b) => a + b"],
+              "callArgs": [3, 7],
+              "output": 10
             }
           ],
-          "validationHint": "Serialize arguments as cache key.",
+          "validationHint": "Use JSON.stringify(args) to form a cache key for multiple arguments.",
           "validationRules": {
-            "required": [
-              "Map",
-              "JSON.stringify"
-            ],
+            "required": ["Map", "JSON.stringify"],
             "forbidden": []
           }
         },
         "Level 3": {
           "label": "Senior Dev",
+          "description": "Implement memoization with a custom key function and cache size limit (eviction policy).",
           "starterCode": "// Memoize with custom key function and cache size limit\nexport function solve(fn, keyFn, maxSize) {\n  return fn;\n}",
           "bestPractice": "export const solve = (fn, keyFn = JSON.stringify, maxSize = Infinity) => {\n  const cache = new Map();\n  return (...args) => {\n    const key = keyFn(args);\n    if (cache.has(key)) return cache.get(key);\n    const result = fn(...args);\n    if (cache.size >= maxSize) {\n      const firstKey = cache.keys().next().value;\n      cache.delete(firstKey);\n    }\n    cache.set(key, result);\n    return result;\n  };\n};",
           "testCases": [
             {
               "input": [
-                "(obj) => obj.value",
+                "(obj) => obj.value * 2",
                 "(args) => args[0].id",
-                100
+                2
               ],
-              "output": "memoized with LRU-like behavior"
+              "callArgs": [{ "id": 1, "value": 10 }],
+              "output": 20
+            },
+            {
+              "input": [
+                "(obj) => obj.value * 2",
+                "(args) => args[0].id",
+                2
+              ],
+              "callArgs": [{ "id": 1, "value": 10 }],
+              "output": 20
             }
           ],
-          "validationHint": "Implement cache eviction for size limit.",
+          "validationHint": "Support a custom key function and remove the oldest entry when cache exceeds maxSize.",
           "validationRules": {
-            "required": [
-              "Map"
-            ],
+            "required": ["Map"],
             "forbidden": []
           }
         }
