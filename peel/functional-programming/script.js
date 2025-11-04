@@ -116,52 +116,29 @@ function validatePurity(code, rules = { required: [], forbidden: [] }){
 }
 
 // Execute user code in a lightweight wrapper
-// Execute user code in a lightweight wrapper
-// Execute user code in a lightweight wrapper (robust + debug)
 function runUserSolve(userCode, args) {
   try {
-    // === Robustly strip `export` keywords =================================================
+    // Strip export safely
     userCode = userCode
-      // remove "export default ..."
-      .replace(/\bexport\s+default\s+(function|const|let|var)\s+/g, '$1 ')
-      // remove "export" optionally followed by newline or spaces before the declaration keyword
-      .replace(/\bexport\s*(?:\r?\n|\s)*\s*(function|const|let|var)\s+/g, '$1 ')
-      // remove any remaining leading "export" tokens (safe fallback)
-      .replace(/\bexport\b/g, '');
+      .replace(/\bexport\s+default\s+/g, '')
+      .replace(/\bexport\s+/g, '');
 
-    // === Build wrapper and run safely =====================================================
+    // Wrap and safely return solve
     const wrapper = new Function(`${userCode}; return typeof solve === 'function' ? solve : null;`);
-    let solveFn;
-    try {
-      solveFn = wrapper();
-    } catch (wrapErr) {
-      return { error: `User code execution error: ${wrapErr && wrapErr.message ? wrapErr.message : String(wrapErr)}`, result: null };
-    }
-
-    console.debug('runUserSolve: wrapper returned', solveFn);
+    const solveFn = wrapper();
 
     if (typeof solveFn !== 'function') {
-      return { error: 'No function named "solve" found (ensure you defined `function solve(...)` or exported correctly).', result: null };
+      return { error: '❌ No function named solve found', result: null };
     }
 
-    let result;
-    if (Array.isArray(args)) {
-      result = solveFn(...args);
-    } else {
-      result = solveFn(args);
-    }
-
+    // If args are given, call immediately
+    const result = Array.isArray(args) ? solveFn(...args) : solveFn(args);
     return { error: null, result };
   } catch (err) {
-    return {
-      error: err && err.message ? String(err.message) : String(err),
-      result: null
-    };
+    console.error('runUserSolve error:', err);
+    return { error: err.message, result: null };
   }
 }
-
-
-
 
 // Show CodeShoot preview
 function renderCodePreview(code, title = 'Code') {
@@ -308,13 +285,15 @@ function runTestsForLevel(ch, lvlNum, userCode){
         let resultToCompare = run.result;
 
         // 🧩 Handle callArgs if test expects to call returned function
-        if (typeof resultToCompare === 'function' && Array.isArray(t.callArgs)) {
-          try {
-            resultToCompare = resultToCompare(...t.callArgs);
-          } catch (err) {
-            return { ok: false, message: `Error executing returned function: ${err.message}` };
+          if (typeof resultToCompare === 'function' && Array.isArray(t.callArgs)) {
+            try {
+              const fnResult = resultToCompare(...t.callArgs);
+              resultToCompare = fnResult;
+            } catch (err) {
+              return { ok: false, message: `Error executing returned function: ${err.message}` };
+            }
           }
-        }
+
      // Special handling: if result is a function and expected is a string or value
     if (typeof resultToCompare === 'function') {
       const inputs = Array.isArray(t.input)
