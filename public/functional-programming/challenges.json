@@ -1212,6 +1212,24 @@
                 ]
               }
             },
+                "Level 2": {
+            "label": "Intermediate Dev",
+            "starterCode": "// by adding curry three-argument using => \nexport function solve(a) {\n  return a;\n}",
+            "bestPractice": "export const solve = a => b => c => a + b + c;",
+            "testCases": [
+            {
+              "input": [4, 5, 6],
+              "output": 15
+            }
+            ],
+            "validationHint": "Chain arrow functions.",
+            "validationRules": {
+              "required": [
+              ],
+              "forbidden": [
+              ]
+            }
+          },
           "Level 3": {
             "label": "Senior Dev",
             "starterCode": "// Implement a generic partial function that supports presets from either side\nexport function solve(fn, ...presets) {\n  // your code\n}",
