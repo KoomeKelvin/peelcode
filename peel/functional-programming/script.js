@@ -350,6 +350,16 @@ function runTestsForLevel(ch, lvlNum, userCode){
         }
       }
     }
+        // Support "callArgs" in test case
+    if (typeof run.result === "function" && Array.isArray(t.callArgs)) {
+      try {
+        resultToCompare = run.result(...t.callArgs);
+      } catch (err) {
+        return { ok: false, message: `Error executing returned function: ${err.message}` };
+      }
+    } else {
+      resultToCompare = run.result;
+    }
 
     if (!deepEqual(resultToCompare, t.output)) {
       return {
