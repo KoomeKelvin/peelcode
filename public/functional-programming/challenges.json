@@ -1313,37 +1313,33 @@
             "forbidden": []
           }
         },
-        "Level 3": {
-          "label": "Senior Dev",
-          "description": "Implement memoization with a custom key function and cache size limit (eviction policy).",
-          "starterCode": "// Memoize with custom key function and cache size limit\nexport function solve(fn, keyFn, maxSize) {\n  return fn;\n}",
-          "bestPractice": "export const solve = (fn, keyFn = JSON.stringify, maxSize = Infinity) => {\n  const cache = new Map();\n  return (...args) => {\n    const key = keyFn(args);\n    if (cache.has(key)) return cache.get(key);\n    const result = fn(...args);\n    if (cache.size >= maxSize) {\n      const firstKey = cache.keys().next().value;\n      cache.delete(firstKey);\n    }\n    cache.set(key, result);\n    return result;\n  };\n};",
-          "testCases": [
-            {
-              "input": [
-                "(obj) => obj.value * 2",
-                "(args) => args[0].id",
-                2
-              ],
-              "callArgs": [{ "id": 1, "value": 10 }],
-              "output": 20
-            },
-            {
-              "input": [
-                "(obj) => obj.value * 2",
-                "(args) => args[0].id",
-                2
-              ],
-              "callArgs": [{ "id": 1, "value": 10 }],
-              "output": 20
-            }
-          ],
-          "validationHint": "Support a custom key function and remove the oldest entry when cache exceeds maxSize.",
-          "validationRules": {
-            "required": ["Map"],
-            "forbidden": []
+                     "Level 3": {
+            "label": "Senior Dev",
+            "starterCode": "// Generic curry function for any arity\nexport function solve(fn) {\n  return fn;\n}",
+            "bestPractice": "const solve = fn => { const curry = (...args) => args.length >= fn.length ? fn(...args) : (...more) => curry(...args, ...more); return curry; };",
+            "testCases": [
+              {
+            "input": [
+            { "type": "inline", "code": "(a, b, c) => a + b + c" },
+            1,
+            2,
+            3
+          ]
+          ,
+            "output": 6
           }
-        }
+            ],
+            "validationHint": "Handle variable arity with recursion.",
+            "validationRules": {
+              "required": [
+                "..."
+              ],
+              "forbidden": [
+                "for"
+              ]
+            }
+          }
+ 
       }
     },
     {
