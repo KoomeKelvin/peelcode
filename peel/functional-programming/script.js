@@ -346,23 +346,26 @@ function runTestsForLevel(ch, lvlNum, userCode){
         }
       }
       // CASE 4
-        else {
-        // extract start value
+      else {
+        // Get start value
         const startValue = t.x ?? inputs[inputs.length - 1];
 
-        // get only the functions from inputs
-        const funcs = inputs.map(f => deserializeInput(f)).filter(f => typeof f === 'function');
+        // Convert function strings into real functions
+        const funcs = inputs.map(deserializeInput);
 
-        if (funcs.length === 0) {
-          return { ok: false, message: 'Error: no valid functions provided' };
+        // Verify all are functions
+        if (!funcs.every(f => typeof f === 'function')) {
+          return { ok: false, message: 'Error: one of the provided fns is not a valid function' };
         }
 
+        // Apply functions left-to-right
         try {
           resultToCompare = funcs.reduce((acc, fn) => fn(acc), startValue);
         } catch (err) {
           return { ok: false, message: `Error executing composed function: ${err.message}` };
         }
       }
+
 
     }
 
