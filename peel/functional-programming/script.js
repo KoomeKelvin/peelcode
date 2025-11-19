@@ -265,28 +265,46 @@ function runTestsForLevel(ch, lvlNum, userCode){
           typeof deserialized[0] === "function"
         ) {
           // First input is a function -> call solve(fn), then apply remaining args sequentially
-          const solveCall = runUserSolve(userCode, [deserialized[0]]);
-          if (solveCall.error)
-            return { ok: false, message: `Runtime error: ${solveCall.error}` };
-
-          let maybeCurried = solveCall.result;
-
-          if (typeof maybeCurried !== "function") {
-            run = { error: null, result: maybeCurried };
-          } else {
-            try {
-              let out = maybeCurried;
-              for (let i = 1; i < deserialized.length; i++) {
-                out = typeof out === "function" ? out(deserialized[i]) : out;
-              }
-              run = { error: null, result: out };
-            } catch (err) {
-              return {
-                ok: false,
-                message: `Error applying curried/composed function: ${err.message}`,
-              };
-            }
+         // Handle first input being a function
+        if (typeof t.x !== 'undefined') {
+          // Composition/pipeline case
+          const startValue = t.x;
+          const funcs = deserialized.map(deserializeInput);
+          if (!funcs.every(f => typeof f === 'function')) {
+            return { ok: false, message: 'Error: one of the provided inputs is not a function' };
           }
+          try {
+            const pipelineResult = funcs.reduce((acc, fn) => fn(acc), startValue);
+            run = { error: null, result: pipelineResult };
+          } catch (err) {
+            return { ok: false, message: `Error executing composed function: ${err.message}` };
+          }
+        } else {
+        // Curried/higher-order function case
+        const solveCall = runUserSolve(userCode, [deserialized[0]]);
+        if (solveCall.error)
+          return { ok: false, message: `Runtime error: ${solveCall.error}` };
+
+        let maybeCurried = solveCall.result;
+
+        if (typeof maybeCurried !== "function") {
+          run = { error: null, result: maybeCurried };
+        } else {
+          try {
+            let out = maybeCurried;
+            for (let i = 1; i < deserialized.length; i++) {
+              out = typeof out === 'function' ? out(deserialized[i]) : out;
+            }
+            run = { error: null, result: out };
+          } catch (err) {
+            return {
+              ok: false,
+              message: `Error applying curried/composed function: ${err.message}`,
+            };
+          }
+        }
+      }
+
         } else {
           // Default path for normal (non-higher-order) challenges
           run = runUserSolve(
