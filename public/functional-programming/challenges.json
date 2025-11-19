@@ -1071,10 +1071,11 @@
           "testCases": [
             {
               "input": [
+                3,
                 "(x) => x + 1",
                 "(x) => x * 2"
               ],
-              "output": "composed function"
+              "output": 8
             }
           ],
           "validationHint": "Return a composed function.",
