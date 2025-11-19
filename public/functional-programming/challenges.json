@@ -1090,7 +1090,7 @@
         },
         "Level 3": {
           "label": "Senior Dev",
-          "starterCode": "// GOAL: Create a compose function that executes given functions from RIGHT - LEFT.\n//\n// Example:\n//   compose(f, g)(x) = f(g(x))\n//\n// In this task, your function should work in two ways:\n//   1. When only functions are passed - return a new composed function.\n//   2. When functions AND a value are passed - return the final result immediately.\n // Compose right-to-left (traditional compose)\nexport function solve(...fns) {\n}",
+          "starterCode": "// GOAL: create a compose function that executes given functions from RIGHT - LEFT.\n//\n// Example:\n//   compose(f, g)(x) = f(g(x))\n//\n// In this task, your function should work in two ways:\n//   1. When only functions are passed - return a new composed function.\n//   2. When functions AND a value are passed - return the final result immediately.\n // Compose right-to-left (traditional compose)\nexport function solve(...fns) {\n}",
           "bestPractice": "export const solve = (...args) => {\n  const funcs = args.filter(f => typeof f === 'function');\n  const last = args[args.length - 1];\n  const composed = x => funcs.reduceRight((acc, fn) => fn(acc), x);\n  return typeof last === 'function' ? composed : composed(last);\n};",
           "testCases": [
             {
