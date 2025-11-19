@@ -345,20 +345,25 @@ function runTestsForLevel(ch, lvlNum, userCode){
           return { ok: false, message: `Error executing curried function: ${err.message}` };
         }
       }
-
-      // CASE 4: composition pipelines (functions passed in sequence)
+      // CASE 4
         else {
-        const startValue = t.x ?? inputs[inputs.length - 1]; // use t.x if defined
-        const safeFns = inputs.every(f => typeof f === 'function');
-        if (!safeFns) {
-          return { ok: false, message: 'Error: one of the provided fns is not a valid function' };
+        // extract start value
+        const startValue = t.x ?? inputs[inputs.length - 1];
+
+        // get only the functions from inputs
+        const funcs = inputs.map(f => deserializeInput(f)).filter(f => typeof f === 'function');
+
+        if (funcs.length === 0) {
+          return { ok: false, message: 'Error: no valid functions provided' };
         }
+
         try {
-          resultToCompare = resultToCompare(startValue);
+          resultToCompare = funcs.reduce((acc, fn) => fn(acc), startValue);
         } catch (err) {
           return { ok: false, message: `Error executing composed function: ${err.message}` };
         }
       }
+
     }
 
     if (!deepEqual(resultToCompare, t.output)) {
