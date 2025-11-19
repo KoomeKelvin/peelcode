@@ -1094,13 +1094,14 @@
           "bestPractice": "export const solve = (...args) => {\n  const funcs = args.filter(f => typeof f === 'function');\n  const last = args[args.length - 1];\n  const composed = x => funcs.reduceRight((acc, fn) => fn(acc), x);\n  return typeof last === 'function' ? composed : composed(last);\n};",
           "testCases": [
             {
-               "input": [
-                  "(x) => x * 2",
-                  "(x) => x + 1",
-                  5
-                ],
-              "output": 12
-            }
+            "input": [
+              { "type": "inline", "code": "(x) => x * 2" },
+              { "type": "inline", "code": "(x) => x + 1" },
+              5
+            ],
+            "output": 12
+          }
+
           ],
           "validationHint": "Use reduceRight for right-to-left composition.",
           "validationRules": {
