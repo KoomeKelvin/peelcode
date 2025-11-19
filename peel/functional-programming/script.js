@@ -281,7 +281,9 @@ function runTestsForLevel(ch, lvlNum, userCode){
           }
         } else {
         // Curried/higher-order function case
-        const solveCall = runUserSolve(userCode, [deserialized[0]]);
+       // Pass whole input list to solve, not only the first item
+      const solveCall = runUserSolve(userCode, deserialized);
+
         if (solveCall.error)
           return { ok: false, message: `Runtime error: ${solveCall.error}` };
 
