@@ -345,15 +345,18 @@ function runTestsForLevel(ch, lvlNum, userCode){
           return { ok: false, message: `Error executing curried function: ${err.message}` };
         }
       }
-      // CASE 4
+      // CASE 4: composition pipelines (functions passed in sequence)
       else {
-        // Get start value
+        // Use t.x as starting value, or last input if t.x is undefined
         const startValue = t.x ?? inputs[inputs.length - 1];
 
-        // Convert function strings into real functions
-        const funcs = inputs.map(deserializeInput);
+        // If t.x is defined, treat inputs as functions only
+        const funcInputs = t.x !== undefined ? inputs : inputs.slice(0, -1);
 
-        // Verify all are functions
+        // Deserialize each function
+        const funcs = funcInputs.map(deserializeInput);
+
+        // Verify all are real functions
         if (!funcs.every(f => typeof f === 'function')) {
           return { ok: false, message: 'Error: one of the provided fns is not a valid function' };
         }
