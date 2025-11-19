@@ -1063,7 +1063,7 @@
               "while"
             ]
           }
-        },
+        },    
         "Level 2": {
           "label": "Intermediate Dev",
           "starterCode": "// Create reusable pipe function\nexport function solve(...fns) {\n  return (x) => x;\n}",
@@ -1089,24 +1089,23 @@
           }
         },
         "Level 3": {
-          "label": "Senior Dev",
-          "starterCode": "// Create compose function that executing functions RIGHT - LEFT:\n   // 1. When only functions are passed - return a new composed function.\n  // 2. When functions AND a value are passed - return the final result immediately.\n  \nexport function solve(...fns) {\n}",
-          "bestPractice": "export const solve = (...args) => {\n  const funcs = args.filter(f => typeof f === 'function');\n  const last = args[args.length - 1];\n  const composed = x => funcs.reduceRight((acc, fn) => fn(acc), x);\n  return typeof last === 'function' ? composed : composed(last);\n};",
+          "label": "functional architect",
+          "starterCode": "// Create reusable pipe function\nexport function solve(...fns) {\n  return (x) => x;\n}",
+          "bestPractice": "export const solve = (...fns) => x => fns.reduce((acc, fn) => fn(acc), x);",
           "testCases": [
             {
-            "input": [
-              { "type": "inline", "code": "(x) => x * 2" },
-              { "type": "inline", "code": "(x) => x + 1" },
-              5
-            ],
-            "output": 12
-          }
-
+              "input": [
+                "(x) => x + 1",
+                "(x) => x * 2"
+              ],
+              "x": 5,
+              "output": 12
+            }
           ],
-          "validationHint": "Use reduceRight for right-to-left composition.",
+          "validationHint": "Return a composed function.",
           "validationRules": {
             "required": [
-              "reduceRight"
+              "reduce"
             ],
             "forbidden": [
               "for"
