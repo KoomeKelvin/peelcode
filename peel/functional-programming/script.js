@@ -347,14 +347,14 @@ function runTestsForLevel(ch, lvlNum, userCode){
       }
 
       // CASE 4: composition pipelines (functions passed in sequence)
-      else {
-        const last = inputs[inputs.length - 1];
-        const safeFns = inputs.slice(0, -1).every(f => typeof f === 'function');
+        else {
+        const startValue = t.x ?? inputs[inputs.length - 1]; // use t.x if defined
+        const safeFns = inputs.every(f => typeof f === 'function');
         if (!safeFns) {
           return { ok: false, message: 'Error: one of the provided fns is not a valid function' };
         }
         try {
-          resultToCompare = resultToCompare(last);
+          resultToCompare = resultToCompare(startValue);
         } catch (err) {
           return { ok: false, message: `Error executing composed function: ${err.message}` };
         }
