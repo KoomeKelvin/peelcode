@@ -1069,17 +1069,15 @@
           "starterCode": "// Create reusable pipe function\nexport function solve(...fns) {\n  return (x) => x;\n}",
           "bestPractice": "export const solve = (...fns) => x => fns.reduce((acc, fn) => fn(acc), x);",
             "testCases": [
-            {
-              "input": [
-                [
-                "(x) => x + 1",
-                "(x) => x * 2"
+              {
+                "input": [
+                  "(x) => x + 1",
+                  "(x) => x * 2",
+                  5
                 ],
-               5
-              ],
-              "output": 12
-            }
-          ],
+                "output": 12
+              }
+            ],
           "validationHint": "Return a composed function.",
           "validationRules": {
             "required": [
