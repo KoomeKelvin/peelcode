@@ -345,31 +345,28 @@ function runTestsForLevel(ch, lvlNum, userCode){
           return { ok: false, message: `Error executing curried function: ${err.message}` };
         }
       }
-      // CASE 4: composition pipelines (functions passed in sequence)
+     // CASE 4: composition pipelines (functions passed in sequence)
       else {
-        // Use t.x as starting value, or last input if t.x is undefined
-        const startValue = t.x ?? inputs[inputs.length - 1];
-
-        // If t.x is defined, treat inputs as functions only
-        const funcInputs = t.x !== undefined ? inputs : inputs.slice(0, -1);
-
-        // Deserialize each function
-        const funcs = funcInputs.map(deserializeInput);
-
-        // Verify all are real functions
-        if (!funcs.every(f => typeof f === 'function')) {
-          return { ok: false, message: 'Error: one of the provided fns is not a valid function' };
+        if (typeof t.x === 'undefined') {
+          return { ok: false, message: 'Test case missing starting value (t.x) for function pipeline' };
         }
 
-        // Apply functions left-to-right
+        const startValue = t.x; // starting number
+        // deserialize all inputs into real functions
+        const funcs = inputs.map(deserializeInput);
+
+        // verify all are functions
+        if (!funcs.every(f => typeof f === 'function')) {
+          return { ok: false, message: 'Error: one of the provided inputs is not a function' };
+        }
+
         try {
+          // Apply functions left-to-right
           resultToCompare = funcs.reduce((acc, fn) => fn(acc), startValue);
         } catch (err) {
           return { ok: false, message: `Error executing composed function: ${err.message}` };
         }
       }
-
-
     }
 
     if (!deepEqual(resultToCompare, t.output)) {
