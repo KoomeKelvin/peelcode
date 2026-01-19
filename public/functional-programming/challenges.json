@@ -2869,12 +2869,12 @@
           "bestPractice": "export const solve = stream => { let count=0; stream.subscribe(()=>count++); return count; };",
           "testCases": [
             {
-              "input": [
-                {
-                  "subscribe": "()=>{}"
-                }
-              ],
-              "output": 3
+            "input": [
+              {
+                "subscribe": "({ next, complete }) => { next(); next(); next(); complete(); }"
+              }
+            ],
+            "output": 3
             }
           ],
           "validationHint": "Track count via subscription.",
