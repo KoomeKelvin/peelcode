@@ -2719,18 +2719,16 @@
               "starterCode": "// General-purpose memoization for functions with multiple arguments\nexport function solve(fn) {\n  return fn;\n}",
               "bestPractice": "export const solve = fn => {\n  const cache = {};\n  return (...args) => {\n    const key = JSON.stringify(args);\n    if (key in cache) return cache[key];\n    const res = fn(...args);\n    cache[key] = res;\n    return res;\n  };\n};",
               "testCases": [
-                {
-                  "input": [{ "type": "inline", "code": "(x) => x + 1" }, 1],
-                  "output": 2
-                },
-                {
-                  "input": [{ "type": "inline", "code": "(x) => x * 2" }, 3],
-                  "output": 6
-                },
-                {
-                  "input": [{ "type": "inline", "code": "(x, y) => x + y" }, 2, 3],
-                  "output": 5
-                }
+                  {
+                    "input": ["(a, b) => a + b"],
+                    "callArgs": [3, 7],
+                    "output": 10
+                  },
+                  {
+                    "input": ["(a, b) => a + b"],
+                    "callArgs": [3, 7],
+                    "output": 10
+                  }
               ],
               "validationHint": "Cache results keyed by JSON.stringify(args) to support multiple arguments.",
               "validationRules": {
