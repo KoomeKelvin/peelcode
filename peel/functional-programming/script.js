@@ -116,7 +116,6 @@ function validatePurity(code, rules = { required: [], forbidden: [] }){
 }
 
 // Execute user code in a lightweight wrapper
-// Execute user code in a lightweight wrapper
 function runUserSolve(userCode, args) {
   try {
     // Strip export safely
@@ -132,19 +131,9 @@ function runUserSolve(userCode, args) {
       return { error: '❌ No function named solve found', result: null };
     }
 
-    // Helper to check if a value is a Promise
-    const isPromise = (obj) =>
-      !!obj && (typeof obj === 'object' || typeof obj === 'function') && typeof obj.then === 'function';
-
-    // Call the user's solve function
+    // If args are given, call immediately
+    // If args are given, call immediately
     let result = Array.isArray(args) ? solveFn(...args) : solveFn(args);
-
-    // If result is a promise, handle asynchronously
-    if (isPromise(result)) {
-      return result
-        .then((resolved) => ({ error: null, result: resolved }))
-        .catch((err) => ({ error: err.message, result: null }));
-    }
 
     // 🧩 If result is a function and there is a nested callArgs test,
     //     automatically call it with stored test.callArgs (if available)
@@ -157,12 +146,13 @@ function runUserSolve(userCode, args) {
     }
 
     return { error: null, result };
+
+    return { error: null, result };
   } catch (err) {
     console.error('runUserSolve error:', err);
     return { error: err.message, result: null };
   }
 }
-
 
 // Show CodeShoot preview
 function renderCodePreview(code, title = 'Code') {
