@@ -2431,11 +2431,12 @@
           "bestPractice": "export const solve = (f,g) => x => f(g(x));",
           "testCases": [
             {
-              "input": [
-                "(x)=>x+1",
-                "(x)=>x2"
-              ],
-              "output": 3
+            "input": [
+              "(x) => x + 1",
+              "(x) => x * 2"
+            ],
+            "output": 5
+
             }
           ],
           "validationHint": "Return function applying g then f.",
@@ -2453,12 +2454,12 @@
           "bestPractice": "export const solve = (...fns) => x => fns.reduceRight((v,f)=>f(v),x);",
           "testCases": [
             {
-              "input": [
-                "(x)=>x+1",
-                "(x)=>x2",
-                "(x)=>x-3"
-              ],
-              "output": 1
+            "input": [
+              "(x)=>x+1",
+              "(x)=>x*2",
+              "(x)=>x-3"
+            ],
+            "output": 3
             }
           ],
           "validationHint": "Reduce functions from right to left.",
@@ -2474,12 +2475,12 @@
           "starterCode": "// Implement pipe (left-to-right composition)\nexport function solve(...fns) {\n  return (x)=>x;\n}",
           "bestPractice": "export const solve = (...fns) => x => fns.reduce((v,f)=>f(v),x);",
           "testCases": [
-            {
-              "input": [
-                "(x)=>x+1",
-                "(x)=>x2"
-              ],
-              "output": 4
+            {     
+            "input": [
+              "(x) => x + 1",
+              "(x) => x * 2"
+            ],
+            "output": 6
             }
           ],
           "validationHint": "Compose from left to right using reduce.",
