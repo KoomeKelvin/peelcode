@@ -2435,8 +2435,8 @@
               "(x) => x + 1",
               "(x) => x * 2"
             ],
+            "x": 2,
             "output": 5
-
             }
           ],
           "validationHint": "Return function applying g then f.",
