@@ -2738,8 +2738,8 @@
             },
             "Level 3": {
               "label": "Senior Dev",
-              "starterCode": "// Timed cache invalidation: results expire after a given time-to-live (TTL)\nexport function solve(fn, ttl) {\n  return fn;\n}",
-              "bestPractice": "export const solve = (fn, ttl) => {\n  const cache = {};\n  return (...args) => {\n    const key = JSON.stringify(args);\n    const now = Date.now();\n    if (cache[key] && now - cache[key].t < ttl) return cache[key].v;\n    const v = fn(...args);\n    cache[key] = { v, t: now };\n    return v;\n  };\n};",
+              "starterCode": "// Timed cache invalidation: results expire after a given time-to-live (TTL)\nexport function solve(fn, ttl, ...initialArgs) {\n  return fn;\n}",
+              "bestPractice": "export const solve = (fn, ttl, ...initialArgs) => {\n  const cache = new Map();\n  const key = JSON.stringify(initialArgs);\n  const now = Date.now();\n\n  if (cache.has(key)) {\n    const { value, expiry } = cache.get(key);\n    if (now < expiry) return value;\n  }\n\n  const result = fn(...initialArgs);\n  cache.set(key, { value: result, expiry: now + ttl });\n  return result;\n};",
               "testCases": [
                 {
                   "input": [{ "type": "inline", "code": "(x) => x * 2" }, 1000, 3],
