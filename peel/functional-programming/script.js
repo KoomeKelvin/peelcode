@@ -117,7 +117,7 @@ function validatePurity(code, rules = { required: [], forbidden: [] }){
 
 // Execute user code in a lightweight wrapper
 // Execute user code in a lightweight wrapper
-async function runUserSolve(userCode, args) {
+function runUserSolve(userCode, args) {
   try {
     // Strip export safely
     userCode = userCode
@@ -132,12 +132,18 @@ async function runUserSolve(userCode, args) {
       return { error: '❌ No function named solve found', result: null };
     }
 
+    // Helper to check if a value is a Promise
+    const isPromise = (obj) =>
+      !!obj && (typeof obj === 'object' || typeof obj === 'function') && typeof obj.then === 'function';
+
     // Call the user's solve function
     let result = Array.isArray(args) ? solveFn(...args) : solveFn(args);
 
-    // ✅ Await if the result is a promise (async functions)
-    if (result instanceof Promise) {
-      result = await result;
+    // If result is a promise, handle asynchronously
+    if (isPromise(result)) {
+      return result
+        .then((resolved) => ({ error: null, result: resolved }))
+        .catch((err) => ({ error: err.message, result: null }));
     }
 
     // 🧩 If result is a function and there is a nested callArgs test,
