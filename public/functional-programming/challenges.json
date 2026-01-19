@@ -2718,12 +2718,14 @@
           "starterCode": "// Memoize async function\nexport function solve(fn) {\n  return fn;\n}",
           "bestPractice": "export const solve = fn => {const cache={};return async(...args)=>{const key=JSON.stringify(args);if(cache[key]) return cache[key];const res=await fn(...args);cache[key]=res;return res;};};",
           "testCases": [
-            {
-              "input": [
-                "async(x)=>x+1"
-              ],
-              "output": 2
-            }
+          {
+            "input": [
+              "async function(x) { return x + 1; }",
+              1
+            ],
+            "output": 2
+          }
+
           ],
           "validationHint": "Cache async results with JSON keys.",
           "validationRules": {
