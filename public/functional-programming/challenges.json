@@ -2370,7 +2370,6 @@
           "validationHint": "Return nested single-argument functions.",
           "validationRules": {
             "required": [
-              "=>"
             ],
             "forbidden": [
               "function"
@@ -2444,7 +2443,6 @@
           "validationHint": "Return function applying g then f.",
           "validationRules": {
             "required": [
-              "=>"
             ],
             "forbidden": [
               "for"
@@ -3710,7 +3708,6 @@
           "validationHint": "Transform the value before passing to reducer. Return a transducer function.",
           "validationRules": {
             "required": [
-              "=>"
             ],
             "forbidden": []
           }
