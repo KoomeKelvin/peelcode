@@ -2479,13 +2479,14 @@
           "bestPractice": "export const solve = (...fns) => x => fns.reduce((v,f)=>f(v),x);",
           "testCases": [
               {
-                "input": [
-                  "(x) => x + 1",
-                  "(x) => x * 2"
-                ],
-                "callArgs": [2],
-                "output": 6
-         }
+              "input": [
+                { "type": "inline", "code": "(x) => x + 1" },
+                { "type": "inline", "code": "(x) => x * 2" }
+              ],
+              "x": 2,
+              "output": 6
+          }
+
 
           ],
           "validationHint": "Compose from left to right using reduce.",
