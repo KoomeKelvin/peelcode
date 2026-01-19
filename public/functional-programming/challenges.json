@@ -2642,13 +2642,14 @@
                   "ok": true,
                   "value": 3
                 },
-                "(x)=>x2"
+                "(x)=>x*2"
               ],
               "output": {
                 "ok": true,
                 "value": 6
               }
             }
+
           ],
           "validationHint": "Transform only if ok==true.",
           "validationRules": {
@@ -2663,27 +2664,18 @@
           "starterCode": "// Combine multiple Result objects\nexport function solve(results) {\n  return results;\n}",
           "bestPractice": "export const solve = results => results.reduce((acc,r)=>!acc.ok?r:!r.ok?acc:{ok:true,value:[...acc.value,r.value]});",
           "testCases": [
-            {
-              "input": [
-                [
-                  {
-                    "ok": true,
-                    "value": 1
-                  },
-                  {
-                    "ok": true,
-                    "value": 2
-                  }
-                ]
-              ],
-              "output": {
-                "ok": true,
-                "value": [
-                  1,
-                  2
-                ]
-              }
+            {  
+            "input": [
+              [
+                { "ok": true, "value": 1 },
+                { "ok": true, "value": 2 }
+              ]
+            ],
+            "output": {
+              "ok": true,
+              "value": [1, 2]
             }
+          }
           ],
           "validationHint": "Aggregate only successful results.",
           "validationRules": {
