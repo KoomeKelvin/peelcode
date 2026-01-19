@@ -2871,7 +2871,10 @@
               {
                 "input": [
                   {
-                    "subscribe": "callback => { callback(); callback(); callback(); }"
+                    "subscribe": {
+                      "type": "inline",
+                      "code": "callback => { callback(); callback(); callback(); }"
+                    }
                   }
                 ],
                 "output": 3
