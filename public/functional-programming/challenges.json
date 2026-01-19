@@ -2360,12 +2360,14 @@
           "starterCode": "// Curry a 2-arg function\nexport function solve(fn) {\n  return fn;\n}",
           "bestPractice": "export const solve = fn => a => b => fn(a,b);",
           "testCases": [
-            {
-              "input": [
-                "(a,b)=>a+b"
-              ],
-              "output": 5
-            }
+           {
+            "testCases": [
+              {
+                "input": ["(a,b)=>a+b", 2, 3],
+                "output": 5
+              }
+            ]
+          }
           ],
           "validationHint": "Return nested single-argument functions.",
           "validationRules": {
@@ -2381,12 +2383,11 @@
           "starterCode": "// Generic curry for any-arity function\nexport function solve(fn) {\n  return fn;\n}",
           "bestPractice": "export const solve = fn => function curried(...args){ return args.length >= fn.length ? fn(...args) : (...rest)=>curried(...args,...rest); };",
           "testCases": [
-            {
-              "input": [
-                "(a,b,c)=>abc"
-              ],
-              "output": 24
-            }
+              {
+                "input": ["(a,b,c)=>a*b*c", 2, 3, 4],
+                "output": 24
+              }
+
           ],
           "validationHint": "Handle arbitrary function arity recursively.",
           "validationRules": {
