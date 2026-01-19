@@ -2713,28 +2713,30 @@
             "forbidden": []
           }
         },
-        "Level 2": {
-          "label": "Intermediate Dev",
-          "starterCode": "// Memoize async function\nexport function solve(fn) {\n  return fn;\n}",
-          "bestPractice": "export const solve = fn => {const cache={};return async(...args)=>{const key=JSON.stringify(args);if(cache[key]) return cache[key];const res=await fn(...args);cache[key]=res;return res;};};",
-          "testCases": [
+      "Level 2": {
+        "label": "Intermediate Dev",
+        "starterCode": "// Memoize function\nexport function solve(fn) {\n  return fn;\n}",
+        "bestPractice": "export const solve = fn => {\n  const cache = {};\n  return (...args) => {\n    const key = JSON.stringify(args);\n    if (cache[key]) return cache[key];\n    const res = fn(...args);\n    cache[key] = res;\n    return res;\n  };\n};",
+        "testCases": [
           {
-            "input": [
-              "async function(x) { return x + 1; }",
-              1
-            ],
+            "input": ["(x) => x + 1", 1],
             "output": 2
+          },
+          {
+            "input": ["(x) => x * 2", 3],
+            "output": 6
+          },
+          {
+            "input": ["(x, y) => x + y", 2, 3],
+            "output": 5
           }
-
-          ],
-          "validationHint": "Cache async results with JSON keys.",
-          "validationRules": {
-            "required": [
-              "await"
-            ],
-            "forbidden": []
-          }
-        },
+        ],
+        "validationHint": "Cache results with JSON keys.",
+        "validationRules": {
+          "required": [],
+          "forbidden": ["await"]
+        }
+      },                
         "Level 3": {
           "label": "Senior Dev",
           "starterCode": "// Timed cache invalidation\nexport function solve(fn, ttl) {\n  return fn;\n}",
