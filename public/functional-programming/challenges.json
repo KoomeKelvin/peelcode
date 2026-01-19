@@ -2700,11 +2700,10 @@
           "bestPractice": "export const solve = fn => {const cache={};return (...args)=>{const key=JSON.stringify(args);return key in cache?cache[key]:(cache[key]=fn(...args));};};",
           "testCases": [
             {
-              "input": [
-                "(x)=>x2"
-              ],
+              "input": ["(x) => x * x", 2],
               "output": 4
             }
+
           ],
           "validationHint": "Use object cache keyed by arguments.",
           "validationRules": {
