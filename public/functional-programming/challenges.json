@@ -2687,79 +2687,79 @@
         }
       }
     },
-    
-      {
-        "id": "fp-026",
-        "title": "Memoization and Caching",
-        "category": "Functional Performance",
-        "description": "Cache results of pure functions for performance.",
-        "realWorldUse": "Performance optimization, computed state reuse, avoiding redundant computations.",
-        "levels": {
-          "Level 1": {
-            "label": "Junior Dev",
-            "starterCode": "// Simple memoization\nexport function solve(fn) {\n  return fn;\n}",
-            "bestPractice": "export const solve = fn => {\n  const cache = {};\n  return (...args) => {\n    const key = JSON.stringify(args);\n    return key in cache ? cache[key] : (cache[key] = fn(...args));\n  };\n};",
-            "testCases": [
-              {
-                "input": ["(x) => x * x", 2],
-                "output": 4
-              },
-              {
-                "input": ["(x) => x + 5", 3],
-                "output": 8
+    {
+          "id": "fp-026",
+          "title": "Memoization and Caching",
+          "category": "Functional Performance",
+          "description": "Cache results of pure functions to optimize performance and avoid redundant computations.",
+          "realWorldUse": "Performance optimization, computed state reuse, avoiding repeated expensive operations or API calls.",
+          "levels": {
+            "Level 1": {
+              "label": "Junior Dev",
+              "starterCode": "// Basic caching of function outputs to avoid repeating calculations\nexport function solve(fn) {\n  return fn;\n}",
+              "bestPractice": "export const solve = fn => {\n  const cache = {};\n  return (...args) => {\n    const key = JSON.stringify(args);\n    return key in cache ? cache[key] : (cache[key] = fn(...args));\n  };\n};",
+              "testCases": [
+                {
+                  "input": [{ "type": "inline", "code": "(x) => x * x" }, 2],
+                  "output": 4
+                },
+                {
+                  "input": [{ "type": "inline", "code": "(x) => x + 5" }, 3],
+                  "output": 8
+                }
+              ],
+              "validationHint": "Use an object cache keyed by JSON.stringify of arguments.",
+              "validationRules": {
+                "required": ["JSON.stringify"],
+                "forbidden": ["await"]
               }
-            ],
-            "validationHint": "Use object cache keyed by JSON.stringify of arguments.",
-            "validationRules": {
-              "required": ["JSON.stringify"],
-              "forbidden": ["await"]
-            }
-          },
-          "Level 2": {
-            "label": "Intermediate Dev",
-            "starterCode": "// Memoize function\nexport function solve(fn) {\n  return fn;\n}",
-            "bestPractice": "export const solve = fn => {\n  const cache = {};\n  return (...args) => {\n    const key = JSON.stringify(args);\n    if (key in cache) return cache[key];\n    const res = fn(...args);\n    cache[key] = res;\n    return res;\n  };\n};",
-            "testCases": [
-              {
-                "input": ["(x) => x + 1", 1],
-                "output": 2
-              },
-              {
-                "input": ["(x) => x * 2", 3],
-                "output": 6
-              },
-              {
-                "input": ["(x, y) => x + y", 2, 3],
-                "output": 5
+            },
+            "Level 2": {
+              "label": "Intermediate Dev",
+              "starterCode": "// General-purpose memoization for functions with multiple arguments\nexport function solve(fn) {\n  return fn;\n}",
+              "bestPractice": "export const solve = fn => {\n  const cache = {};\n  return (...args) => {\n    const key = JSON.stringify(args);\n    if (key in cache) return cache[key];\n    const res = fn(...args);\n    cache[key] = res;\n    return res;\n  };\n};",
+              "testCases": [
+                {
+                  "input": [{ "type": "inline", "code": "(x) => x + 1" }, 1],
+                  "output": 2
+                },
+                {
+                  "input": [{ "type": "inline", "code": "(x) => x * 2" }, 3],
+                  "output": 6
+                },
+                {
+                  "input": [{ "type": "inline", "code": "(x, y) => x + y" }, 2, 3],
+                  "output": 5
+                }
+              ],
+              "validationHint": "Cache results keyed by JSON.stringify(args) to support multiple arguments.",
+              "validationRules": {
+                "required": ["JSON.stringify"],
+                "forbidden": ["await"]
               }
-            ],
-            "validationHint": "Cache results keyed by JSON.stringify(args).",
-            "validationRules": {
-              "required": [],
-              "forbidden": ["await"]
-            }
-          },
-          "Level 3": {
-            "label": "Senior Dev",
-            "starterCode": "// Timed cache invalidation\nexport function solve(fn, ttl) {\n  return fn;\n}",
-            "bestPractice": "export const solve = (fn, ttl) => {\n  const cache = {};\n  return (...args) => {\n    const key = JSON.stringify(args);\n    const now = Date.now();\n    if (cache[key] && now - cache[key].t < ttl) return cache[key].v;\n    const v = fn(...args);\n    cache[key] = { v, t: now };\n    return v;\n  };\n};",
-            "testCases": [
-              {
-                "input": ["(x) => x * 2", 1000, 3],
-                "output": 6
-              },
-              {
-                "input": ["(x, y) => x + y", 2000, 2, 3],
-                "output": 5
+            },
+            "Level 3": {
+              "label": "Senior Dev",
+              "starterCode": "// Timed cache invalidation: results expire after a given time-to-live (TTL)\nexport function solve(fn, ttl) {\n  return fn;\n}",
+              "bestPractice": "export const solve = (fn, ttl) => {\n  const cache = {};\n  return (...args) => {\n    const key = JSON.stringify(args);\n    const now = Date.now();\n    if (cache[key] && now - cache[key].t < ttl) return cache[key].v;\n    const v = fn(...args);\n    cache[key] = { v, t: now };\n    return v;\n  };\n};",
+              "testCases": [
+                {
+                  "input": [{ "type": "inline", "code": "(x) => x * 2" }, 1000, 3],
+                  "output": 6
+                },
+                {
+                  "input": [{ "type": "inline", "code": "(x, y) => x + y" }, 2000, 2, 3],
+                  "output": 5
+                }
+              ],
+              "validationHint": "Store timestamp with cached value and respect TTL for expiration.",
+              "validationRules": {
+                "required": ["Date.now"],
+                "forbidden": ["await"]
               }
-            ],
-            "validationHint": "Store timestamp with cached value and respect ttl.",
-            "validationRules": {
-              "required": ["Date.now"],
-              "forbidden": ["await"]
             }
           }
-        }
+
     },
     {
       "id": "fp-027",
