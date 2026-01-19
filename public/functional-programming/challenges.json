@@ -2863,74 +2863,61 @@
       "description": "Aggregate reactive event streams into summarized results.",
       "realWorldUse": "Live dashboards, event-based metrics, financial tick aggregation.",
       "levels": {
-        "Level 1": {
-          "label": "Junior Dev",
-          "starterCode": "// Count events in stream\nexport function solve(stream) {\n  return 0;\n}",
-          "bestPractice": "export const solve = stream => { let count=0; stream.subscribe(()=>count++); return count; };",
-          "testCases": [
-            {
-            "input": [
+          "Level 1": {
+            "label": "Junior Dev",
+            "starterCode": "// Count events in stream\nexport function solve(stream) {\n  return 0;\n}",
+            "bestPractice": "export const solve = stream => { let count=0; stream.subscribe(()=>count++); return count; };",
+            "testCases": [
               {
-                "subscribe": "({ next, complete }) => { next(); next(); next(); complete(); }"
+                "input": [
+                  {
+                    "subscribe": "callback => { callback(); callback(); callback(); }"
+                  }
+                ],
+                "output": 3
               }
             ],
-            "output": 3
-            }
-          ],
-          "validationHint": "Track count via subscription.",
-          "validationRules": {
-            "required": [
-              "subscribe"
+            "validationHint": "Track count via subscription.",
+            "validationRules": { "required": ["subscribe"], "forbidden": [] }
+          },
+
+          "Level 2": {
+            "label": "Intermediate Dev",
+            "starterCode": "// Sum events in stream\nexport function solve(stream) {\n  return 0;\n}",
+            "bestPractice": "export const solve = stream => { let sum=0; stream.subscribe(v=>sum+=v); return sum; };",
+            "testCases": [
+              {
+                "input": [
+                  {
+                    "subscribe": "callback => { callback(1); callback(2); callback(3); }"
+                  }
+                ],
+                "output": 6
+              }
             ],
-            "forbidden": []
-          }
-        },
-        "Level 2": {
-          "label": "Intermediate Dev",
-          "starterCode": "// Sum events in stream\nexport function solve(stream) {\n  return 0;\n}",
-          "bestPractice": "export const solve = stream => { let sum=0; stream.subscribe(v=>sum+=v); return sum; };",
-          "testCases": [
-            {
-              "input": [
-                {
-                  "subscribe": "()=>{}"
-                }
-              ],
-              "output": 6
-            }
-          ],
-          "validationHint": "Accumulate numeric events.",
-          "validationRules": {
-            "required": [
-              "subscribe"
+            "validationHint": "Accumulate numeric events.",
+            "validationRules": { "required": ["subscribe"], "forbidden": [] }
+          },
+
+          "Level 3": {
+            "label": "Senior Dev",
+            "starterCode": "// Reduce stream into custom value\nexport function solve(stream, reducer, initial) {\n  return initial;\n}",
+            "bestPractice": "export const solve = (stream, reducer, initial) => { let acc=initial; stream.subscribe(v=>acc=reducer(acc,v)); return acc; };",
+            "testCases": [
+              {
+                "input": [
+                  {
+                    "subscribe": "callback => { callback(1); callback(2); callback(3); callback(4); }"
+                  },
+                  "(a,b)=>a+b",
+                  0
+                ],
+                "output": 10
+              }
             ],
-            "forbidden": []
+            "validationHint": "Fold stream with reducer.",
+            "validationRules": { "required": ["subscribe"], "forbidden": [] }
           }
-        },
-        "Level 3": {
-          "label": "Senior Dev",
-          "starterCode": "// Reduce stream into custom value\nexport function solve(stream, reducer, initial) {\n  return initial;\n}",
-          "bestPractice": "export const solve = (stream, reducer, initial) => { let acc=initial; stream.subscribe(v=>acc=reducer(acc,v)); return acc; };",
-          "testCases": [
-            {
-              "input": [
-                {
-                  "subscribe": "()=>{}"
-                },
-                "(a,b)=>a+b",
-                0
-              ],
-              "output": 10
-            }
-          ],
-          "validationHint": "Fold stream with reducer.",
-          "validationRules": {
-            "required": [
-              "subscribe"
-            ],
-            "forbidden": []
-          }
-        }
       }
     },
     {
