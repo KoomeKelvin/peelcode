@@ -2460,8 +2460,10 @@
               "(x)=>x*2",
               "(x)=>x-3"
             ],
+            "x": 2,
             "output": 3
-            }
+           }
+
           ],
           "validationHint": "Reduce functions from right to left.",
           "validationRules": {
