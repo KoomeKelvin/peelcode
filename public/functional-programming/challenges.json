@@ -2347,224 +2347,9 @@
         }
       }
     },
+   
     {
       "id": "fp-022",
-      "title": "FP Challenge 22 (Recovered)",
-      "category": "Recovered",
-      "description": "Auto-recovered placeholder for fp-022.",
-      "realWorldUse": "",
-      "levels": {
-        "Level 1": {
-          "label": "Junior Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        },
-        "Level 2": {
-          "label": "Intermediate Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        },
-        "Level 3": {
-          "label": "Senior Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "fp-023",
-      "title": "FP Challenge 23 (Recovered)",
-      "category": "Recovered",
-      "description": "Auto-recovered placeholder for fp-023.",
-      "realWorldUse": "",
-      "levels": {
-        "Level 1": {
-          "label": "Junior Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        },
-        "Level 2": {
-          "label": "Intermediate Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        },
-        "Level 3": {
-          "label": "Senior Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "fp-024",
-      "title": "FP Challenge 24 (Recovered)",
-      "category": "Recovered",
-      "description": "Auto-recovered placeholder for fp-024.",
-      "realWorldUse": "",
-      "levels": {
-        "Level 1": {
-          "label": "Junior Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        },
-        "Level 2": {
-          "label": "Intermediate Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        },
-        "Level 3": {
-          "label": "Senior Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "fp-025",
       "title": "Currying and Partial Application",
       "category": "Functional Patterns",
       "description": "Implement currying and partial application for function reusability.",
@@ -2637,7 +2422,7 @@
       }
     },
     {
-      "id": "fp-026",
+      "id": "fp-023",
       "title": "Function Composition Chains",
       "category": "Functional Patterns",
       "description": "Compose multiple functions into one pipeline.",
@@ -2712,7 +2497,7 @@
       }
     },
     {
-      "id": "fp-027",
+      "id": "fp-024",
       "title": "Immutability Helpers",
       "category": "Data Immutability",
       "description": "Work with immutable copies of objects and arrays.",
@@ -2814,7 +2599,7 @@
       }
     },
     {
-      "id": "fp-028",
+      "id": "fp-025",
       "title": "Functional Error Handling",
       "category": "Functional Control Flow",
       "description": "Encapsulate success/failure in functional Result type.",
@@ -2908,7 +2693,7 @@
       }
     },
     {
-      "id": "fp-029",
+      "id": "fp-026",
       "title": "Memoization and Caching",
       "category": "Functional Performance",
       "description": "Cache results of pure functions for performance.",
@@ -2978,79 +2763,7 @@
       }
     },
     {
-      "id": "fp-030",
-      "title": "FP Challenge 30 (Recovered)",
-      "category": "Recovered",
-      "description": "Auto-recovered placeholder for fp-030.",
-      "realWorldUse": "",
-      "levels": {
-        "Level 1": {
-          "label": "Junior Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        },
-        "Level 2": {
-          "label": "Intermediate Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        },
-        "Level 3": {
-          "label": "Senior Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "fp-031",
+      "id": "fp-027",
       "title": "Lazy Evaluation Pipelines",
       "category": "Functional Optimization",
       "description": "Implement lazily evaluated data pipelines for large datasets.",
@@ -3147,7 +2860,7 @@
       }
     },
     {
-      "id": "fp-032",
+      "id": "fp-028",
       "title": "Functional Stream Aggregation",
       "category": "Reactive Functional Programming",
       "description": "Aggregate reactive event streams into summarized results.",
@@ -3224,7 +2937,7 @@
       }
     },
     {
-      "id": "fp-033",
+      "id": "fp-029",
       "title": "Functional Retry Logic",
       "category": "Functional Control Flow",
       "description": "Implement retry wrappers for unreliable functions.",
@@ -3297,7 +3010,7 @@
       }
     },
     {
-      "id": "fp-034",
+      "id": "fp-030",
       "title": "Monadic Composition",
       "category": "Functional Abstractions",
       "description": "Compose functions that return monads like Promise or Maybe.",
@@ -3371,7 +3084,7 @@
       }
     },
     {
-      "id": "fp-035",
+      "id": "fp-031",
       "title": "Safely get nested property 'profile.name'",
       "category": "Functional Programming",
       "description": "Access nested object property 'profile.name' safely with a path.",
@@ -3445,583 +3158,7 @@
       }
     },
     {
-      "id": "fp-036",
-      "title": "FP Challenge 36 (Recovered)",
-      "category": "Recovered",
-      "description": "Auto-recovered placeholder for fp-036.",
-      "realWorldUse": "",
-      "levels": {
-        "Level 1": {
-          "label": "Junior Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        },
-        "Level 2": {
-          "label": "Intermediate Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        },
-        "Level 3": {
-          "label": "Senior Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "fp-037",
-      "title": "FP Challenge 37 (Recovered)",
-      "category": "Recovered",
-      "description": "Auto-recovered placeholder for fp-037.",
-      "realWorldUse": "",
-      "levels": {
-        "Level 1": {
-          "label": "Junior Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        },
-        "Level 2": {
-          "label": "Intermediate Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        },
-        "Level 3": {
-          "label": "Senior Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "fp-038",
-      "title": "FP Challenge 38 (Recovered)",
-      "category": "Recovered",
-      "description": "Auto-recovered placeholder for fp-038.",
-      "realWorldUse": "",
-      "levels": {
-        "Level 1": {
-          "label": "Junior Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        },
-        "Level 2": {
-          "label": "Intermediate Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        },
-        "Level 3": {
-          "label": "Senior Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "fp-039",
-      "title": "FP Challenge 39 (Recovered)",
-      "category": "Recovered",
-      "description": "Auto-recovered placeholder for fp-039.",
-      "realWorldUse": "",
-      "levels": {
-        "Level 1": {
-          "label": "Junior Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        },
-        "Level 2": {
-          "label": "Intermediate Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        },
-        "Level 3": {
-          "label": "Senior Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "fp-040",
-      "title": "FP Challenge 40 (Recovered)",
-      "category": "Recovered",
-      "description": "Auto-recovered placeholder for fp-040.",
-      "realWorldUse": "",
-      "levels": {
-        "Level 1": {
-          "label": "Junior Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        },
-        "Level 2": {
-          "label": "Intermediate Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        },
-        "Level 3": {
-          "label": "Senior Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "fp-041",
-      "title": "FP Challenge 41 (Recovered)",
-      "category": "Recovered",
-      "description": "Auto-recovered placeholder for fp-041.",
-      "realWorldUse": "",
-      "levels": {
-        "Level 1": {
-          "label": "Junior Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        },
-        "Level 2": {
-          "label": "Intermediate Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        },
-        "Level 3": {
-          "label": "Senior Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "fp-042",
-      "title": "FP Challenge 42 (Recovered)",
-      "category": "Recovered",
-      "description": "Auto-recovered placeholder for fp-042.",
-      "realWorldUse": "",
-      "levels": {
-        "Level 1": {
-          "label": "Junior Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        },
-        "Level 2": {
-          "label": "Intermediate Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        },
-        "Level 3": {
-          "label": "Senior Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "fp-043",
-      "title": "FP Challenge 43 (Recovered)",
-      "category": "Recovered",
-      "description": "Auto-recovered placeholder for fp-043.",
-      "realWorldUse": "",
-      "levels": {
-        "Level 1": {
-          "label": "Junior Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        },
-        "Level 2": {
-          "label": "Intermediate Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        },
-        "Level 3": {
-          "label": "Senior Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "fp-044",
+      "id": "fp-032",
       "title": "Lens for Deep Immutable Updates",
       "category": "Functional Programming",
       "description": "Focus on a nested property to get/set immutably via lenses.",
@@ -4100,295 +3237,7 @@
       }
     },
     {
-      "id": "fp-045",
-      "title": "FP Challenge 45 (Recovered)",
-      "category": "Recovered",
-      "description": "Auto-recovered placeholder for fp-045.",
-      "realWorldUse": "",
-      "levels": {
-        "Level 1": {
-          "label": "Junior Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        },
-        "Level 2": {
-          "label": "Intermediate Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        },
-        "Level 3": {
-          "label": "Senior Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "fp-046",
-      "title": "FP Challenge 46 (Recovered)",
-      "category": "Recovered",
-      "description": "Auto-recovered placeholder for fp-046.",
-      "realWorldUse": "",
-      "levels": {
-        "Level 1": {
-          "label": "Junior Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        },
-        "Level 2": {
-          "label": "Intermediate Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        },
-        "Level 3": {
-          "label": "Senior Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "fp-047",
-      "title": "FP Challenge 47 (Recovered)",
-      "category": "Recovered",
-      "description": "Auto-recovered placeholder for fp-047.",
-      "realWorldUse": "",
-      "levels": {
-        "Level 1": {
-          "label": "Junior Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        },
-        "Level 2": {
-          "label": "Intermediate Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        },
-        "Level 3": {
-          "label": "Senior Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "fp-048",
-      "title": "FP Challenge 48 (Recovered)",
-      "category": "Recovered",
-      "description": "Auto-recovered placeholder for fp-048.",
-      "realWorldUse": "",
-      "levels": {
-        "Level 1": {
-          "label": "Junior Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        },
-        "Level 2": {
-          "label": "Intermediate Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        },
-        "Level 3": {
-          "label": "Senior Dev",
-          "starterCode": "// implement",
-          "bestPractice": "",
-          "testCases": [
-            {
-              "input": [
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ],
-              "output": [
-                1,
-                2,
-                3
-              ]
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "fp-049",
+      "id": "fp-033",
       "title": "Lazy Infinite Generator",
       "category": "Functional Programming",
       "description": "Create infinite sequences lazily using generators.",
@@ -4455,7 +3304,7 @@
       }
     },
     {
-      "id": "fp-050",
+      "id": "fp-034",
       "title": "Async Stream Generator",
       "category": "Functional Programming",
       "description": "Use async generators to yield values over time.",
@@ -4512,6 +3361,627 @@
           }
         ]
       }
+      }
+    },
+    {
+      "id": "fp-035",
+      "title": "Array Intersection",
+      "category": "Array Operations",
+      "description": "Find common elements between arrays. Used in filtering and set operations.",
+      "realWorldUse": "Finding common tags, matching user permissions, filtering search results, data analysis",
+      "levels": {
+        "Level 1": {
+          "label": "Junior Dev",
+          "starterCode": "// Find common elements between two arrays\nexport function solve(arr1, arr2) {\n  // Example: [1,2,3], [2,3,4] -> [2,3]\n  return arr1;\n}",
+          "bestPractice": "export const solve = (arr1, arr2) => arr1.filter(item => arr2.includes(item));",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  3,
+                  4
+                ]
+              ],
+              "output": [
+                2,
+                3
+              ]
+            },
+            {
+              "input": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  3,
+                  4
+                ]
+              ],
+              "output": []
+            }
+          ],
+          "validationHint": "Use filter and includes to find common elements.",
+          "validationRules": {
+            "required": [
+              "filter",
+              "includes"
+            ],
+            "forbidden": [
+              "for",
+              "while"
+            ]
+          }
+        },
+        "Level 2": {
+          "label": "Intermediate Dev",
+          "starterCode": "// Intersection with unique values only\nexport function solve(arr1, arr2) {\n  return arr1;\n}",
+          "bestPractice": "export const solve = (arr1, arr2) => [...new Set(arr1.filter(item => arr2.includes(item)))];",
+          "testCases": [
+            {
+              "input": [
+                [
+                  1,
+                  2,
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  2,
+                  3,
+                  4
+                ]
+              ],
+              "output": [
+                2,
+                3
+              ]
+            },
+            {
+              "input": [
+                [
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "output": [
+                1
+              ]
+            }
+          ],
+          "validationHint": "Remove duplicates from result using Set.",
+          "validationRules": {
+            "required": [
+              "filter",
+              "Set"
+            ],
+            "forbidden": []
+          }
+        },
+        "Level 3": {
+          "label": "Senior Dev",
+          "starterCode": "// N-way intersection with custom comparator\nexport function solve(arrays, compareFn = (a, b) => a === b) {\n  // Find common elements across multiple arrays\n  return arrays;\n}",
+          "bestPractice": "export const solve = (arrays, compareFn = (a, b) => a === b) => { if (arrays.length === 0) return []; if (arrays.length === 1) return [...new Set(arrays[0])]; const [first, ...rest] = arrays; return [...new Set(first)].filter(item => rest.every(arr => arr.some(el => compareFn(item, el)))); };",
+          "testCases": [
+            {
+              "input": [
+                [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  [
+                    2,
+                    3,
+                    4
+                  ],
+                  [
+                    2,
+                    3,
+                    5
+                  ]
+                ]
+              ],
+              "output": [
+                2,
+                3
+              ]
+            },
+            {
+              "input": [
+                [
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    3,
+                    4
+                  ]
+                ]
+              ],
+              "output": []
+            }
+          ],
+          "validationHint": "Use every and some for n-way intersection. Support custom comparison.",
+          "validationRules": {
+            "required": [
+              "filter",
+              "every",
+              "some"
+            ],
+            "forbidden": []
+          }
+        }
+      }
+    },
+    {
+      "id": "fp-036",
+      "title": "Debounce Function",
+      "category": "Event Handling",
+      "description": "Delay function execution until after a quiet period. Essential for search inputs and resize handlers.",
+      "realWorldUse": "Search autocomplete, form validation, window resize, scroll handlers, API request throttling",
+      "levels": {
+        "Level 1": {
+          "label": "Junior Dev",
+          "starterCode": "// Basic debounce - execute after delay of inactivity\nexport function solve(fn, delay) {\n  return fn;\n}",
+          "bestPractice": "export const solve = (fn, delay) => { let timeoutId; return (...args) => { clearTimeout(timeoutId); timeoutId = setTimeout(() => fn(...args), delay); }; };",
+          "testCases": [
+            {
+              "input": [
+                "() => console.log('called')",
+                300
+              ],
+              "output": "function"
+            }
+          ],
+          "validationHint": "Clear previous timeout and set new one. Execute after delay.",
+          "validationRules": {
+            "required": [
+              "setTimeout",
+              "clearTimeout"
+            ],
+            "forbidden": []
+          }
+        },
+        "Level 2": {
+          "label": "Intermediate Dev",
+          "starterCode": "// Debounce with immediate option\nexport function solve(fn, delay, immediate = false) {\n  return fn;\n}",
+          "bestPractice": "export const solve = (fn, delay, immediate = false) => { let timeoutId; return (...args) => { const callNow = immediate && !timeoutId; clearTimeout(timeoutId); timeoutId = setTimeout(() => { timeoutId = null; if (!immediate) fn(...args); }, delay); if (callNow) fn(...args); }; };",
+          "testCases": [
+            {
+              "input": [
+                "() => console.log('called')",
+                300,
+                true
+              ],
+              "output": "function"
+            }
+          ],
+          "validationHint": "If immediate=true, execute on leading edge instead of trailing edge.",
+          "validationRules": {
+            "required": [
+              "setTimeout",
+              "clearTimeout"
+            ],
+            "forbidden": []
+          }
+        },
+        "Level 3": {
+          "label": "Senior Dev",
+          "starterCode": "// Advanced debounce with cancel and flush\nexport function solve(fn, delay, options = {}) {\n  // options: { immediate, maxWait }\n  // Return function with .cancel() and .flush() methods\n  return fn;\n}",
+          "bestPractice": "export const solve = (fn, delay, options = {}) => { const { immediate = false, maxWait = Infinity } = options; let timeoutId, maxTimeoutId, lastArgs, lastThis, lastCallTime = 0; const invoke = () => { fn.apply(lastThis, lastArgs); timeoutId = null; maxTimeoutId = null; lastCallTime = Date.now(); }; const debounced = function(...args) { lastArgs = args; lastThis = this; clearTimeout(timeoutId); const now = Date.now(); if (immediate && !timeoutId) { invoke(); return; } if (maxWait !== Infinity && !maxTimeoutId) { maxTimeoutId = setTimeout(invoke, maxWait); } timeoutId = setTimeout(() => { clearTimeout(maxTimeoutId); invoke(); }, delay); }; debounced.cancel = () => { clearTimeout(timeoutId); clearTimeout(maxTimeoutId); timeoutId = null; maxTimeoutId = null; }; debounced.flush = () => { if (timeoutId) { clearTimeout(timeoutId); clearTimeout(maxTimeoutId); invoke(); } }; return debounced; };",
+          "testCases": [
+            {
+              "input": [
+                "() => console.log('called')",
+                300,
+                {
+                  "maxWait": 1000
+                }
+              ],
+              "output": "function"
+            }
+          ],
+          "validationHint": "Add cancel() and flush() methods. Implement maxWait to force execution.",
+          "validationRules": {
+            "required": [
+              "setTimeout"
+            ],
+            "forbidden": []
+          }
+        }
+      }
+    },
+    {
+      "id": "fp-037",
+      "title": "Throttle Function",
+      "category": "Event Handling",
+      "description": "Limit function execution frequency. Different from debounce - guarantees execution intervals.",
+      "realWorldUse": "Scroll events, mouse movement, window resize, API rate limiting, game loop optimization",
+      "levels": {
+        "Level 1": {
+          "label": "Junior Dev",
+          "starterCode": "// Basic throttle - execute at most once per delay period\nexport function solve(fn, delay) {\n  return fn;\n}",
+          "bestPractice": "export const solve = (fn, delay) => { let lastCall = 0; return (...args) => { const now = Date.now(); if (now - lastCall >= delay) { lastCall = now; fn(...args); } }; };",
+          "testCases": [
+            {
+              "input": [
+                "() => console.log('called')",
+                1000
+              ],
+              "output": "function"
+            }
+          ],
+          "validationHint": "Track last call time. Only execute if enough time has passed.",
+          "validationRules": {
+            "required": [
+              "Date.now"
+            ],
+            "forbidden": []
+          }
+        },
+        "Level 2": {
+          "label": "Intermediate Dev",
+          "starterCode": "// Throttle with trailing call option\nexport function solve(fn, delay, trailing = true) {\n  return fn;\n}",
+          "bestPractice": "export const solve = (fn, delay, trailing = true) => { let lastCall = 0; let timeoutId; return (...args) => { const now = Date.now(); if (now - lastCall >= delay) { lastCall = now; fn(...args); if (timeoutId) { clearTimeout(timeoutId); timeoutId = null; } } else if (trailing && !timeoutId) { timeoutId = setTimeout(() => { lastCall = Date.now(); fn(...args); timeoutId = null; }, delay - (now - lastCall)); } }; };",
+          "testCases": [
+            {
+              "input": [
+                "() => console.log('called')",
+                1000,
+                true
+              ],
+              "output": "function"
+            }
+          ],
+          "validationHint": "If trailing=true, schedule a call after the delay period.",
+          "validationRules": {
+            "required": [
+              "setTimeout",
+              "Date.now"
+            ],
+            "forbidden": []
+          }
+        },
+        "Level 3": {
+          "label": "Senior Dev",
+          "starterCode": "// Advanced throttle with leading/trailing options\nexport function solve(fn, delay, options = {}) {\n  // options: { leading, trailing }\n  return fn;\n}",
+          "bestPractice": "export const solve = (fn, delay, options = {}) => { const { leading = true, trailing = true } = options; let lastCall = 0; let timeoutId; let lastArgs; return function(...args) { const now = Date.now(); const timeSinceLastCall = now - lastCall; lastArgs = args; if (timeSinceLastCall >= delay) { if (timeoutId) { clearTimeout(timeoutId); timeoutId = null; } if (leading) { lastCall = now; fn.apply(this, args); } else { lastCall = now; } } else if (trailing && !timeoutId) { timeoutId = setTimeout(() => { lastCall = Date.now(); fn.apply(this, lastArgs); timeoutId = null; }, delay - timeSinceLastCall); } }; };",
+          "testCases": [
+            {
+              "input": [
+                "() => console.log('called')",
+                1000,
+                {
+                  "leading": true,
+                  "trailing": false
+                }
+              ],
+              "output": "function"
+            }
+          ],
+          "validationHint": "Support both leading and trailing edge execution. Preserve context.",
+          "validationRules": {
+            "required": [
+              "Date.now"
+            ],
+            "forbidden": []
+          }
+        }
+      }
+    },
+    {
+      "id": "fp-038",
+      "title": "Transducer Pattern",
+      "category": "Advanced FP",
+      "description": "Composable, efficient data transformations without intermediate arrays. Advanced optimization pattern.",
+      "realWorldUse": "Large dataset processing, streaming data, memory-constrained operations, high-performance transforms",
+      "levels": {
+        "Level 1": {
+          "label": "Junior Dev",
+          "starterCode": "// Simple map transducer\nexport function solve(mapFn) {\n  return reducer => (acc, val) => acc;\n}",
+          "bestPractice": "export const solve = mapFn => reducer => (acc, val) => reducer(acc, mapFn(val));",
+          "testCases": [
+            {
+              "input": [
+                "x => x * 2"
+              ],
+              "output": "function"
+            }
+          ],
+          "validationHint": "Transform the value before passing to reducer. Return a transducer function.",
+          "validationRules": {
+            "required": [
+              "=>"
+            ],
+            "forbidden": []
+          }
+        },
+        "Level 2": {
+          "label": "Intermediate Dev",
+          "starterCode": "// Composable map and filter transducers\nexport const solve = {\n  map: fn => reducer => (acc, val) => acc,\n  filter: pred => reducer => (acc, val) => acc,\n  compose: (...transducers) => reducer => reducer\n};",
+          "bestPractice": "export const solve = { map: fn => reducer => (acc, val) => reducer(acc, fn(val)), filter: pred => reducer => (acc, val) => pred(val) ? reducer(acc, val) : acc, compose: (...transducers) => reducer => transducers.reduceRight((acc, t) => t(acc), reducer) };",
+          "testCases": [
+            {
+              "input": [
+                "map: x => x * 2"
+              ],
+              "output": "object"
+            }
+          ],
+          "validationHint": "Filter skips values that don't match predicate. Compose combines transducers.",
+          "validationRules": {
+            "required": [
+              "reduceRight"
+            ],
+            "forbidden": []
+          }
+        },
+        "Level 3": {
+          "label": "Senior Dev",
+          "starterCode": "// Full transducer protocol with early termination\nexport const solve = {\n  map: fn => reducer => ({}),\n  filter: pred => reducer => ({}),\n  take: n => reducer => ({}),\n  compose: (...transducers) => reducer => reducer,\n  transduce: (transducer, reducer, init, coll) => init\n};",
+          "bestPractice": "export const solve = { map: fn => reducer => ({ '@@transducer/init': () => reducer['@@transducer/init'](), '@@transducer/result': acc => reducer['@@transducer/result'](acc), '@@transducer/step': (acc, val) => reducer['@@transducer/step'](acc, fn(val)) }), filter: pred => reducer => ({ '@@transducer/init': () => reducer['@@transducer/init'](), '@@transducer/result': acc => reducer['@@transducer/result'](acc), '@@transducer/step': (acc, val) => pred(val) ? reducer['@@transducer/step'](acc, val) : acc }), take: n => reducer => { let taken = 0; return { '@@transducer/init': () => reducer['@@transducer/init'](), '@@transducer/result': acc => reducer['@@transducer/result'](acc), '@@transducer/step': (acc, val) => { if (taken++ < n) { return reducer['@@transducer/step'](acc, val); } return { value: acc, done: true }; } }; }, compose: (...transducers) => reducer => transducers.reduceRight((acc, t) => t(acc), reducer), transduce: (transducer, reducer, init, coll) => { const xf = transducer({ '@@transducer/init': () => init, '@@transducer/result': acc => acc, '@@transducer/step': reducer }); let result = xf['@@transducer/init'](); for (const item of coll) { result = xf['@@transducer/step'](result, item); if (result && result.done) { result = result.value; break; } } return xf['@@transducer/result'](result); } };",
+          "testCases": [
+            {
+              "input": [
+                "transducer protocol"
+              ],
+              "output": "object"
+            }
+          ],
+          "validationHint": "Implement full transducer protocol with init/step/result. Support early termination.",
+          "validationRules": {
+            "required": [
+              "@@transducer"
+            ],
+            "forbidden": []
+          }
+        }
+      }
+    },
+    {
+      "id": "fp-039",
+      "title": "Maybe Monad",
+      "category": "Monads",
+      "description": "Handle nullable values safely without null checks. Elegant solution to billion-dollar mistake.",
+      "realWorldUse": "Null safety, optional chaining, API response handling, database queries, form validation",
+      "levels": {
+        "Level 1": {
+          "label": "Junior Dev",
+          "starterCode": "// Basic Maybe with map and getOrElse\nexport function solve(value) {\n  return {\n    isNothing: () => false,\n    map: fn => solve(value),\n    getOrElse: defaultValue => value\n  };\n}",
+          "bestPractice": "export const solve = value => ({ value, isNothing: () => value === null || value === undefined, map: fn => solve(value === null || value === undefined ? value : fn(value)), getOrElse: defaultValue => value === null || value === undefined ? defaultValue : value });",
+          "testCases": [
+            {
+              "input": [
+                5
+              ],
+              "output": "object"
+            },
+            {
+              "input": [
+                null
+              ],
+              "output": "object"
+            }
+          ],
+          "validationHint": "map skips computation if value is null/undefined. getOrElse provides fallback.",
+          "validationRules": {
+            "required": [
+              "map",
+              "getOrElse"
+            ],
+            "forbidden": []
+          }
+        },
+        "Level 2": {
+          "label": "Intermediate Dev",
+          "starterCode": "// Maybe with flatMap and filter\nexport function solve(value) {\n  return {\n    map: fn => solve(value),\n    flatMap: fn => solve(value),\n    filter: pred => solve(value),\n    getOrElse: defaultValue => value\n  };\n}",
+          "bestPractice": "export const solve = value => ({ value, isNothing: () => value === null || value === undefined, map: fn => solve(value === null || value === undefined ? value : fn(value)), flatMap: fn => value === null || value === undefined ? solve(value) : fn(value), filter: pred => solve(value !== null && value !== undefined && pred(value) ? value : null), getOrElse: defaultValue => value === null || value === undefined ? defaultValue : value });",
+          "testCases": [
+            {
+              "input": [
+                5
+              ],
+              "output": "object"
+            }
+          ],
+          "validationHint": "flatMap unwraps nested Maybes. filter converts to Nothing if predicate fails.",
+          "validationRules": {
+            "required": [
+              "flatMap",
+              "filter"
+            ],
+            "forbidden": []
+          }
+        },
+        "Level 3": {
+          "label": "Senior Dev",
+          "starterCode": "// Complete Maybe monad with static methods\nexport const solve = {\n  of: value => ({}),\n  fromNullable: value => ({}),\n  catMaybes: maybes => []\n};",
+          "bestPractice": "export const solve = { of: value => ({ value, isNothing: () => value === null || value === undefined, isJust: () => value !== null && value !== undefined, map: function(fn) { return this.isNothing() ? solve.of(null) : solve.of(fn(value)); }, flatMap: function(fn) { return this.isNothing() ? solve.of(null) : fn(value); }, ap: function(maybeWithFn) { return this.isNothing() || maybeWithFn.isNothing() ? solve.of(null) : this.map(maybeWithFn.value); }, filter: function(pred) { return this.isNothing() || !pred(value) ? solve.of(null) : this; }, getOrElse: function(defaultValue) { return this.isNothing() ? defaultValue : value; }, orElse: function(fn) { return this.isNothing() ? fn() : this; }, fold: function(nothingFn, justFn) { return this.isNothing() ? nothingFn() : justFn(value); } }), fromNullable: value => solve.of(value), catMaybes: maybes => maybes.filter(m => m.isJust()).map(m => m.value) };",
+          "testCases": [
+            {
+              "input": [
+                5
+              ],
+              "output": "object"
+            }
+          ],
+          "validationHint": "Implement full monad interface: of, ap, fold. catMaybes extracts Just values.",
+          "validationRules": {
+            "required": [
+              "of",
+              "ap",
+              "fold"
+            ],
+            "forbidden": []
+          }
+        }
+      }
+    },
+    {
+      "id": "fp-040",
+      "title": "Either Monad",
+      "category": "Monads",
+      "description": "Explicit error handling without exceptions. Railway-oriented programming pattern.",
+      "realWorldUse": "Error handling, validation chains, API responses, parsing, form submission",
+      "levels": {
+        "Level 1": {
+          "label": "Junior Dev",
+          "starterCode": "// Basic Either (Left = error, Right = success)\nexport const solve = {\n  left: value => ({}),\n  right: value => ({})\n};",
+          "bestPractice": "export const solve = { left: value => ({ isLeft: () => true, isRight: () => false, map: () => solve.left(value), getOrElse: defaultValue => defaultValue, value }), right: value => ({ isLeft: () => false, isRight: () => true, map: fn => solve.right(fn(value)), getOrElse: () => value, value }) };",
+          "testCases": [
+            {
+              "input": [
+                5
+              ],
+              "output": "object"
+            }
+          ],
+          "validationHint": "Left short-circuits map operations. Right applies transformations.",
+          "validationRules": {
+            "required": [
+              "left",
+              "right",
+              "map"
+            ],
+            "forbidden": []
+          }
+        },
+        "Level 2": {
+          "label": "Intermediate Dev",
+          "starterCode": "// Either with flatMap and fold\nexport const solve = {\n  left: value => ({}),\n  right: value => ({}),\n  tryCatch: (fn, errorFn) => ({})\n};",
+          "bestPractice": "export const solve = { left: value => ({ isLeft: () => true, isRight: () => false, map: () => solve.left(value), flatMap: () => solve.left(value), mapLeft: fn => solve.left(fn(value)), getOrElse: defaultValue => defaultValue, fold: (leftFn, rightFn) => leftFn(value), value }), right: value => ({ isLeft: () => false, isRight: () => true, map: fn => solve.right(fn(value)), flatMap: fn => fn(value), mapLeft: () => solve.right(value), getOrElse: () => value, fold: (leftFn, rightFn) => rightFn(value), value }), tryCatch: (fn, errorFn = e => e) => { try { return solve.right(fn()); } catch (error) { return solve.left(errorFn(error)); } } };",
+          "testCases": [
+            {
+              "input": [
+                "() => 5"
+              ],
+              "output": "object"
+            }
+          ],
+          "validationHint": "fold handles both cases. tryCatch wraps try-catch in Either.",
+          "validationRules": {
+            "required": [
+              "fold",
+              "tryCatch"
+            ],
+            "forbidden": []
+          }
+        },
+        "Level 3": {
+          "label": "Senior Dev",
+          "starterCode": "// Complete Either monad with utilities\nexport const solve = {\n  left: value => ({}),\n  right: value => ({}),\n  of: value => ({}),\n  tryCatch: (fn, errorFn) => ({}),\n  fromNullable: (value, leftValue) => ({}),\n  sequence: eithers => ({})\n};",
+          "bestPractice": "export const solve = { left: value => ({ isLeft: () => true, isRight: () => false, map: function() { return this; }, flatMap: function() { return this; }, mapLeft: fn => solve.left(fn(value)), bimap: (leftFn, rightFn) => solve.left(leftFn(value)), ap: function() { return this; }, getOrElse: defaultValue => defaultValue, orElse: fn => fn(value), fold: (leftFn, rightFn) => leftFn(value), swap: () => solve.right(value), value, toString: () => `Left(${JSON.stringify(value)})` }), right: value => ({ isLeft: () => false, isRight: () => true, map: fn => solve.right(fn(value)), flatMap: fn => fn(value), mapLeft: function() { return this; }, bimap: (leftFn, rightFn) => solve.right(rightFn(value)), ap: function(eitherWithFn) { return eitherWithFn.isLeft() ? eitherWithFn : solve.right(eitherWithFn.value(value)); }, getOrElse: () => value, orElse: function() { return this; }, fold: (leftFn, rightFn) => rightFn(value), swap: () => solve.left(value), value, toString: () => `Right(${JSON.stringify(value)})` }), of: value => solve.right(value), tryCatch: (fn, errorFn = e => e.message) => { try { return solve.right(fn()); } catch (error) { return solve.left(errorFn(error)); } }, fromNullable: (value, leftValue = 'Value is null or undefined') => value === null || value === undefined ? solve.left(leftValue) : solve.right(value), sequence: eithers => { const result = []; for (const either of eithers) { if (either.isLeft()) return either; result.push(either.value); } return solve.right(result); } };",
+          "testCases": [
+            {
+              "input": [
+                5
+              ],
+              "output": "object"
+            }
+          ],
+          "validationHint": "sequence stops at first Left. bimap transforms both sides. swap flips Left/Right.",
+          "validationRules": {
+            "required": [
+              "bimap",
+              "sequence",
+              "swap"
+            ],
+            "forbidden": []
+          }
+        }
+      }
+    },
+    {
+      "id": "fp-041",
+      "title": "Task/Future Monad",
+      "category": "Monads",
+      "description": "Lazy async computations. Better composability than Promises for complex async workflows.",
+      "realWorldUse": "Async pipelines, avoiding Promise nesting, cancellable operations, parallel execution",
+      "levels": {
+        "Level 1": {
+          "label": "Junior Dev",
+          "starterCode": "// Basic Task with fork\nexport function solve(computation) {\n  return {\n    fork: (reject, resolve) => {},\n    map: fn => solve(computation)\n  };\n}",
+          "bestPractice": "export const solve = computation => ({ fork: (reject, resolve) => { try { const result = computation(); if (result instanceof Promise) { result.then(resolve).catch(reject); } else { resolve(result); } } catch (error) { reject(error); } }, map: fn => solve(() => { const result = computation(); return result instanceof Promise ? result.then(fn) : fn(result); }) });",
+          "testCases": [
+            {
+              "input": [
+                "() => 5"
+              ],
+              "output": "object"
+            }
+          ],
+          "validationHint": "fork runs the computation. map transforms the result lazily.",
+          "validationRules": {
+            "required": [
+              "fork",
+              "map"
+            ],
+            "forbidden": []
+          }
+        },
+        "Level 2": {
+          "label": "Intermediate Dev",
+          "starterCode": "// Task with chain and ap\nexport function solve(computation) {\n  return {\n    fork: (reject, resolve) => {},\n    map: fn => solve(computation),\n    chain: fn => solve(computation),\n    ap: taskWithFn => solve(computation)\n  };\n}",
+          "bestPractice": "export const solve = computation => ({ fork: (reject, resolve) => { Promise.resolve().then(() => computation()).then(resolve).catch(reject); }, map: fn => solve(async () => { const result = await computation(); return fn(result); }), chain: fn => solve(async () => { const result = await computation(); const task = fn(result); return new Promise((resolve, reject) => { task.fork(reject, resolve); }); }), ap: taskWithFn => solve(async () => { const [fn, value] = await Promise.all([ new Promise((resolve, reject) => taskWithFn.fork(reject, resolve)), computation() ]); return fn(value); }) });",
+          "testCases": [
+            {
+              "input": [
+                "async () => 5"
+              ],
+              "output": "object"
+            }
+          ],
+          "validationHint": "chain flattens nested Tasks. ap applies a Task containing a function.",
+          "validationRules": {
+            "required": [
+              "chain",
+              "ap",
+              "async"
+            ],
+            "forbidden": []
+          }
+        },
+        "Level 3": {
+          "label": "Senior Dev",
+          "starterCode": "// Complete Task monad with utilities\nexport const solve = {\n  of: value => ({}),\n  rejected: error => ({}),\n  fromPromise: promiseFn => ({}),\n  parallel: (tasks, limit) => ({}),\n  sequence: tasks => ({})\n};",
+          "bestPractice": "export const solve = { of: value => ({ fork: (reject, resolve) => { setTimeout(() => resolve(value), 0); }, map: fn => solve.of(value).chain(v => solve.of(fn(v))), chain: fn => ({ fork: (reject, resolve) => { setTimeout(() => { try { const task = fn(value); task.fork(reject, resolve); } catch (error) { reject(error); } }, 0); } }), ap: function(taskWithFn) { return taskWithFn.chain(fn => this.map(fn)); }, bimap: (fnReject, fnResolve) => ({ fork: (reject, resolve) => { setTimeout(() => resolve(fnResolve(value)), 0); } }) }), rejected: error => ({ fork: (reject, resolve) => { setTimeout(() => reject(error), 0); }, map: function() { return this; }, chain: function() { return this; }, bimap: (fnReject, fnResolve) => ({ fork: (reject, resolve) => { setTimeout(() => reject(fnReject(error)), 0); } }) }), fromPromise: promiseFn => ({ fork: (reject, resolve) => { promiseFn().then(resolve).catch(reject); } }), parallel: (tasks, limit = Infinity) => ({ fork: (reject, resolve) => { const results = []; let completed = 0; let hasError = false; const runTask = (task, index) => { task.fork( error => { if (!hasError) { hasError = true; reject(error); } }, result => { if (!hasError) { results[index] = result; completed++; if (completed === tasks.length) { resolve(results); } } } ); }; tasks.forEach((task, index) => runTask(task, index)); } }), sequence: tasks => solve.parallel(tasks) };",
+          "testCases": [
+            {
+              "input": [
+                1
+              ],
+              "output": "object"
+            }
+          ],
+          "validationHint": "parallel runs tasks concurrently. fromPromise wraps promises as Tasks.",
+          "validationRules": {
+            "required": [
+              "of",
+              "parallel",
+              "fromPromise"
+            ],
+            "forbidden": []
+          }
+        }
       }
     }
   ]
