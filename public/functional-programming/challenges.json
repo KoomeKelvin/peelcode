@@ -3411,54 +3411,6 @@
           }
         }
       }
-    },
-  {
-    "id": "fp-034",
-    "title": "Either Monad",
-    "category": "Monads",
-    "description": "Explicit error handling without exceptions.",
-    "realWorldUse": "Validation, API errors, parsing, safe computation.",
-    "levels": {
-      "Level 1": {
-        "label": "Junior Dev",
-        "starterCode": "// Basic Either constructors\nexport function solve() {\n  // return left and right constructors\n}",
-        "bestPractice": "export const solve = () => ({ left: v => ({ isLeft: () => true, isRight: () => false, map: () => solve().left(v), getOrElse: d => d, value: v }), right: v => ({ isLeft: () => false, isRight: () => true, map: fn => solve().right(fn(v)), getOrElse: () => v, value: v }) });",
-        "testCases": [
-          { "input": [], "assert": "typeof result === 'object' && 'left' in result && 'right' in result" }
-        ],
-        "validationHint": "Left ignores map, Right applies map.",
-        "validationRules": {
-          "required": ["left", "right"],
-          "forbidden": []
-        }
-      },
-      "Level 2": {
-        "label": "Intermediate Dev",
-        "starterCode": "// Either with flatMap and fold\nexport function solve() {\n  // extend Either with flatMap and fold\n}",
-        "bestPractice": "export const solve = () => ({ left: v => ({ fold: (l, r) => l(v), flatMap: () => solve().left(v), value: v }), right: v => ({ fold: (l, r) => r(v), flatMap: fn => fn(v), value: v }), tryCatch: fn => { try { return solve().right(fn()); } catch (e) { return solve().left(e); } } });",
-        "testCases": [
-          { "input": [], "assert": "typeof result === 'object' && 'fold' in result && 'tryCatch' in result" }
-        ],
-        "validationHint": "fold handles both error and success paths.",
-        "validationRules": {
-          "required": ["fold", "tryCatch"],
-          "forbidden": []
-        }
-      },
-      "Level 3": {
-        "label": "Senior Dev",
-        "starterCode": "// Either utilities: of, fromNullable, sequence\nexport function solve() {\n  // return advanced helpers\n}",
-        "bestPractice": "export const solve = () => ({ of: v => solve().right(v), fromNullable: (v, err) => v == null ? solve().left(err) : solve().right(v), sequence: es => { const out = []; for (const e of es) { if (e.isLeft && e.isLeft()) return e; out.push(e.value); } return solve().right(out); } });",
-        "testCases": [
-          { "input": [], "assert": "typeof result === 'object' && 'of' in result && 'fromNullable' in result && 'sequence' in result" }
-        ],
-        "validationHint": "sequence stops on first Left.",
-        "validationRules": {
-          "required": ["sequence", "fromNullable"],
-          "forbidden": []
-        }
-      }
     }
-  }
   ]
 }
