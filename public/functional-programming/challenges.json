@@ -2946,7 +2946,8 @@
               "input": [
                 5
               ],
-              "output": 5
+              "output": 5,
+              "extract": "get"
             }
           ],
           "validationHint": "Return map and get methods for Maybe.",
