@@ -2958,27 +2958,27 @@
             "forbidden": []
           }
         },
-        "Level 2": {
-          "label": "Intermediate Dev",
-          "starterCode": "// Compose async functions returning Promise\nexport function solve(f,g){\n  return x=>x;\n}",
-          "bestPractice": "export const solve = (f,g) => x => Promise.resolve(x).then(g).then(f);",
-          "testCases": [
-            {
-              "input": [
-                "async(x)=>x+1",
-                "async(x)=>x2"
-              ],
-              "output": 3
-            }
-          ],
-          "validationHint": "Chain async results with Promise.then.",
-          "validationRules": {
-            "required": [
-              "then"
+      "Level 2": {
+        "label": "Intermediate Dev",
+        "starterCode": "// Compose functions that may return Promise\nexport function solve(f, g) {\n  return x => x;\n}",
+        "bestPractice": "export function solve(f, g) {\n  return function(x) {\n    return Promise.resolve(x).then(g).then(f);\n  };\n}",
+        "testCases": [
+          {
+            "input": [
+              "() => Promise.resolve(1+1)",
+              "() => Promise.resolve(2*1)"
             ],
-            "forbidden": []
+            "output": 3
           }
-        },
+        ],
+        "validationHint": "Chain async results with Promise.then.",
+        "validationRules": {
+          "required": [
+            "then"
+          ],
+          "forbidden": []
+        }
+      },
         "Level 3": {
           "label": "Senior Dev",
           "starterCode": "// Implement bind for custom monad\nexport function solve(monad, fn){\n  return monad;\n}",

@@ -134,7 +134,6 @@ function runUserSolve(userCode, args) {
     // If args are given, call immediately
     // If args are given, call immediately
     let result = Array.isArray(args) ? solveFn(...args) : solveFn(args);
-      if (result instanceof Promise) result = await result;
 
 
     // 🧩 If result is a function and there is a nested callArgs test,
