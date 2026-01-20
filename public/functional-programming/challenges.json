@@ -2996,7 +2996,7 @@
           }, 
       "Level 3": {
           "label": "Senior Dev",
-          "starterCode": "// Implement bind for custom monad\nfunction solve(monad, fn) {\n  return monad;\n}",
+          "starterCode": "// Implement bind for a custom monad \nfunction solve(monad, fn) {\n  return monad;\n}",
           "bestPractice": "function solve(monad, fn) {\n  return monad.bind(fn);\n}",
           "testCases": [
             {
