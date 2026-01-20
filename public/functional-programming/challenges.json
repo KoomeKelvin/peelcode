@@ -2996,7 +2996,7 @@
           }, 
           "Level 3": {
         "label": "Senior Dev",
-        "starterCode": "function solve(monad, fn) {\n  // Use monad.map to transform value and return the monad\n  return monad.map(fn);\n}",
+        "starterCode": "function solve(monad, fn) {\n  //  transform value and return the monad\n  return monad;\n}",
         "bestPractice": "function solve(monad, fn) {\n  return monad.map(fn);\n}",
        "testCases": [
             {
@@ -3028,7 +3028,7 @@
       "levels": {
         "Level 1": {
           "label": "Junior Dev",
-          "starterCode": "// Safely access nested 'profile.name'\\nexport function solve(input, path) {\\n  return input;\\n}",
+          "starterCode": "// Safely access nested 'profile.name'\nexport function solve(input, path) {\n  return input;\n}",
           "bestPractice": "export const solve = (obj, path) => path.split('.').reduce((a,k) => a ? a[k] : undefined, obj);",
           "testCases": [
             {
@@ -3050,7 +3050,7 @@
         },
         "Level 2": {
           "label": "Intermediate Dev",
-          "starterCode": "// Access nested 'profile.name' with extra transformation\\nexport function solve(input, path) {\\n  return input;\\n}",
+          "starterCode": "// Access nested 'profile.name' with extra transformation\nexport function solve(input, path) {\n  return input;\n}",
           "bestPractice": "export const solve = (obj, path) => path.split('.').reduce((a,k) => a ? a[k] : undefined, obj);",
           "testCases": [
             {
@@ -3072,7 +3072,7 @@
         },
         "Level 3": {
           "label": "Senior Dev",
-          "starterCode": "// Deep safe access for nested 'profile.name'\\nexport function solve(input, path) {\\n  return input;\\n}",
+          "starterCode": "// Deep safe access for nested 'profile.name'\nexport function solve(input, path) {\n  return input;\n}",
           "bestPractice": "export const solve = (obj, path) => path.split('.').reduce((a,k) => a && a[k] ? a[k] : undefined, obj);",
           "testCases": [
             {
