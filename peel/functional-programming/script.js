@@ -4,6 +4,16 @@ import '/node_modules/codeshoot/dist/style.css';
 
 // CONFIG: path to the JSON challenges file
 const CHALLENGES_PATH = '/functional-programming/challenges.json';
+// Take first n values from a generator
+function take(gen, n) {
+  const result = [];
+  for (const v of gen) {
+    result.push(v);
+    if (result.length === n) break;
+  }
+  return result;
+}
+
 
 let challenges = [];
 let currentIndex = Number(localStorage.getItem('currentChallengeIndex')) || 0;
@@ -318,6 +328,13 @@ function runTestsForLevel(ch, lvlNum, userCode){
 
         if (run.error) return { ok: false, message: `Runtime error: ${run.error}` };
         let resultToCompare = run.result;
+        
+        // Check if the result is a generator
+        if (resultToCompare && typeof resultToCompare[Symbol.iterator] === 'function') {
+          // Take first 5 values for testing
+          resultToCompare = take(resultToCompare, 5);
+        }
+
 
           // If the test has an "extract" property and result has that function, call it
           if (t.extract && typeof resultToCompare[t.extract] === 'function') {
