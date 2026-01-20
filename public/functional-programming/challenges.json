@@ -3422,7 +3422,7 @@
       "levels": {
         "Level 1": {
           "label": "Junior Dev",
-          "starterCode": "// Simple map transducer\nexport function solve(mapFn) {\n  return reducer => (acc, val) => acc;\n}",
+          "starterCode": "// Simple map transducer\nexport function solve(mapFn) {\n \n}",
           "bestPractice": "export const solve = mapFn => reducer => (acc, val) => reducer(acc, mapFn(val));",
           "testCases": [
             {
@@ -3439,26 +3439,26 @@
             "forbidden": []
           }
         },
-        "Level 2": {
-          "label": "Intermediate Dev",
-          "starterCode": "// Composable map and filter transducers\nexport const solve = {\n  map: fn => reducer => (acc, val) => acc,\n  filter: pred => reducer => (acc, val) => acc,\n  compose: (...transducers) => reducer => reducer\n};",
-          "bestPractice": "export const solve = { map: fn => reducer => (acc, val) => reducer(acc, fn(val)), filter: pred => reducer => (acc, val) => pred(val) ? reducer(acc, val) : acc, compose: (...transducers) => reducer => transducers.reduceRight((acc, t) => t(acc), reducer) };",
-          "testCases": [
-            {
-              "input": [
-                "map: x => x * 2"
-              ],
-              "output": "object"
-            }
-          ],
-          "validationHint": "Filter skips values that don't match predicate. Compose combines transducers.",
-          "validationRules": {
-            "required": [
-              "reduceRight"
+       "Level 2": {
+        "label": "Intermediate Dev",
+        "starterCode": "// Composable map and filter transducers\nexport const solve = {\n  map: fn => reducer => (acc, val) => acc,\n  filter: pred => reducer => (acc, val) => acc,\n  compose: (...transducers) => reducer => reducer\n};",
+        "bestPractice": "export const solve = { map: fn => reducer => (acc, val) => reducer(acc, fn(val)), filter: pred => reducer => (acc, val) => pred(val) ? reducer(acc, val) : acc, compose: (...transducers) => reducer => transducers.reduceRight((acc, t) => t(acc), reducer) };",
+        "testCases": [
+          {
+            "input": [
+              [1, 2, 3, 4],
+              { "type": "inline", "code": "(acc, v) => acc + v" }
             ],
-            "forbidden": []
+            "output": 14,
+            "note": "map(x*2) then filter(x>3) then sum"
           }
-        },
+        ],
+        "validationHint": "map transforms values, filter skips values, compose must use reduceRight.",
+        "validationRules": {
+          "required": ["reduceRight"],
+          "forbidden": []
+        }
+      }, 
         "Level 3": {
           "label": "Senior Dev",
           "starterCode": "// Full transducer protocol with early termination\nexport const solve = {\n  map: fn => reducer => ({}),\n  filter: pred => reducer => ({}),\n  take: n => reducer => ({}),\n  compose: (...transducers) => reducer => reducer,\n  transduce: (transducer, reducer, init, coll) => init\n};",
