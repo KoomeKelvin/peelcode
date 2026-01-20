@@ -3123,7 +3123,7 @@
       "levels": {
         "Level 1": {
           "label": "Junior Dev",
-          "starterCode": "// View lens property\nexport function solve(obj, key) {\n  return obj[key];\n}",
+          "starterCode": "// View lens property\nexport function solve(obj, key) {\n  return;\n}",
           "bestPractice": "export const solve = (obj, key) => obj[key];",
           "testCases": [
             {
@@ -3143,7 +3143,7 @@
         },
         "Level 2": {
           "label": "Intermediate Dev",
-          "starterCode": "// Set lens property immutably\nexport function solve(obj, key, val) {\n  return { ...obj, [key]: val };\n}",
+          "starterCode": "// Set lens property immutably\nexport function solve(obj, key, val) {\n  return;\n}",
           "bestPractice": "export const solve = (obj, key, val) => ({ ...obj, [key]: val });",
           "testCases": [
             {
@@ -3162,7 +3162,7 @@
         },
         "Level 3": {
           "label": "Senior Dev",
-          "starterCode": "// Compose lenses for deep set\nexport function solve(obj, path, val) {\n  if (!path.length) return val;\n  const [head, ...tail] = path;\n  return { ...obj, [head]: solve(obj[head] || {}, tail, val) };\n}",
+          "starterCode": "// Compose lenses for deep set\nexport function solve(obj, path, val) {\n   };\n}",
           "bestPractice": "export const solve = (obj, path, val) => path.reduceRight((acc, key) => ({ [key]: acc }), val);",
           "testCases": [
             {
