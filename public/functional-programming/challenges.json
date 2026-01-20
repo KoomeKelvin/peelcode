@@ -2932,80 +2932,6 @@
     },
     {
       "id": "fp-029",
-      "title": "Functional Retry Logic",
-      "category": "Functional Control Flow",
-      "description": "Implement retry wrappers for unreliable functions.",
-      "realWorldUse": "Network calls, transient API errors, database connections.",
-      "levels": {
-        "Level 1": {
-          "label": "Junior Dev",
-          "starterCode": "// Retry function once on failure\nexport function solve(fn) {\n  return fn;\n}",
-          "bestPractice": "export const solve = fn => { try { return fn(); } catch { return fn(); } };",
-          "testCases": [
-            {
-            "input": [
-              "() => { if (Math.random() <= 0.5) throw Error('fail'); return 1; }"
-            ],
-            "output": 1
-
-            }
-          ],
-          "validationHint": "Retry once after failure.",
-          "validationRules": {
-            "required": [
-              "try"
-            ],
-            "forbidden": []
-          }
-        },
-        "Level 2": {
-          "label": "Intermediate Dev",
-          "starterCode": "// Retry N times\nexport function solve(fn, retries) {\n  return fn;\n}",
-          "bestPractice": "export const solve = (fn,retries) => { for(let i=0;i<=retries;i++){ try{return fn();}catch(e){ if(i===retries) throw e;} } };",
-          "testCases": [
-            {
-              "input": [
-                "()=>Math.random()>0.3?1:throw Error('fail')",
-                3
-              ],
-              "output": 1
-            }
-          ],
-          "validationHint": "Loop retries until success.",
-          "validationRules": {
-            "required": [
-              "try"
-            ],
-            "forbidden": []
-          }
-        },
-        "Level 3": {
-          "label": "Senior Dev",
-          "starterCode": "// Retry async function with delay\nexport async function solve(fn, retries, delay) {\n  return await fn();\n}",
-          "bestPractice": "export const solve = async(fn,retries,delay)=>{for(let i=0;i<=retries;i++){try{return await fn();}catch(e){if(i===retries)throw e;await new Promise(r=>setTimeout(r,delay));}}};",
-          "testCases": [
-            {
-              "input": [
-                "async()=>Math.random()>0.2?1:Promise.reject('fail')",
-                2,
-                100
-              ],
-              "output": 1
-            }
-          ],
-          "validationHint": "Implement async retry with exponential backoff.",
-          "validationRules": {
-            "required": [
-              "await",
-              "setTimeout"
-            ],
-            "forbidden": []
-          }
-        }
-      }
-    },
-    {
-      "id": "fp-030",
       "title": "Monadic Composition",
       "category": "Functional Abstractions",
       "description": "Compose functions that return monads like Promise or Maybe.",
@@ -3079,7 +3005,7 @@
       }
     },
     {
-      "id": "fp-031",
+      "id": "fp-030",
       "title": "Safely get nested property 'profile.name'",
       "category": "Functional Programming",
       "description": "Access nested object property 'profile.name' safely with a path.",
@@ -3153,7 +3079,7 @@
       }
     },
     {
-      "id": "fp-032",
+      "id": "fp-031",
       "title": "Lens for Deep Immutable Updates",
       "category": "Functional Programming",
       "description": "Focus on a nested property to get/set immutably via lenses.",
@@ -3232,7 +3158,7 @@
       }
     },
     {
-      "id": "fp-033",
+      "id": "fp-032",
       "title": "Lazy Infinite Generator",
       "category": "Functional Programming",
       "description": "Create infinite sequences lazily using generators.",
@@ -3299,7 +3225,7 @@
       }
     },
     {
-      "id": "fp-034",
+      "id": "fp-033",
       "title": "Async Stream Generator",
       "category": "Functional Programming",
       "description": "Use async generators to yield values over time.",
@@ -3359,7 +3285,7 @@
       }
     },
     {
-      "id": "fp-035",
+      "id": "fp-034",
       "title": "Array Intersection",
       "category": "Array Operations",
       "description": "Find common elements between arrays. Used in filtering and set operations.",
@@ -3528,7 +3454,7 @@
       }
     },
     {
-      "id": "fp-036",
+      "id": "fp-035",
       "title": "Debounce Function",
       "category": "Event Handling",
       "description": "Delay function execution until after a quiet period. Essential for search inputs and resize handlers.",
@@ -3606,7 +3532,7 @@
       }
     },
     {
-      "id": "fp-037",
+      "id": "fp-036",
       "title": "Throttle Function",
       "category": "Event Handling",
       "description": "Limit function execution frequency. Different from debounce - guarantees execution intervals.",
@@ -3684,7 +3610,7 @@
       }
     },
     {
-      "id": "fp-038",
+      "id": "fp-037",
       "title": "Transducer Pattern",
       "category": "Advanced FP",
       "description": "Composable, efficient data transformations without intermediate arrays. Advanced optimization pattern.",
@@ -3752,7 +3678,7 @@
       }
     },
     {
-      "id": "fp-039",
+      "id": "fp-038",
       "title": "Maybe Monad",
       "category": "Monads",
       "description": "Handle nullable values safely without null checks. Elegant solution to billion-dollar mistake.",
@@ -3831,7 +3757,7 @@
       }
     },
     {
-      "id": "fp-040",
+      "id": "fp-039",
       "title": "Either Monad",
       "category": "Monads",
       "description": "Explicit error handling without exceptions. Railway-oriented programming pattern.",
@@ -3905,7 +3831,7 @@
       }
     },
     {
-      "id": "fp-041",
+      "id": "fp-040",
       "title": "Task/Future Monad",
       "category": "Monads",
       "description": "Lazy async computations. Better composability than Promises for complex async workflows.",
