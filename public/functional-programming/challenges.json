@@ -3414,55 +3414,6 @@
     },
   {
     "id": "fp-034",
-    "title": "Maybe Monad",
-    "category": "Monads",
-    "description": "Handle nullable values safely without null checks.",
-    "realWorldUse": "Null safety, optional chaining, API response handling.",
-    "levels": {
-      "Level 1": {
-        "label": "Junior Dev",
-        "starterCode": "// Basic Maybe with map and getOrElse\nexport function solve(value) {\n  // return a Maybe object\n}",
-        "bestPractice": "export const solve = value => ({ isNothing: () => value === null || value === undefined, map: fn => solve(value === null || value === undefined ? value : fn(value)), getOrElse: def => value === null || value === undefined ? def : value });",
-        "testCases": [
-          { "input": [5], "assert": "typeof result === 'object' && 'map' in result && 'getOrElse' in result" },
-          { "input": [null], "assert": "typeof result === 'object' && 'map' in result && 'getOrElse' in result" }
-        ],
-        "validationHint": "map skips null values, getOrElse provides a fallback.",
-        "validationRules": {
-          "required": ["map", "getOrElse"],
-          "forbidden": []
-        }
-      },
-      "Level 2": {
-        "label": "Intermediate Dev",
-        "starterCode": "// Maybe with flatMap and filter\nexport function solve(value) {\n  // extend Maybe with flatMap and filter\n}",
-        "bestPractice": "export const solve = value => ({ isNothing: () => value === null || value === undefined, map: fn => solve(value === null || value === undefined ? value : fn(value)), flatMap: fn => value === null || value === undefined ? solve(value) : fn(value), filter: pred => solve(value !== null && value !== undefined && pred(value) ? value : null), getOrElse: def => value === null || value === undefined ? def : value });",
-        "testCases": [
-          { "input": [10], "assert": "typeof result === 'object' && 'flatMap' in result && 'filter' in result" }
-        ],
-        "validationHint": "flatMap avoids nested Maybes. filter turns failures into Nothing.",
-        "validationRules": {
-          "required": ["flatMap", "filter"],
-          "forbidden": []
-        }
-      },
-      "Level 3": {
-        "label": "Senior Dev",
-        "starterCode": "// Maybe utilities: of, fromNullable, catMaybes\nexport function solve() {\n  // return an object with static helpers\n}",
-        "bestPractice": "export const solve = () => ({ of: v => solve().fromNullable(v), fromNullable: v => ({ isNothing: () => v == null, map: fn => v == null ? solve().fromNullable(v) : solve().fromNullable(fn(v)), getOrElse: d => v == null ? d : v, value: v }), catMaybes: ms => ms.filter(m => !m.isNothing()).map(m => m.value) });",
-        "testCases": [
-          { "input": [], "assert": "typeof result === 'object' && 'of' in result && 'fromNullable' in result && 'catMaybes' in result" }
-        ],
-        "validationHint": "Static helpers create and extract Maybe values.",
-        "validationRules": {
-          "required": ["of", "fromNullable", "catMaybes"],
-          "forbidden": []
-        }
-      }
-    }
-  },
-  {
-    "id": "fp-035",
     "title": "Either Monad",
     "category": "Monads",
     "description": "Explicit error handling without exceptions.",
