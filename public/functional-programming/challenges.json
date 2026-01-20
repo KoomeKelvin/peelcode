@@ -3412,106 +3412,102 @@
         }
       }
     },
-    {
-  "id": "fp-034",
-  "title": "Maybe Monad",
-  "category": "Monads",
-  "description": "Handle nullable values safely without null checks.",
-  "realWorldUse": "Null safety, optional chaining, API response handling.",
-  "levels": {
-    "Level 1": {
-      "label": "Junior Dev",
-      "starterCode": "// Basic Maybe with map and getOrElse\nexport function solve(value) {\n  // return a Maybe object\n}",
-      "bestPractice": "export const solve = value => ({ isNothing: () => value === null || value === undefined, map: fn => solve(value === null || value === undefined ? value : fn(value)), getOrElse: def => value === null || value === undefined ? def : value });",
-      "testCases": [
-        { "input": [5], "output": "object" },
-        { "input": [null], "output": "object" }
-      ],
-      "validationHint": "map skips null values, getOrElse provides a fallback.",
-      "validationRules": {
-        "required": ["map", "getOrElse"],
-        "forbidden": []
+  {
+    "id": "fp-034",
+    "title": "Maybe Monad",
+    "category": "Monads",
+    "description": "Handle nullable values safely without null checks.",
+    "realWorldUse": "Null safety, optional chaining, API response handling.",
+    "levels": {
+      "Level 1": {
+        "label": "Junior Dev",
+        "starterCode": "// Basic Maybe with map and getOrElse\nexport function solve(value) {\n  // return a Maybe object\n}",
+        "bestPractice": "export const solve = value => ({ isNothing: () => value === null || value === undefined, map: fn => solve(value === null || value === undefined ? value : fn(value)), getOrElse: def => value === null || value === undefined ? def : value });",
+        "testCases": [
+          { "input": [5], "assert": "typeof result === 'object' && 'map' in result && 'getOrElse' in result" },
+          { "input": [null], "assert": "typeof result === 'object' && 'map' in result && 'getOrElse' in result" }
+        ],
+        "validationHint": "map skips null values, getOrElse provides a fallback.",
+        "validationRules": {
+          "required": ["map", "getOrElse"],
+          "forbidden": []
+        }
+      },
+      "Level 2": {
+        "label": "Intermediate Dev",
+        "starterCode": "// Maybe with flatMap and filter\nexport function solve(value) {\n  // extend Maybe with flatMap and filter\n}",
+        "bestPractice": "export const solve = value => ({ isNothing: () => value === null || value === undefined, map: fn => solve(value === null || value === undefined ? value : fn(value)), flatMap: fn => value === null || value === undefined ? solve(value) : fn(value), filter: pred => solve(value !== null && value !== undefined && pred(value) ? value : null), getOrElse: def => value === null || value === undefined ? def : value });",
+        "testCases": [
+          { "input": [10], "assert": "typeof result === 'object' && 'flatMap' in result && 'filter' in result" }
+        ],
+        "validationHint": "flatMap avoids nested Maybes. filter turns failures into Nothing.",
+        "validationRules": {
+          "required": ["flatMap", "filter"],
+          "forbidden": []
+        }
+      },
+      "Level 3": {
+        "label": "Senior Dev",
+        "starterCode": "// Maybe utilities: of, fromNullable, catMaybes\nexport function solve() {\n  // return an object with static helpers\n}",
+        "bestPractice": "export const solve = () => ({ of: v => solve().fromNullable(v), fromNullable: v => ({ isNothing: () => v == null, map: fn => v == null ? solve().fromNullable(v) : solve().fromNullable(fn(v)), getOrElse: d => v == null ? d : v, value: v }), catMaybes: ms => ms.filter(m => !m.isNothing()).map(m => m.value) });",
+        "testCases": [
+          { "input": [], "assert": "typeof result === 'object' && 'of' in result && 'fromNullable' in result && 'catMaybes' in result" }
+        ],
+        "validationHint": "Static helpers create and extract Maybe values.",
+        "validationRules": {
+          "required": ["of", "fromNullable", "catMaybes"],
+          "forbidden": []
+        }
       }
-    },
-
-    "Level 2": {
-      "label": "Intermediate Dev",
-      "starterCode": "// Maybe with flatMap and filter\nexport function solve(value) {\n  // extend Maybe with flatMap and filter\n}",
-      "bestPractice": "export const solve = value => ({ isNothing: () => value === null || value === undefined, map: fn => solve(value === null || value === undefined ? value : fn(value)), flatMap: fn => value === null || value === undefined ? solve(value) : fn(value), filter: pred => solve(value !== null && value !== undefined && pred(value) ? value : null), getOrElse: def => value === null || value === undefined ? def : value });",
-      "testCases": [
-        { "input": [10], "output": "object" }
-      ],
-      "validationHint": "flatMap avoids nested Maybes. filter turns failures into Nothing.",
-      "validationRules": {
-        "required": ["flatMap", "filter"],
-        "forbidden": []
-      }
-    },
-
-    "Level 3": {
-      "label": "Senior Dev",
-      "starterCode": "// Maybe utilities: of, fromNullable, catMaybes\nexport function solve() {\n  // return an object with static helpers\n}",
-      "bestPractice": "export const solve = () => ({ of: v => solve().fromNullable(v), fromNullable: v => ({ isNothing: () => v == null, map: fn => v == null ? solve().fromNullable(v) : solve().fromNullable(fn(v)), getOrElse: d => v == null ? d : v, value: v }), catMaybes: ms => ms.filter(m => !m.isNothing()).map(m => m.value) });",
-      "testCases": [
-        { "input": [], "output": "object" }
-      ],
-      "validationHint": "Static helpers create and extract Maybe values.",
-      "validationRules": {
-        "required": ["of", "fromNullable", "catMaybes"],
-        "forbidden": []
+    }
+  },
+  {
+    "id": "fp-035",
+    "title": "Either Monad",
+    "category": "Monads",
+    "description": "Explicit error handling without exceptions.",
+    "realWorldUse": "Validation, API errors, parsing, safe computation.",
+    "levels": {
+      "Level 1": {
+        "label": "Junior Dev",
+        "starterCode": "// Basic Either constructors\nexport function solve() {\n  // return left and right constructors\n}",
+        "bestPractice": "export const solve = () => ({ left: v => ({ isLeft: () => true, isRight: () => false, map: () => solve().left(v), getOrElse: d => d, value: v }), right: v => ({ isLeft: () => false, isRight: () => true, map: fn => solve().right(fn(v)), getOrElse: () => v, value: v }) });",
+        "testCases": [
+          { "input": [], "assert": "typeof result === 'object' && 'left' in result && 'right' in result" }
+        ],
+        "validationHint": "Left ignores map, Right applies map.",
+        "validationRules": {
+          "required": ["left", "right"],
+          "forbidden": []
+        }
+      },
+      "Level 2": {
+        "label": "Intermediate Dev",
+        "starterCode": "// Either with flatMap and fold\nexport function solve() {\n  // extend Either with flatMap and fold\n}",
+        "bestPractice": "export const solve = () => ({ left: v => ({ fold: (l, r) => l(v), flatMap: () => solve().left(v), value: v }), right: v => ({ fold: (l, r) => r(v), flatMap: fn => fn(v), value: v }), tryCatch: fn => { try { return solve().right(fn()); } catch (e) { return solve().left(e); } } });",
+        "testCases": [
+          { "input": [], "assert": "typeof result === 'object' && 'fold' in result && 'tryCatch' in result" }
+        ],
+        "validationHint": "fold handles both error and success paths.",
+        "validationRules": {
+          "required": ["fold", "tryCatch"],
+          "forbidden": []
+        }
+      },
+      "Level 3": {
+        "label": "Senior Dev",
+        "starterCode": "// Either utilities: of, fromNullable, sequence\nexport function solve() {\n  // return advanced helpers\n}",
+        "bestPractice": "export const solve = () => ({ of: v => solve().right(v), fromNullable: (v, err) => v == null ? solve().left(err) : solve().right(v), sequence: es => { const out = []; for (const e of es) { if (e.isLeft && e.isLeft()) return e; out.push(e.value); } return solve().right(out); } });",
+        "testCases": [
+          { "input": [], "assert": "typeof result === 'object' && 'of' in result && 'fromNullable' in result && 'sequence' in result" }
+        ],
+        "validationHint": "sequence stops on first Left.",
+        "validationRules": {
+          "required": ["sequence", "fromNullable"],
+          "forbidden": []
+        }
       }
     }
   }
-},
-    {
-  "id": "fp-035",
-  "title": "Either Monad",
-  "category": "Monads",
-  "description": "Explicit error handling without exceptions.",
-  "realWorldUse": "Validation, API errors, parsing, safe computation.",
-  "levels": {
-    "Level 1": {
-      "label": "Junior Dev",
-      "starterCode": "// Basic Either constructors\nexport function solve() {\n  // return left and right constructors\n}",
-      "bestPractice": "export const solve = () => ({ left: v => ({ isLeft: () => true, isRight: () => false, map: () => solve().left(v), getOrElse: d => d, value: v }), right: v => ({ isLeft: () => false, isRight: () => true, map: fn => solve().right(fn(v)), getOrElse: () => v, value: v }) });",
-      "testCases": [
-        { "input": [], "output": "object" }
-      ],
-      "validationHint": "Left ignores map, Right applies map.",
-      "validationRules": {
-        "required": ["left", "right"],
-        "forbidden": []
-      }
-    },
-
-    "Level 2": {
-      "label": "Intermediate Dev",
-      "starterCode": "// Either with flatMap and fold\nexport function solve() {\n  // extend Either with flatMap and fold\n}",
-      "bestPractice": "export const solve = () => ({ left: v => ({ fold: (l, r) => l(v), flatMap: () => solve().left(v), value: v }), right: v => ({ fold: (l, r) => r(v), flatMap: fn => fn(v), value: v }), tryCatch: fn => { try { return solve().right(fn()); } catch (e) { return solve().left(e); } } });",
-      "testCases": [
-        { "input": [], "output": "object" }
-      ],
-      "validationHint": "fold handles both error and success paths.",
-      "validationRules": {
-        "required": ["fold", "tryCatch"],
-        "forbidden": []
-      }
-    },
-
-    "Level 3": {
-      "label": "Senior Dev",
-      "starterCode": "// Either utilities: of, fromNullable, sequence\nexport function solve() {\n  // return advanced helpers\n}",
-      "bestPractice": "export const solve = () => ({ of: v => solve().right(v), fromNullable: (v, err) => v == null ? solve().left(err) : solve().right(v), sequence: es => { const out = []; for (const e of es) { if (e.isLeft && e.isLeft()) return e; out.push(e.value); } return solve().right(out); } });",
-      "testCases": [
-        { "input": [], "output": "object" }
-      ],
-      "validationHint": "sequence stops on first Left.",
-      "validationRules": {
-        "required": ["sequence", "fromNullable"],
-        "forbidden": []
-      }
-    }
-  }
-}
   ]
 }
