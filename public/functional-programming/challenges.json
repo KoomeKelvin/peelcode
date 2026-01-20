@@ -2908,7 +2908,7 @@
           "Level 3": {
             "label": "Senior Dev",
             "starterCode": "// Reduce stream into custom value\nexport function solve(stream, reducer, initial) {\n  return initial;\n}",
-            "bestPractice": "export const solve = (stream, reducer, initial) => { let acc=initial; stream.subscribe(v=>acc=reducer(acc,v)); return acc; };",
+            "bestPractice": " ",
             "testCases": [
               {
               "input": [
@@ -2943,10 +2943,11 @@
           "bestPractice": "export const solve = fn => { try { return fn(); } catch { return fn(); } };",
           "testCases": [
             {
-              "input": [
-                "()=>Math.random()>0.5?1:throw Error('fail')"
-              ],
-              "output": 1
+            "input": [
+              "() => { if (Math.random() <= 0.5) throw Error('fail'); return 1; }"
+            ],
+            "output": 1
+
             }
           ],
           "validationHint": "Retry once after failure.",
