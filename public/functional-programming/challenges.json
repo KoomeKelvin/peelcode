@@ -2998,19 +2998,19 @@
         "label": "Senior Dev",
         "starterCode": "function solve(monad, fn) {\n  // Use monad.map to transform value and return the monad\n  return monad.map(fn);\n}",
         "bestPractice": "function solve(monad, fn) {\n  return monad.map(fn);\n}",
-        "testCases": [
-          {
-            "input": [
-              {
-                "map": "function(fn) { return { get: () => fn(5), map: this.map }; }",
-                "get": "function() { return 5; }"
-              },
-              "(x) => x + 2"
-            ],
-            "extract": "get",
-            "output": 7
-          }
-        ],
+       "testCases": [
+            {
+              "input": [
+                {
+                  "map": { "type": "inline", "code": "function(fn) { return { get: () => fn(5), map: this.map }; }" },
+                  "get": { "type": "inline", "code": "function() { return 5; }" }
+                },
+                "(x) => x + 2"
+              ],
+              "extract": "get",
+              "output": 7
+            }
+          ],
         "validationHint": "Use monad.map to apply the function, then get to extract the value.",
         "validationRules": {
           "required": ["map"],
