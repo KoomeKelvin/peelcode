@@ -2937,23 +2937,25 @@
       "description": "Compose functions that return monads like Promise or Maybe.",
       "realWorldUse": "Async chaining, null safety, optional computation composition.",
       "levels": {
-        "Level 1": {
+      "Level 1": {
           "label": "Junior Dev",
-          "starterCode": "// Maybe monad wrapper\nexport function solve(value) {\n  return value;\n}",
-          "bestPractice": "export const solve = value => ({ map: fn => value==null?solve(null):solve(fn(value)), get: ()=>value });",
+          "starterCode": "// Maybe monad wrapper\nexport function solve(value) {\n  return {\n    map: function(fn) {\n      if (value == null) {\n        return solve(null);\n      } else {\n        return solve(fn(value));\n      }\n    },\n    get: function() {\n      return value;\n    }\n  };\n}",
+          "bestPractice": "// Maybe monad wrapper\nexport function solve(value) {\n  return {\n    map: function(fn) {\n      if (value == null) {\n        return solve(null);\n      } else {\n        return solve(fn(value));\n      }\n    },\n    get: function() {\n      return value;\n    }\n  };\n}",
           "testCases": [
             {
-              "input": [
-                5
-              ],
-              "output": 5
+              "input": [5],
+              "output": 5,
+              "extract": "get"
+            },
+            {
+              "input": [null],
+              "output": null,
+              "extract": "get"
             }
           ],
           "validationHint": "Return map and get methods for Maybe.",
           "validationRules": {
-            "required": [
-              "map"
-            ],
+            "required": ["map"],
             "forbidden": []
           }
         },
