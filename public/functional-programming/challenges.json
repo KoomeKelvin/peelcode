@@ -3002,7 +3002,7 @@
           {
             "input": [
               {
-                "bind": "x => ({ map: fn => ({ get: () => fn(x) }), bind: fn => ({ map: fn2 => ({ get: () => fn2(fn(x)) }), bind: fn2 => ({ get: () => fn2(fn(x)) }) }), get: () => 5 })",
+                "bind": "x => ({ map: fn => ({ get: () => fn(x) }), bind: fn => ({ map: fn2 => ({ get: () => fn2(fn(x)) }), bind: fn2 => ({ get: () => fn2(fn(x)) }), get: () => 5 }), get: () => 5 })"
               },
               "(x)=>x+2"
             ],
@@ -3017,7 +3017,6 @@
           "forbidden": []
         }
       }
-
       }
     },
     {
