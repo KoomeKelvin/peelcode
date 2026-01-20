@@ -3415,84 +3415,6 @@
     },
     {
       "id": "fp-034",
-      "title": "Throttle Function",
-      "category": "Event Handling",
-      "description": "Limit function execution frequency. Different from debounce - guarantees execution intervals.",
-      "realWorldUse": "Scroll events, mouse movement, window resize, API rate limiting, game loop optimization",
-      "levels": {
-        "Level 1": {
-          "label": "Junior Dev",
-          "starterCode": "// Basic throttle - execute at most once per delay period\nexport function solve(fn, delay) {\n  return fn;\n}",
-          "bestPractice": "export const solve = (fn, delay) => { let lastCall = 0; return (...args) => { const now = Date.now(); if (now - lastCall >= delay) { lastCall = now; fn(...args); } }; };",
-          "testCases": [
-            {
-              "input": [
-                "() => console.log('called')",
-                1000
-              ],
-              "output": "function"
-            }
-          ],
-          "validationHint": "Track last call time. Only execute if enough time has passed.",
-          "validationRules": {
-            "required": [
-              "Date.now"
-            ],
-            "forbidden": []
-          }
-        },
-        "Level 2": {
-          "label": "Intermediate Dev",
-          "starterCode": "// Throttle with trailing call option\nexport function solve(fn, delay, trailing = true) {\n  return fn;\n}",
-          "bestPractice": "export const solve = (fn, delay, trailing = true) => { let lastCall = 0; let timeoutId; return (...args) => { const now = Date.now(); if (now - lastCall >= delay) { lastCall = now; fn(...args); if (timeoutId) { clearTimeout(timeoutId); timeoutId = null; } } else if (trailing && !timeoutId) { timeoutId = setTimeout(() => { lastCall = Date.now(); fn(...args); timeoutId = null; }, delay - (now - lastCall)); } }; };",
-          "testCases": [
-            {
-              "input": [
-                "() => console.log('called')",
-                1000,
-                true
-              ],
-              "output": "function"
-            }
-          ],
-          "validationHint": "If trailing=true, schedule a call after the delay period.",
-          "validationRules": {
-            "required": [
-              "setTimeout",
-              "Date.now"
-            ],
-            "forbidden": []
-          }
-        },
-        "Level 3": {
-          "label": "Senior Dev",
-          "starterCode": "// Advanced throttle with leading/trailing options\nexport function solve(fn, delay, options = {}) {\n  // options: { leading, trailing }\n  return fn;\n}",
-          "bestPractice": "export const solve = (fn, delay, options = {}) => { const { leading = true, trailing = true } = options; let lastCall = 0; let timeoutId; let lastArgs; return function(...args) { const now = Date.now(); const timeSinceLastCall = now - lastCall; lastArgs = args; if (timeSinceLastCall >= delay) { if (timeoutId) { clearTimeout(timeoutId); timeoutId = null; } if (leading) { lastCall = now; fn.apply(this, args); } else { lastCall = now; } } else if (trailing && !timeoutId) { timeoutId = setTimeout(() => { lastCall = Date.now(); fn.apply(this, lastArgs); timeoutId = null; }, delay - timeSinceLastCall); } }; };",
-          "testCases": [
-            {
-              "input": [
-                "() => console.log('called')",
-                1000,
-                {
-                  "leading": true,
-                  "trailing": false
-                }
-              ],
-              "output": "function"
-            }
-          ],
-          "validationHint": "Support both leading and trailing edge execution. Preserve context.",
-          "validationRules": {
-            "required": [
-              "Date.now"
-            ],
-            "forbidden": []
-          }
-        }
-      }
-    },
-    {
-      "id": "fp-035",
       "title": "Transducer Pattern",
       "category": "Advanced FP",
       "description": "Composable, efficient data transformations without intermediate arrays. Advanced optimization pattern.",
@@ -3560,7 +3482,7 @@
       }
     },
     {
-      "id": "fp-036",
+      "id": "fp-035",
       "title": "Maybe Monad",
       "category": "Monads",
       "description": "Handle nullable values safely without null checks. Elegant solution to billion-dollar mistake.",
@@ -3639,7 +3561,7 @@
       }
     },
     {
-      "id": "fp-037",
+      "id": "fp-036",
       "title": "Either Monad",
       "category": "Monads",
       "description": "Explicit error handling without exceptions. Railway-oriented programming pattern.",
