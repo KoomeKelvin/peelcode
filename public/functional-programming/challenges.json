@@ -3193,16 +3193,16 @@
         }
       }
     },
-    {
+  {
   "id": "fp-032",
   "title": "Lazy Infinite Generator",
   "category": "Functional Programming",
-  "description": "Create infinite sequences lazily using generators in a functional style.",
-  "realWorldUse": "Generate streaming or on-demand data without memory blowup.",
+  "description": "Learn how to generate infinite sequences lazily using generators in a functional style.",
+  "realWorldUse": "Useful for streaming data, on-demand sequences, or large datasets without memory blowup.",
   "levels": {
     "Level 1": {
       "label": "Junior Dev",
-      "starterCode": "// Generate infinite natural numbers lazily\nexport function* solve() {\n  let i = 0;\n  while(true) yield i++;\n}",
+      "starterCode": "// Implement a generator that produces an infinite sequence of natural numbers\nexport function* solve() {\n  // start from 0\n  // yield each number incrementally\n}",
       "bestPractice": "export function* solve() { let i = 0; while(true) yield i++; }",
       "testCases": [
         {
@@ -3214,7 +3214,7 @@
     },
     "Level 2": {
       "label": "Intermediate Dev",
-      "starterCode": "// Generate infinite numbers with a transform function\nexport function* solve(transform) {\n  let i = 0;\n  while(true) yield transform(i++);\n}",
+      "starterCode": "// Implement a generator that produces an infinite sequence\n// applying a transformation function to each number\nexport function* solve(transform) {\n  // start from 0\n  // yield transform(i) for each number i\n}",
       "bestPractice": "export function* solve(transform) { let i = 0; while(true) yield transform(i++); }",
       "testCases": [
         {
@@ -3228,7 +3228,7 @@
     },
     "Level 3": {
       "label": "Senior Dev",
-      "starterCode": "// Compose infinite generators with a start value and transform\nexport function* solve(start, transform) {\n  let val = start;\n  while(true) {\n    yield val;\n    val = transform(val);\n  }\n}",
+      "starterCode": "// Implement a generator that starts from a given number\n// and applies a transformation function repeatedly to produce an infinite sequence\nexport function* solve(start, transform) {\n  // initialize val = start\n  // yield val and update it using transform(val) repeatedly\n}",
       "bestPractice": "export function* solve(start, transform) { let val = start; while(true) { yield val; val = transform(val); } }",
       "testCases": [
         {
@@ -3237,7 +3237,7 @@
             { "type": "inline", "code": "(x) => x * 2" }
           ],
           "output": [1, 2, 4, 8, 16],
-          "note": "Take the first 5 numbers generated from the start and transform function."
+          "note": "Take the first 5 numbers generated from the start value using the transform function."
         }
       ]
     }
