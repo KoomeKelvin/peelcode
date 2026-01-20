@@ -2994,28 +2994,30 @@
               "forbidden": ["Promise", "async", "await"]
             }
           }, 
-     "Level 3": {
-          "label": "Senior Dev",
-          "starterCode": "function solve(monad, fn) {\n  return monad.bind(fn);\n}",
-          "bestPractice": "function solve(monad, fn) {\n  return monad.bind(fn);\n}",
-          "testCases": [
-            {
-              "input": [
-                {
-                  "bind": "function(fn) { return { get: () => fn(5) }; }",
-                  "get": "function() { return 5; }"
-                },
-                "(x)=>x+2"
-              ],
-              "output": 7
-            }
-          ],
-          "validationHint": "Implement bind so functions returning monads can be chained.",
-          "validationRules": {
-            "required": ["bind"],
-            "forbidden": []
+          "Level 3": {
+        "label": "Senior Dev",
+        "starterCode": "function solve(monad, fn) {\n  // Use monad.map to transform value and return the monad\n  return monad.map(fn);\n}",
+        "bestPractice": "function solve(monad, fn) {\n  return monad.map(fn);\n}",
+        "testCases": [
+          {
+            "input": [
+              {
+                "map": "function(fn) { return { get: () => fn(5), map: this.map }; }",
+                "get": "function() { return 5; }"
+              },
+              "(x) => x + 2"
+            ],
+            "extract": "get",
+            "output": 7
           }
+        ],
+        "validationHint": "Use monad.map to apply the function, then get to extract the value.",
+        "validationRules": {
+          "required": ["map"],
+          "forbidden": ["bind"]
         }
+      }
+
       }
     },
     {
