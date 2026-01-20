@@ -2958,36 +2958,36 @@
             "forbidden": []
           }
         },
-          "Level 2": {
-        "label": "Intermediate Dev",
-        "starterCode": "// Compose synchronous functions\nexport function solve(f, g) {\n  return x => x;\n}",
-        "bestPractice": "export function solve(f, g) {\n  return function(x) {\n    return f(g(x));\n  };\n}",
-        "testCases": [
-          {
-            "input": [
-              "x => x + 1",
-              "x => x * 2"
+        "Level 2": {
+            "label": "Intermediate Dev",
+            "starterCode": "// Compose synchronous functions\nexport function solve(f, g) {\n  return x => x;\n}",
+            "bestPractice": "export function solve(f, g) {\n  return function(x) {\n    return f(g(x));\n  };\n}",
+            "testCases": [
+              {
+                "input": [
+                  "x => x + 1",
+                  "x => x * 2"
+                ],
+                "output": 3
+              },
+              {
+                "input": [
+                  "x => x - 2",
+                  "x => x * 5"
+                ],
+                "output": 8
+              }
             ],
-            "output": 3
-          },
-          {
-            "input": [
-              "x => x - 2",
-              "x => x * 5"
-            ],
-            "output": 8
-          }
-        ],
-        "validationHint": "Compose two synchronous functions: g first, then f.",
-        "validationRules": {
-          "required": [],
-          "forbidden": [
-            "Promise",
-            "async",
-            "await"
-          ]
-        }
-      },
+            "validationHint": "Compose two synchronous functions: g first, then f.",
+            "validationRules": {
+              "required": [],
+              "forbidden": [
+                "Promise",
+                "async",
+                "await"
+              ]
+            }
+          }, 
         "Level 3": {
           "label": "Senior Dev",
           "starterCode": "// Implement bind for custom monad\nexport function solve(monad, fn){\n  return monad;\n}",
