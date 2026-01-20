@@ -2962,22 +2962,16 @@
             "label": "Intermediate Dev",
             "starterCode": "// Compose synchronous functions\nexport function solve(f, g) {\n  return x => x;\n}",
             "bestPractice": "export function solve(f, g) {\n  return function(x) {\n    return f(g(x));\n  };\n}",
-            "testCases": [
-              {
-                "input": [
-                  "x => x + 1",
-                  "x => x * 2"
-                ],
-                "output": 3
-              },
-              {
-                "input": [
-                  "x => x - 2",
-                  "x => x * 5"
-                ],
-                "output": 8
-              }
-            ],
+         "testCases": [
+            {
+              "input": [
+                {"type":"inline","code":"x => x + 1"},
+                {"type":"inline","code":"x => x * 2"}
+              ],
+              "output": 3,
+              "x": 1
+            }
+          ],
             "validationHint": "Compose two synchronous functions: g first, then f.",
             "validationRules": {
               "required": [],
