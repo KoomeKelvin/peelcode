@@ -2958,25 +2958,34 @@
             "forbidden": []
           }
         },
-      "Level 2": {
+          "Level 2": {
         "label": "Intermediate Dev",
-        "starterCode": "// Compose functions that may return Promise\nexport function solve(f, g) {\n  return x => x;\n}",
-        "bestPractice": "export function solve(f, g) {\n  return function(x) {\n    return Promise.resolve(x).then(g).then(f);\n  };\n}",
+        "starterCode": "// Compose synchronous functions\nexport function solve(f, g) {\n  return x => x;\n}",
+        "bestPractice": "export function solve(f, g) {\n  return function(x) {\n    return f(g(x));\n  };\n}",
         "testCases": [
           {
             "input": [
-              "() => Promise.resolve(1+1)",
-              "() => Promise.resolve(2*1)"
+              "x => x + 1",
+              "x => x * 2"
             ],
             "output": 3
+          },
+          {
+            "input": [
+              "x => x - 2",
+              "x => x * 5"
+            ],
+            "output": 8
           }
         ],
-        "validationHint": "Chain async results with Promise.then.",
+        "validationHint": "Compose two synchronous functions: g first, then f.",
         "validationRules": {
-          "required": [
-            "then"
-          ],
-          "forbidden": []
+          "required": [],
+          "forbidden": [
+            "Promise",
+            "async",
+            "await"
+          ]
         }
       },
         "Level 3": {
