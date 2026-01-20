@@ -3202,7 +3202,7 @@
   "levels": {
     "Level 1": {
       "label": "Junior Dev",
-      "starterCode": "// Implement a generator that produces an infinite sequence of natural numbers\nexport function* solve() {\n  // start from 0\n  // yield each number incrementally\n}",
+      "starterCode": "// Implement a generator that produces an infinite sequence of natural numbers\nexport function* solve() {\n  // start from 0\n  \n}",
       "bestPractice": "export function* solve() { let i = 0; while(true) yield i++; }",
       "testCases": [
         {
@@ -3214,7 +3214,7 @@
     },
     "Level 2": {
       "label": "Intermediate Dev",
-      "starterCode": "// Implement a generator that produces an infinite sequence\n// applying a transformation function to each number\nexport function* solve(transform) {\n  // start from 0\n  // yield transform(i) for each number i\n}",
+      "starterCode": "// Implement a generator to produce infinite sequence\n// apply transformation\nexport function* solve(transform) {\n  // start from 0\n  \n}",
       "bestPractice": "export function* solve(transform) { let i = 0; while(true) yield transform(i++); }",
       "testCases": [
         {
@@ -3222,13 +3222,13 @@
             { "type": "inline", "code": "(x) => x * 2" }
           ],
           "output": [0, 2, 4, 6, 8],
-          "note": "Take the first 5 transformed numbers from the generator."
+          "note": "transformed numbers from the generator."
         }
       ]
     },
     "Level 3": {
       "label": "Senior Dev",
-      "starterCode": "// Implement a generator that starts from a given number\n// and applies a transformation function repeatedly to produce an infinite sequence\nexport function* solve(start, transform) {\n  // initialize val = start\n  // yield val and update it using transform(val) repeatedly\n}",
+      "starterCode": "// Implement a generator that starts from a given number\n// and applies a transformation function repeatedly to produce an infinite sequence\nexport function* solve(start, transform) {\n \n}",
       "bestPractice": "export function* solve(start, transform) { let val = start; while(true) { yield val; val = transform(val); } }",
       "testCases": [
         {
@@ -3237,7 +3237,7 @@
             { "type": "inline", "code": "(x) => x * 2" }
           ],
           "output": [1, 2, 4, 8, 16],
-          "note": "Take the first 5 numbers generated from the start value using the transform function."
+          "note": "use the transform function."
         }
       ]
     }
@@ -3246,66 +3246,6 @@
    
     {
       "id": "fp-033",
-      "title": "Async Stream Generator",
-      "category": "Functional Programming",
-      "description": "Use async generators to yield values over time.",
-      "realWorldUse": "Stream API results, handle asynchronous event sequences, simulate data feeds.",
-      "levels": {
-        "Level 1": {
-          "label": "Junior Dev",
-          "starterCode": "// Yield numbers asynchronously\nexport async function* solve(limit) {\n  for (let i = 0; i < limit; i++) {\n    yield i;\n  }\n}",
-          "bestPractice": "export async function* solve(limit) { for (let i = 0; i < limit; i++) yield i; }",
-          "testCases": [
-            {
-              "input": [
-                5
-              ],
-              "output": [
-                0,
-                1,
-                2,
-                3,
-                4
-              ]
-            }
-          ]
-        },
-        "Level 2": {
-          "label": "Intermediate Dev",
-          "starterCode": "// Yield asynchronously with delay\nexport async function* solve(limit, delay) {\n  for (let i = 0; i < limit; i++) {\n    await new Promise(r => setTimeout(r, delay));\n    yield i;\n  }\n}",
-          "bestPractice": "export async function* solve(limit, delay) { for (let i = 0; i < limit; i++) { await new Promise(r => setTimeout(r, delay)); yield i; } }",
-          "testCases": [
-            {
-              "input": [
-                3,
-                10
-              ],
-              "output": [
-                0,
-                1,
-                2
-              ]
-            }
-          ]
-        },
-       "Level 3": {
-        "label": "Senior Dev",
-        "starterCode": "// Combine multiple async generators\nexport async function* solve(...gens) {\n  for (const g of gens) {\n    for await (const val of g) yield val;\n  }\n}",
-        "bestPractice": "export async function* solve(...gens) { for (const g of gens) for await (const val of g) yield val; }",
-        "testCases": [
-          {
-            "input": [
-              { "type": "inline", "code": "async function* gen1() { yield* [1,2]; }" },
-              { "type": "inline", "code": "async function* gen2() { yield* [3,4]; }" }
-            ],
-            "output": [1, 2, 3, 4]
-          }
-        ]
-      }
-      }
-    },
-    {
-      "id": "fp-034",
       "title": "Array Intersection",
       "category": "Array Operations",
       "description": "Find common elements between arrays. Used in filtering and set operations.",
