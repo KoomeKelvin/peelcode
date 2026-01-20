@@ -318,6 +318,12 @@ function runTestsForLevel(ch, lvlNum, userCode){
         if (run.error) return { ok: false, message: `Runtime error: ${run.error}` };
         let resultToCompare = run.result;
 
+          // If the test has an "extract" property and result has that function, call it
+          if (t.extract && typeof resultToCompare[t.extract] === 'function') {
+              resultToCompare = resultToCompare[t.extract]();
+          }
+
+
         // 🧩 Handle callArgs if test expects to call returned function
           if (typeof resultToCompare === 'function' && Array.isArray(t.callArgs)) {
             try {
