@@ -2961,25 +2961,37 @@
         "Level 2": {
             "label": "Intermediate Dev",
             "starterCode": "// Compose synchronous functions\nexport function solve(f, g) {\n  return x => x;\n}",
-            "bestPractice": "export function solve(f, g) {\n  return function(x) {\n    return f(g(x));\n  };\n}",
-         "testCases": [
-            {
-              "input": [
-                {"type":"inline","code":"x => x + 1"},
-                {"type":"inline","code":"x => x * 2"}
-              ],
-              "output": 3,
-              "x": 1
-            }
-          ],
-            "validationHint": "Compose two synchronous functions: g first, then f.",
+            "bestPractice": "export function solve(f, g) {\n  return x => g(f(x));\n}",
+            "testCases": [
+              {
+                "input": [
+                  {"type":"inline","code":"x => x + 1"},
+                  {"type":"inline","code":"x => x * 2"}
+                ],
+                "x": 1,
+                "output": 4
+              },
+              {
+                "input": [
+                  {"type":"inline","code":"x => x - 2"},
+                  {"type":"inline","code":"x => x * 5"}
+                ],
+                "x": 2,
+                "output": 0
+              },
+              {
+                "input": [
+                  {"type":"inline","code":"x => x * 3"},
+                  {"type":"inline","code":"x => x + 4"}
+                ],
+                "x": 1,
+                "output": 7
+              }
+            ],
+            "validationHint": "Compose two synchronous functions: f runs first, then g.",
             "validationRules": {
               "required": [],
-              "forbidden": [
-                "Promise",
-                "async",
-                "await"
-              ]
+              "forbidden": ["Promise", "async", "await"]
             }
           }, 
         "Level 3": {
