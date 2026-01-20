@@ -3049,31 +3049,51 @@
           ]
         },
         "Level 2": {
-          "label": "Intermediate Dev",
-          "starterCode": "// Access nested 'profile.name' with extra transformation\nexport function solve(input, path) {\n  return input;\n}",
-          "bestPractice": "export const solve = (obj, path) => path.split('.').reduce((a,k) => a ? a[k] : undefined, obj);",
-          "testCases": [
-            {
-              "input": [
-                [
-                  {
-                    "profile": {
-                      "name": "Bob"
-                    }
-                  }
-                ],
-                "profile.name"
+        "label": "Intermediate Dev",
+        "starterCode": "// Access nested 'profile.name' with optional transformation\nexport function solve(input, path, transform = x => x) {\n  return input;\n}",
+        "bestPractice": "export const solve = (arr, path, transform = x => x) =>\n  arr.map(obj => transform(path.split('.').reduce((a, k) => (a != null ? a[k] : undefined), obj)));",
+        "testCases": [
+          {
+            "input": [
+              [
+                { "profile": { "name": "Bob" } }
               ],
-              "output": [
-                "Bob"
-              ]
-            }
-          ]
-        },
+              "profile.name"
+            ],
+            "output": ["Bob"]
+          },
+          {
+            "input": [
+              [
+                { "profile": { "name": "Alice" } },
+                { "profile": { "name": "Charlie" } }
+              ],
+              "profile.name"
+            ],
+            "output": ["Alice", "Charlie"]
+          },
+          {
+            "input": [
+              [
+                { "profile": { "name": "Alice" } },
+                { "profile": { "age": 25 } }
+              ],
+              "profile.name",
+              "x => x ? x.toUpperCase() : 'N/A'"
+            ],
+            "output": ["ALICE", "N/A"]
+          }
+        ],
+        "validationHint": "Use map to iterate over array, safely access nested properties, and optionally transform them.",
+        "validationRules": {
+          "required": ["map"],
+          "forbidden": []
+        }
+      },
         "Level 3": {
           "label": "Senior Dev",
           "starterCode": "// Deep safe access for nested 'profile.name'\nexport function solve(input, path) {\n  return input;\n}",
-          "bestPractice": "export const solve = (obj, path) => path.split('.').reduce((a,k) => a && a[k] ? a[k] : undefined, obj);",
+          "bestPractice": " ",
           "testCases": [
             {
               "input": [
