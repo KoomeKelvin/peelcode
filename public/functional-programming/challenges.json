@@ -3243,7 +3243,6 @@
     }
   }
 },
-   
     {
       "id": "fp-033",
       "title": "Array Intersection",
@@ -3415,74 +3414,6 @@
     },
     {
       "id": "fp-034",
-      "title": "Transducer Pattern",
-      "category": "Advanced FP",
-      "description": "Composable, efficient data transformations without intermediate arrays. Advanced optimization pattern.",
-      "realWorldUse": "Large dataset processing, streaming data, memory-constrained operations, high-performance transforms",
-      "levels": {
-        "Level 1": {
-          "label": "Junior Dev",
-          "starterCode": "// Simple map transducer\nexport function solve(mapFn) {\n \n}",
-          "bestPractice": "export const solve = mapFn => reducer => (acc, val) => reducer(acc, mapFn(val));",
-          "testCases": [
-            {
-              "input": [
-                "x => x * 2"
-              ],
-              "output": "function"
-            }
-          ],
-          "validationHint": "Transform the value before passing to reducer. Return a transducer function.",
-          "validationRules": {
-            "required": [
-            ],
-            "forbidden": []
-          }
-        },
-       "Level 2": {
-        "label": "Intermediate Dev",
-        "starterCode": "// Composable map and filter transducers\nexport const solve = {\n  map: fn => reducer => (acc, val) => acc,\n  filter: pred => reducer => (acc, val) => acc,\n  compose: (...transducers) => reducer => reducer\n};",
-        "bestPractice": "export const solve = { map: fn => reducer => (acc, val) => reducer(acc, fn(val)), filter: pred => reducer => (acc, val) => pred(val) ? reducer(acc, val) : acc, compose: (...transducers) => reducer => transducers.reduceRight((acc, t) => t(acc), reducer) };",
-        "testCases": [
-          {
-            "input": [
-              [1, 2, 3, 4],
-              { "type": "inline", "code": "(acc, v) => acc + v" }
-            ],
-            "output": 14,
-            "note": "map(x*2) then filter(x>3) then sum"
-          }
-        ],
-        "validationHint": "map transforms values, filter skips values, compose must use reduceRight.",
-        "validationRules": {
-          "required": ["reduceRight"],
-          "forbidden": []
-        }
-      }, 
-        "Level 3": {
-          "label": "Senior Dev",
-          "starterCode": "// Full transducer protocol with early termination\nexport const solve = {\n  map: fn => reducer => ({}),\n  filter: pred => reducer => ({}),\n  take: n => reducer => ({}),\n  compose: (...transducers) => reducer => reducer,\n  transduce: (transducer, reducer, init, coll) => init\n};",
-          "bestPractice": "export const solve = { map: fn => reducer => ({ '@@transducer/init': () => reducer['@@transducer/init'](), '@@transducer/result': acc => reducer['@@transducer/result'](acc), '@@transducer/step': (acc, val) => reducer['@@transducer/step'](acc, fn(val)) }), filter: pred => reducer => ({ '@@transducer/init': () => reducer['@@transducer/init'](), '@@transducer/result': acc => reducer['@@transducer/result'](acc), '@@transducer/step': (acc, val) => pred(val) ? reducer['@@transducer/step'](acc, val) : acc }), take: n => reducer => { let taken = 0; return { '@@transducer/init': () => reducer['@@transducer/init'](), '@@transducer/result': acc => reducer['@@transducer/result'](acc), '@@transducer/step': (acc, val) => { if (taken++ < n) { return reducer['@@transducer/step'](acc, val); } return { value: acc, done: true }; } }; }, compose: (...transducers) => reducer => transducers.reduceRight((acc, t) => t(acc), reducer), transduce: (transducer, reducer, init, coll) => { const xf = transducer({ '@@transducer/init': () => init, '@@transducer/result': acc => acc, '@@transducer/step': reducer }); let result = xf['@@transducer/init'](); for (const item of coll) { result = xf['@@transducer/step'](result, item); if (result && result.done) { result = result.value; break; } } return xf['@@transducer/result'](result); } };",
-          "testCases": [
-            {
-              "input": [
-                "transducer protocol"
-              ],
-              "output": "object"
-            }
-          ],
-          "validationHint": "Implement full transducer protocol with init/step/result. Support early termination.",
-          "validationRules": {
-            "required": [
-              "@@transducer"
-            ],
-            "forbidden": []
-          }
-        }
-      }
-    },
-    {
-      "id": "fp-035",
       "title": "Maybe Monad",
       "category": "Monads",
       "description": "Handle nullable values safely without null checks. Elegant solution to billion-dollar mistake.",
@@ -3561,7 +3492,7 @@
       }
     },
     {
-      "id": "fp-036",
+      "id": "fp-035",
       "title": "Either Monad",
       "category": "Monads",
       "description": "Explicit error handling without exceptions. Railway-oriented programming pattern.",
