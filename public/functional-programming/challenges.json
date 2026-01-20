@@ -3414,85 +3414,7 @@
       }
     },
     {
-      "id": "fp-035",
-      "title": "Debounce Function",
-      "category": "Event Handling",
-      "description": "Delay function execution until after a quiet period. Essential for search inputs and resize handlers.",
-      "realWorldUse": "Search autocomplete, form validation, window resize, scroll handlers, API request throttling",
-      "levels": {
-        "Level 1": {
-          "label": "Junior Dev",
-          "starterCode": "// Basic debounce - execute after delay of inactivity\nexport function solve(fn, delay) {\n  return fn;\n}",
-          "bestPractice": "export const solve = (fn, delay) => { let timeoutId; return (...args) => { clearTimeout(timeoutId); timeoutId = setTimeout(() => fn(...args), delay); }; };",
-          "testCases": [
-            {
-              "input": [
-                "() => console.log('called')",
-                300
-              ],
-              "output": "function"
-            }
-          ],
-          "validationHint": "Clear previous timeout and set new one. Execute after delay.",
-          "validationRules": {
-            "required": [
-              "setTimeout",
-              "clearTimeout"
-            ],
-            "forbidden": []
-          }
-        },
-        "Level 2": {
-          "label": "Intermediate Dev",
-          "starterCode": "// Debounce with immediate option\nexport function solve(fn, delay, immediate = false) {\n  return fn;\n}",
-          "bestPractice": "export const solve = (fn, delay, immediate = false) => { let timeoutId; return (...args) => { const callNow = immediate && !timeoutId; clearTimeout(timeoutId); timeoutId = setTimeout(() => { timeoutId = null; if (!immediate) fn(...args); }, delay); if (callNow) fn(...args); }; };",
-          "testCases": [
-            {
-              "input": [
-                "() => console.log('called')",
-                300,
-                true
-              ],
-              "output": "function"
-            }
-          ],
-          "validationHint": "If immediate=true, execute on leading edge instead of trailing edge.",
-          "validationRules": {
-            "required": [
-              "setTimeout",
-              "clearTimeout"
-            ],
-            "forbidden": []
-          }
-        },
-        "Level 3": {
-          "label": "Senior Dev",
-          "starterCode": "// Advanced debounce with cancel and flush\nexport function solve(fn, delay, options = {}) {\n  // options: { immediate, maxWait }\n  // Return function with .cancel() and .flush() methods\n  return fn;\n}",
-          "bestPractice": "export const solve = (fn, delay, options = {}) => { const { immediate = false, maxWait = Infinity } = options; let timeoutId, maxTimeoutId, lastArgs, lastThis, lastCallTime = 0; const invoke = () => { fn.apply(lastThis, lastArgs); timeoutId = null; maxTimeoutId = null; lastCallTime = Date.now(); }; const debounced = function(...args) { lastArgs = args; lastThis = this; clearTimeout(timeoutId); const now = Date.now(); if (immediate && !timeoutId) { invoke(); return; } if (maxWait !== Infinity && !maxTimeoutId) { maxTimeoutId = setTimeout(invoke, maxWait); } timeoutId = setTimeout(() => { clearTimeout(maxTimeoutId); invoke(); }, delay); }; debounced.cancel = () => { clearTimeout(timeoutId); clearTimeout(maxTimeoutId); timeoutId = null; maxTimeoutId = null; }; debounced.flush = () => { if (timeoutId) { clearTimeout(timeoutId); clearTimeout(maxTimeoutId); invoke(); } }; return debounced; };",
-          "testCases": [
-            {
-              "input": [
-                "() => console.log('called')",
-                300,
-                {
-                  "maxWait": 1000
-                }
-              ],
-              "output": "function"
-            }
-          ],
-          "validationHint": "Add cancel() and flush() methods. Implement maxWait to force execution.",
-          "validationRules": {
-            "required": [
-              "setTimeout"
-            ],
-            "forbidden": []
-          }
-        }
-      }
-    },
-    {
-      "id": "fp-036",
+      "id": "fp-034",
       "title": "Throttle Function",
       "category": "Event Handling",
       "description": "Limit function execution frequency. Different from debounce - guarantees execution intervals.",
@@ -3570,7 +3492,7 @@
       }
     },
     {
-      "id": "fp-037",
+      "id": "fp-035",
       "title": "Transducer Pattern",
       "category": "Advanced FP",
       "description": "Composable, efficient data transformations without intermediate arrays. Advanced optimization pattern.",
@@ -3638,7 +3560,7 @@
       }
     },
     {
-      "id": "fp-038",
+      "id": "fp-036",
       "title": "Maybe Monad",
       "category": "Monads",
       "description": "Handle nullable values safely without null checks. Elegant solution to billion-dollar mistake.",
@@ -3717,7 +3639,7 @@
       }
     },
     {
-      "id": "fp-039",
+      "id": "fp-037",
       "title": "Either Monad",
       "category": "Monads",
       "description": "Explicit error handling without exceptions. Railway-oriented programming pattern.",
@@ -3784,80 +3706,6 @@
               "bimap",
               "sequence",
               "swap"
-            ],
-            "forbidden": []
-          }
-        }
-      }
-    },
-    {
-      "id": "fp-040",
-      "title": "Task/Future Monad",
-      "category": "Monads",
-      "description": "Lazy async computations. Better composability than Promises for complex async workflows.",
-      "realWorldUse": "Async pipelines, avoiding Promise nesting, cancellable operations, parallel execution",
-      "levels": {
-        "Level 1": {
-          "label": "Junior Dev",
-          "starterCode": "// Basic Task with fork\nexport function solve(computation) {\n  return {\n    fork: (reject, resolve) => {},\n    map: fn => solve(computation)\n  };\n}",
-          "bestPractice": "export const solve = computation => ({ fork: (reject, resolve) => { try { const result = computation(); if (result instanceof Promise) { result.then(resolve).catch(reject); } else { resolve(result); } } catch (error) { reject(error); } }, map: fn => solve(() => { const result = computation(); return result instanceof Promise ? result.then(fn) : fn(result); }) });",
-          "testCases": [
-            {
-              "input": [
-                "() => 5"
-              ],
-              "output": "object"
-            }
-          ],
-          "validationHint": "fork runs the computation. map transforms the result lazily.",
-          "validationRules": {
-            "required": [
-              "fork",
-              "map"
-            ],
-            "forbidden": []
-          }
-        },
-        "Level 2": {
-          "label": "Intermediate Dev",
-          "starterCode": "// Task with chain and ap\nexport function solve(computation) {\n  return {\n    fork: (reject, resolve) => {},\n    map: fn => solve(computation),\n    chain: fn => solve(computation),\n    ap: taskWithFn => solve(computation)\n  };\n}",
-          "bestPractice": "export const solve = computation => ({ fork: (reject, resolve) => { Promise.resolve().then(() => computation()).then(resolve).catch(reject); }, map: fn => solve(async () => { const result = await computation(); return fn(result); }), chain: fn => solve(async () => { const result = await computation(); const task = fn(result); return new Promise((resolve, reject) => { task.fork(reject, resolve); }); }), ap: taskWithFn => solve(async () => { const [fn, value] = await Promise.all([ new Promise((resolve, reject) => taskWithFn.fork(reject, resolve)), computation() ]); return fn(value); }) });",
-          "testCases": [
-            {
-              "input": [
-                "async () => 5"
-              ],
-              "output": "object"
-            }
-          ],
-          "validationHint": "chain flattens nested Tasks. ap applies a Task containing a function.",
-          "validationRules": {
-            "required": [
-              "chain",
-              "ap",
-              "async"
-            ],
-            "forbidden": []
-          }
-        },
-        "Level 3": {
-          "label": "Senior Dev",
-          "starterCode": "// Complete Task monad with utilities\nexport const solve = {\n  of: value => ({}),\n  rejected: error => ({}),\n  fromPromise: promiseFn => ({}),\n  parallel: (tasks, limit) => ({}),\n  sequence: tasks => ({})\n};",
-          "bestPractice": "export const solve = { of: value => ({ fork: (reject, resolve) => { setTimeout(() => resolve(value), 0); }, map: fn => solve.of(value).chain(v => solve.of(fn(v))), chain: fn => ({ fork: (reject, resolve) => { setTimeout(() => { try { const task = fn(value); task.fork(reject, resolve); } catch (error) { reject(error); } }, 0); } }), ap: function(taskWithFn) { return taskWithFn.chain(fn => this.map(fn)); }, bimap: (fnReject, fnResolve) => ({ fork: (reject, resolve) => { setTimeout(() => resolve(fnResolve(value)), 0); } }) }), rejected: error => ({ fork: (reject, resolve) => { setTimeout(() => reject(error), 0); }, map: function() { return this; }, chain: function() { return this; }, bimap: (fnReject, fnResolve) => ({ fork: (reject, resolve) => { setTimeout(() => reject(fnReject(error)), 0); } }) }), fromPromise: promiseFn => ({ fork: (reject, resolve) => { promiseFn().then(resolve).catch(reject); } }), parallel: (tasks, limit = Infinity) => ({ fork: (reject, resolve) => { const results = []; let completed = 0; let hasError = false; const runTask = (task, index) => { task.fork( error => { if (!hasError) { hasError = true; reject(error); } }, result => { if (!hasError) { results[index] = result; completed++; if (completed === tasks.length) { resolve(results); } } } ); }; tasks.forEach((task, index) => runTask(task, index)); } }), sequence: tasks => solve.parallel(tasks) };",
-          "testCases": [
-            {
-              "input": [
-                1
-              ],
-              "output": "object"
-            }
-          ],
-          "validationHint": "parallel runs tasks concurrently. fromPromise wraps promises as Tasks.",
-          "validationRules": {
-            "required": [
-              "of",
-              "parallel",
-              "fromPromise"
             ],
             "forbidden": []
           }
