@@ -3162,7 +3162,7 @@
         },
         "Level 3": {
           "label": "Senior Dev",
-          "starterCode": "// Compose lenses for deep set\nexport function solve(obj, path, val) {\n   };\n}",
+          "starterCode": "// Compose lenses for deep set\nexport function solve(obj, path, val) {\n   \n}",
           "bestPractice": "export const solve = (obj, path, val) => path.reduceRight((acc, key) => ({ [key]: acc }), val);",
           "testCases": [
             {
@@ -3194,72 +3194,56 @@
       }
     },
     {
-      "id": "fp-032",
-      "title": "Lazy Infinite Generator",
-      "category": "Functional Programming",
-      "description": "Create infinite sequences lazily using generators.",
-      "realWorldUse": "Generate streaming or on-demand data without memory blowup.",
-      "levels": {
-        "Level 1": {
-          "label": "Junior Dev",
-          "starterCode": "// Generate infinite natural numbers\nexport function* solve() {\n  let i = 0;\n  while(true) yield i++;\n}",
-          "bestPractice": "export function* solve() { let i = 0; while(true) yield i++; }",
-          "testCases": [
-            {
-              "input": [
-                5
-              ],
-              "output": [
-                0,
-                1,
-                2,
-                3,
-                4
-              ]
-            }
-          ]
-        },
-        "Level 2": {
-          "label": "Intermediate Dev",
-          "starterCode": "// Generate infinite sequence with transform\nexport function* solve(transform) {\n  let i = 0;\n  while(true) yield transform(i++);\n}",
-          "bestPractice": "export function* solve(transform) { let i = 0; while(true) yield transform(i++); }",
-          "testCases": [
-            {
-              "input": [
-                "(x) => x * 2"
-              ],
-              "output": [
-                0,
-                2,
-                4,
-                6,
-                8
-              ]
-            }
-          ]
-        },
-        "Level 3": {
-          "label": "Senior Dev",
-          "starterCode": "// Compose infinite generators\nexport function* solve(start, transform) {\n  let val = start;\n  while(true) {\n    yield val;\n    val = transform(val);\n  }\n}",
-          "bestPractice": "export function* solve(start, transform) { let val = start; while(true) { yield val; val = transform(val); } }",
-          "testCases": [
-            {
-              "input": [
-                1,
-                "(x) => x * 2"
-              ],
-              "output": [
-                1,
-                2,
-                4,
-                8,
-                16
-              ]
-            }
-          ]
+  "id": "fp-032",
+  "title": "Lazy Infinite Generator",
+  "category": "Functional Programming",
+  "description": "Create infinite sequences lazily using generators in a functional style.",
+  "realWorldUse": "Generate streaming or on-demand data without memory blowup.",
+  "levels": {
+    "Level 1": {
+      "label": "Junior Dev",
+      "starterCode": "// Generate infinite natural numbers lazily\nexport function* solve() {\n  let i = 0;\n  while(true) yield i++;\n}",
+      "bestPractice": "export function* solve() { let i = 0; while(true) yield i++; }",
+      "testCases": [
+        {
+          "input": [],
+          "output": [0, 1, 2, 3, 4],
+          "note": "Take the first 5 numbers from the generator."
         }
-      }
+      ]
     },
+    "Level 2": {
+      "label": "Intermediate Dev",
+      "starterCode": "// Generate infinite numbers with a transform function\nexport function* solve(transform) {\n  let i = 0;\n  while(true) yield transform(i++);\n}",
+      "bestPractice": "export function* solve(transform) { let i = 0; while(true) yield transform(i++); }",
+      "testCases": [
+        {
+          "input": [
+            { "type": "inline", "code": "(x) => x * 2" }
+          ],
+          "output": [0, 2, 4, 6, 8],
+          "note": "Take the first 5 transformed numbers from the generator."
+        }
+      ]
+    },
+    "Level 3": {
+      "label": "Senior Dev",
+      "starterCode": "// Compose infinite generators with a start value and transform\nexport function* solve(start, transform) {\n  let val = start;\n  while(true) {\n    yield val;\n    val = transform(val);\n  }\n}",
+      "bestPractice": "export function* solve(start, transform) { let val = start; while(true) { yield val; val = transform(val); } }",
+      "testCases": [
+        {
+          "input": [
+            1,
+            { "type": "inline", "code": "(x) => x * 2" }
+          ],
+          "output": [1, 2, 4, 8, 16],
+          "note": "Take the first 5 numbers generated from the start and transform function."
+        }
+      ]
+    }
+  }
+},
+   
     {
       "id": "fp-033",
       "title": "Async Stream Generator",
