@@ -2994,26 +2994,25 @@
               "forbidden": ["Promise", "async", "await"]
             }
           }, 
-        "Level 3": {
+      "Level 3": {
           "label": "Senior Dev",
-          "starterCode": "// Implement bind for custom monad\nexport function solve(monad, fn){\n  return monad;\n}",
-          "bestPractice": "export const solve = (monad, fn) => monad.map(fn).get();",
+          "starterCode": "// Implement bind for custom monad\nfunction solve(monad, fn) {\n  return monad;\n}",
+          "bestPractice": "function solve(monad, fn) {\n  return monad.bind(fn);\n}",
           "testCases": [
             {
               "input": [
                 {
-                  "map": "()=>solve(5)",
-                  "get": "()=>5"
+                  "bind": "x => ({ map: fn => ({ get: () => fn(x) }), bind: fn => ({ map: fn2 => ({ get: () => fn2(fn(x)) }), bind: fn2 => ({ get: () => fn2(fn(x)) }) }), get: () => 5 })",
                 },
                 "(x)=>x+2"
               ],
               "output": 7
             }
           ],
-          "validationHint": "Flatten mapped monadic result.",
+          "validationHint": "Implement bind so functions returning monads can be chained.",
           "validationRules": {
             "required": [
-              "map"
+              "bind"
             ],
             "forbidden": []
           }
