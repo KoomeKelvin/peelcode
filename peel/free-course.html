@@ -8,12 +8,96 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
 
+    .course-stats {
+  max-width: 700px;
+  margin: 2rem auto 0 auto;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  font-family: "Inter", sans-serif;
+}
+
+.badges {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.75rem;
+}
+
+.badge {
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid #38bdf8;
+  border-radius: 14px;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #f8fafc;
+  transition: all 0.2s ease;
+}
+
+.badge:hover {
+  background: rgba(56, 189, 248, 0.2);
+  transform: translateY(-2px);
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.75rem;
+}
+
+.feature {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  padding: 0.75rem 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #e5e7eb;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.feature:hover {
+  border-color: #38bdf8;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(56, 189, 248, 0.2);
+}
+
+/* Responsive adjustments */
+@media(max-width:640px){
+  .features { grid-template-columns: 1fr 1fr; gap:0.5rem; }
+  .badge { font-size:0.85rem; padding:0.5rem 1rem; }
+}
+@media(max-width:400px){
+  .features { grid-template-columns: 1fr; }
+}
+
+  </style>
 </head>
 <body>
-
+   
     <!-- Load ConvertKit JS -->
     <script async data-uid="e207987fb8" src="https://devsip.kit.com/e207987fb8/index.js"></script>
+    <!-- Badges and Features Section -->
+<div class="course-stats">
+  <div class="badges">
+    <div class="badge">✓ 10–15 min/day</div>
+    <div class="badge">✓ Code-first</div>
+    <div class="badge">✓ Production-ready</div>
+  </div>
+
+  <div class="features">
+    <div class="feature">⚡ Pure Functions</div>
+    <div class="feature">🔒 Immutability</div>
+    <div class="feature">🔗 Composition</div>
+    <div class="feature">🎯 Currying</div>
+    <div class="feature">💼 Real-World FP</div>
+  </div>
+</div>
+
 </main>
 
 </body>
