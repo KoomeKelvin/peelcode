@@ -3,22 +3,62 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free 5-Day JavaScript Functional Programming Course | Peelcode</title>
+
+  <!-- SEO Meta Tags -->
+  <title>Free JavaScript Functional Programming Course - Learn FP in 5 Days | Peelcode</title>
   <meta
     name="description"
-    content="A free 5-day JavaScript Functional Programming course by Peelcode. Learn clean, predictable, scalable JS using real-world FP patterns."
+    content="Free 5-day JavaScript Functional Programming email course. Master pure functions, immutability, composition, and real-world FP patterns. Start learning today with practical code examples."
   />
+  <meta name="keywords" content="JavaScript functional programming, FP course, pure functions, immutability, function composition, JavaScript training, free coding course, learn JavaScript FP" />
+  <meta name="author" content="Peelcode" />
+  
+  <!-- Open Graph / Social Media Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free 5-Day JavaScript Functional Programming Course" />
+  <meta property="og:description" content="Master clean, predictable JavaScript with real-world functional programming patterns. Free email course with practical lessons." />
+  <meta property="og:url" content="https://peelcode.com" />
+  
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Free JavaScript Functional Programming Course" />
+  <meta name="twitter:description" content="Learn FP in 5 days with practical, real-world code examples." />
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://peelcode.com" />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
 
+  <!-- Structured Data for SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "name": "JavaScript Functional Programming 5-Day Course",
+    "description": "Free email course teaching JavaScript functional programming with practical, real-world examples",
+    "provider": {
+      "@type": "Organization",
+      "name": "Peelcode"
+    },
+    "courseMode": "online",
+    "educationalLevel": "Intermediate",
+    "about": "JavaScript Functional Programming",
+    "teaches": "Pure functions, immutability, function composition, currying, and real-world FP patterns"
+  }
+  </script>
+
   <style>
-    * { box-sizing: border-box; margin:0; padding:0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
       min-height: 100vh;
@@ -26,14 +66,14 @@
       background: #020617;
       color: #e5e7eb;
       display: flex;
-      justify-content: center;
       align-items: center;
-      padding: 1.5rem;
+      justify-content: center;
+      padding: 1rem;
       position: relative;
-      overflow: hidden;
+      overflow-x: hidden;
     }
 
-    /* Subtle animated background grid */
+    /* Animated background grid */
     body::before {
       content: "";
       position: absolute;
@@ -44,6 +84,7 @@
       background-size: 50px 50px;
       animation: gridMove 20s linear infinite;
       pointer-events: none;
+      z-index: 0;
     }
 
     @keyframes gridMove {
@@ -52,61 +93,44 @@
     }
 
     .container {
-      max-width: 580px;
+      max-width: 640px;
       width: 100%;
       background: linear-gradient(135deg, #020617 0%, #0f172a 100%);
       border: 1px solid #1e293b;
       border-radius: 16px;
-      padding: 3rem 2.5rem;
+      padding: 2.5rem 2rem;
       box-shadow: 
-        0 0 0 1px rgba(15,23,42,0.6), 
-        0 20px 40px rgba(0,0,0,0.6),
+        0 0 0 1px rgba(15, 23, 42, 0.6),
+        0 30px 60px rgba(0, 0, 0, 0.7),
         inset 0 1px 0 rgba(148, 163, 184, 0.1);
-      opacity: 0;
-      transform: translateY(15px);
-      animation: fadeInUp 0.7s forwards ease-out;
       position: relative;
       z-index: 1;
+      opacity: 0;
+      animation: fadeInUp 0.6s forwards ease-out;
     }
 
     @keyframes fadeInUp {
       to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translateY(20px); }
     }
 
+    /* Header Section */
     .brand {
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.85rem;
-      letter-spacing: 0.08em;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
       color: #38bdf8;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.5rem;
       text-transform: uppercase;
-      display: inline-block;
-      position: relative;
-    }
-
-    .brand::after {
-      content: "";
-      position: absolute;
-      bottom: -4px;
-      left: 0;
-      width: 100%;
-      height: 2px;
-      background: linear-gradient(90deg, #38bdf8, transparent);
-      opacity: 0.5;
+      font-weight: 600;
     }
 
     h1 {
-      font-size: 2.2rem;
-      line-height: 1.2;
-      margin-bottom: 1rem;
+      font-size: 2rem;
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
       color: #f8fafc;
-    }
-
-    .subheading {
-      font-size: 1.05rem;
-      color: #cbd5e1;
-      margin-bottom: 2rem;
-      line-height: 1.6;
+      font-weight: 800;
     }
 
     .highlight {
@@ -114,137 +138,140 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
-      font-weight: 600;
+      font-weight: 800;
     }
 
-    /* Curriculum Preview Section */
-    .curriculum-preview {
+    .subheading {
+      font-size: 1rem;
+      color: #cbd5e1;
+      margin-bottom: 1.75rem;
+      line-height: 1.5;
+    }
+
+    /* What You'll Learn - Compact */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .feature {
       background: rgba(15, 23, 42, 0.6);
       border: 1px solid #1e293b;
-      border-radius: 10px;
-      padding: 1.5rem;
-      margin-bottom: 2rem;
-      backdrop-filter: blur(10px);
-    }
-
-    .curriculum-preview h3 {
-      font-size: 0.9rem;
-      color: #94a3b8;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 1rem;
-      font-family: "JetBrains Mono", monospace;
-    }
-
-    .curriculum-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.7rem;
-    }
-
-    .curriculum-item {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      font-size: 0.9rem;
+      border-radius: 8px;
+      padding: 0.75rem;
+      font-size: 0.8rem;
       color: #e2e8f0;
+      font-family: "JetBrains Mono", monospace;
       transition: all 0.2s ease;
-      padding: 0.4rem 0;
-    }
-
-    .curriculum-item:hover {
-      color: #38bdf8;
-      transform: translateX(4px);
-    }
-
-    .day-number {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.75rem;
-      color: #38bdf8;
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      border-radius: 6px;
-      padding: 0.25rem 0.5rem;
-      min-width: 55px;
       text-align: center;
-      font-weight: 600;
     }
 
-    .lesson-title {
-      flex: 1;
+    .feature:hover {
+      border-color: #38bdf8;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.2);
     }
 
-    .form-section {
-      margin-top: 2rem;
+    .feature-icon {
+      font-size: 1.2rem;
+      margin-bottom: 0.25rem;
+      display: block;
     }
 
-    .form-section h2 {
-      font-size: 1.25rem;
-      font-weight: 600;
-      margin-bottom: 0.5rem;
-      color: #e2e8f0;
-    }
-
-    .form-subtitle {
-      font-size: 0.85rem;
-      color: #94a3b8;
+    /* CTA Section - MOST PROMINENT */
+    .cta-section {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12) 0%, rgba(14, 165, 233, 0.08) 100%);
+      border: 3px solid #38bdf8;
+      border-radius: 14px;
+      padding: 2rem 1.75rem;
       margin-bottom: 1rem;
+      box-shadow: 
+        0 0 50px rgba(56, 189, 248, 0.25),
+        inset 0 1px 0 rgba(148, 163, 184, 0.1);
+      animation: ctaPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes ctaPulse {
+      0%, 100% { box-shadow: 0 0 50px rgba(56, 189, 248, 0.25), inset 0 1px 0 rgba(148, 163, 184, 0.1); }
+      50% { box-shadow: 0 0 60px rgba(56, 189, 248, 0.35), inset 0 1px 0 rgba(148, 163, 184, 0.1); }
+    }
+
+    .cta-section h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #f8fafc;
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .cta-subtitle {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      text-align: center;
+      margin-bottom: 1.25rem;
       font-family: "JetBrains Mono", monospace;
     }
 
+    /* Form Styles */
     .formkit-form {
       display: flex;
       flex-direction: column;
-      gap: 0.8rem;
-      margin-top: 0.75rem;
+      gap: 0.85rem;
     }
 
     .formkit-input {
-      padding: 0.95rem 1rem;
-      font-size: 0.95rem;
-      border-radius: 8px;
-      border: 1px solid #1e293b;
-      background: rgba(2, 6, 23, 0.8);
+      padding: 1.1rem 1.25rem;
+      font-size: 1rem;
+      border-radius: 10px;
+      border: 2px solid #334155;
+      background: #020617;
       color: #f8fafc;
       outline: none;
       font-family: "JetBrains Mono", monospace;
-      transition: all 0.3s ease;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      text-align: center;
+      font-weight: 500;
     }
 
-    .formkit-input::placeholder { 
-      color: #64748b; 
+    .formkit-input::placeholder {
+      color: #64748b;
+      font-weight: 400;
     }
 
     .formkit-input:focus {
       border-color: #38bdf8;
       box-shadow: 
-        0 0 0 3px rgba(56,189,248,0.15),
-        0 0 20px rgba(56,189,248,0.2);
-      background: #020617;
-      transform: translateY(-1px);
+        0 0 0 4px rgba(56, 189, 248, 0.25),
+        0 0 30px rgba(56, 189, 248, 0.3);
+      background: #0a0f1e;
+      transform: scale(1.02);
     }
 
     .formkit-submit {
-      margin-top: 0.6rem;
-      padding: 1rem;
-      font-size: 0.95rem;
-      font-weight: 600;
-      border-radius: 8px;
-      border: 1px solid #38bdf8;
+      padding: 1.25rem 1.5rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border-radius: 10px;
+      border: none;
       cursor: pointer;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.1) 0%, rgba(14, 165, 233, 0.1) 100%);
-      color: #38bdf8;
+      background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
+      color: #020617;
+      font-family: "JetBrains Mono", monospace;
       transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 
+        0 6px 24px rgba(56, 189, 248, 0.4),
+        0 0 40px rgba(56, 189, 248, 0.25);
       position: relative;
       overflow: hidden;
-      font-family: "JetBrains Mono", monospace;
     }
 
     .formkit-submit::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
       opacity: 0;
       transition: opacity 0.3s ease;
     }
@@ -255,148 +282,171 @@
     }
 
     .formkit-submit:hover {
-      transform: translateY(-2px);
+      transform: translateY(-3px) scale(1.02);
       box-shadow: 
-        0 0 30px rgba(56,189,248,0.4),
-        0 10px 20px rgba(0,0,0,0.3);
+        0 8px 32px rgba(56, 189, 248, 0.5),
+        0 0 60px rgba(56, 189, 248, 0.35);
     }
 
     .formkit-submit:hover::before {
       opacity: 1;
     }
 
-    .formkit-submit:hover {
-      color: #020617;
-      border-color: #0ea5e9;
-    }
-
     .formkit-submit:active {
-      transform: translateY(0);
+      transform: translateY(-1px) scale(1.01);
     }
 
     .formkit-alert-success {
       display: none;
-      margin-top: 1rem;
+      margin-top: 0.75rem;
       padding: 1rem;
-      background: rgba(34, 197, 94, 0.1);
-      border: 1px solid rgba(34, 197, 94, 0.3);
+      background: rgba(34, 197, 94, 0.15);
+      border: 2px solid rgba(34, 197, 94, 0.4);
       border-radius: 8px;
       font-size: 0.9rem;
       color: #22c55e;
       font-family: "JetBrains Mono", monospace;
+      text-align: center;
+      font-weight: 600;
     }
 
-    .microcopy {
-      margin-top: 0.5rem;
+    .privacy-note {
+      margin-top: 0.75rem;
       font-size: 0.75rem;
       color: #64748b;
-      font-family: "JetBrains Mono", monospace;
       text-align: center;
+      font-family: "JetBrains Mono", monospace;
     }
 
     /* Trust Badges */
     .trust-badges {
       display: flex;
-      gap: 1.5rem;
-      margin-top: 1.5rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid #1e293b;
-      flex-wrap: wrap;
       justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      padding-top: 0.75rem;
     }
 
     .badge {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
-      font-size: 0.8rem;
+      gap: 0.4rem;
+      font-size: 0.75rem;
       color: #94a3b8;
       font-family: "JetBrains Mono", monospace;
     }
 
     .badge-icon {
-      width: 16px;
-      height: 16px;
-      color: #38bdf8;
+      color: #22c55e;
+      font-size: 0.9rem;
     }
 
-    .note {
-      margin-top: 1.25rem;
-      font-size: 0.8rem;
-      color: #64748b;
-      font-family: "JetBrains Mono", monospace;
-      text-align: center;
+    /* Responsive Design */
+    @media (max-width: 640px) {
+      .container {
+        padding: 2rem 1.5rem;
+      }
+
+      h1 {
+        font-size: 1.65rem;
+      }
+
+      .subheading {
+        font-size: 0.95rem;
+      }
+
+      .features {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.6rem;
+      }
+
+      .feature {
+        font-size: 0.75rem;
+        padding: 0.65rem;
+      }
+
+      .cta-section {
+        padding: 1.5rem 1.25rem;
+      }
+
+      .cta-section h2 {
+        font-size: 1.2rem;
+      }
+
+      .formkit-input {
+        font-size: 16px; /* Prevents iOS zoom */
+        padding: 1rem;
+      }
+
+      .formkit-submit {
+        font-size: 1rem;
+        padding: 1.1rem;
+      }
+
+      .trust-badges {
+        gap: 1rem;
+      }
+
+      .badge {
+        font-size: 0.7rem;
+      }
     }
 
-    /* Creator badge */
-    .creator {
-      margin-top: 2rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid #1e293b;
-      text-align: center;
-      font-size: 0.85rem;
-      color: #94a3b8;
-      font-family: "JetBrains Mono", monospace;
-    }
+    @media (max-width: 400px) {
+      h1 {
+        font-size: 1.5rem;
+      }
 
-    .creator strong {
-      color: #e2e8f0;
-      font-weight: 600;
-    }
-
-    @media (max-width: 480px) {
-      h1 { font-size: 1.85rem; }
-      .container { padding: 2.25rem 1.5rem; }
-      .curriculum-preview { padding: 1.25rem; }
-      .trust-badges { gap: 1rem; }
-      .badge { font-size: 0.75rem; }
+      .features {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
 
   <main class="container">
+    <!-- Header -->
     <div class="brand">Peelcode</div>
-
-    <h1>Master <span class="highlight">JavaScript Functional Programming</span> in 5 Days</h1>
+    
+    <h1>
+      Master <span class="highlight">JavaScript Functional Programming</span> in Just 5 Days
+    </h1>
 
     <p class="subheading">
-      Learn how to write <span class="highlight">clean, predictable, scalable</span> JavaScript using
-      real-world functional programming patterns — no fluff, just code.
+      Write <strong>clean, predictable, scalable</strong> JavaScript code using battle-tested functional programming patterns. No fluff—just practical, real-world code you can use today.
     </p>
 
-    <!-- Curriculum Preview -->
-    <div class="curriculum-preview">
-      <h3>What You'll Learn</h3>
-      <div class="curriculum-list">
-        <div class="curriculum-item">
-          <span class="day-number">Day 1</span>
-          <span class="lesson-title">Pure Functions & Immutability</span>
-        </div>
-        <div class="curriculum-item">
-          <span class="day-number">Day 2</span>
-          <span class="lesson-title">Function Composition Patterns</span>
-        </div>
-        <div class="curriculum-item">
-          <span class="day-number">Day 3</span>
-          <span class="lesson-title">Higher-Order Functions</span>
-        </div>
-        <div class="curriculum-item">
-          <span class="day-number">Day 4</span>
-          <span class="lesson-title">Currying & Partial Application</span>
-        </div>
-        <div class="curriculum-item">
-          <span class="day-number">Day 5</span>
-          <span class="lesson-title">Real-World FP in Production</span>
-        </div>
+    <!-- Compact Features Grid -->
+    <div class="features">
+      <div class="feature">
+        <span class="feature-icon">⚡</span>
+        Pure Functions
+      </div>
+      <div class="feature">
+        <span class="feature-icon">🔒</span>
+        Immutability
+      </div>
+      <div class="feature">
+        <span class="feature-icon">🔗</span>
+        Composition
+      </div>
+      <div class="feature">
+        <span class="feature-icon">🎯</span>
+        Currying
+      </div>
+      <div class="feature">
+        <span class="feature-icon">💼</span>
+        Real-World FP
       </div>
     </div>
 
-    <section class="form-section">
-      <h2>Get Instant Access (Free)</h2>
-      <p class="form-subtitle">→ First lesson arrives in your inbox immediately</p>
+    <!-- CTA Section - MOST PROMINENT -->
+    <section class="cta-section">
+      <h2>🚀 Start Learning Now (100% Free)</h2>
+      <p class="cta-subtitle">→ First lesson lands in your inbox in 60 seconds</p>
 
-      <!-- ConvertKit Inline Form -->
+      <!-- ConvertKit Form -->
       <form
         action="https://app.kit.com/forms/9001517/subscriptions"
         method="post"
@@ -409,20 +459,22 @@
         <input
           type="email"
           name="email_address"
-          placeholder="you@devmail.com"
+          placeholder="Enter your email address"
           required
           class="formkit-input"
+          aria-label="Email address"
         />
 
         <button type="submit" class="formkit-submit">
-          <span>Start the 5-Day Course →</span>
+          <span>Get Instant Access →</span>
         </button>
 
         <div class="formkit-alert formkit-alert-success">
-          ✓ Check your email. Your first lesson is waiting.
+          ✓ Success! Check your email—your first lesson is waiting.
         </div>
-        <div class="microcopy">
-          No spam • Unsubscribe anytime • No credit card required
+
+        <div class="privacy-note">
+          🔒 No spam • Cancel anytime • No credit card required
         </div>
       </form>
     </section>
@@ -430,28 +482,17 @@
     <!-- Trust Badges -->
     <div class="trust-badges">
       <div class="badge">
-        <svg class="badge-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-        </svg>
+        <span class="badge-icon">✓</span>
         <span>10–15 min/day</span>
       </div>
       <div class="badge">
-        <svg class="badge-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
-        </svg>
-        <span>Code-first lessons</span>
+        <span class="badge-icon">✓</span>
+        <span>Code-first</span>
       </div>
       <div class="badge">
-        <svg class="badge-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-        </svg>
+        <span class="badge-icon">✓</span>
         <span>Production-ready</span>
       </div>
-    </div>
-
-    <!-- Creator Credit (Replace with your actual info) -->
-    <div class="creator">
-      Created by <strong>Kelvin Koome</strong> • creator of peelcode
     </div>
   </main>
 
