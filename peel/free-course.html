@@ -3,52 +3,88 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free JavaScript Functional Programming 5-Day Course - Peelcode</title>
-  <meta name="description" content="Master predictable, scalable JavaScript in 5 days. Learn Functional Programming with practical examples, pure functions, immutability, and real-world patterns. Free 5-day email course." />
+  <title>Free JavaScript Functional Programming 5-Day Course – Peelcode</title>
+
+  <!-- SEO -->
+  <meta name="description" content="Master predictable, scalable JavaScript in 5 days. Learn functional programming with pure functions, immutability, and real-world patterns. Free 5-day email course." />
   <meta name="keywords" content="JavaScript Functional Programming, FP course, pure functions, immutability, composition, currying, free JavaScript course" />
   <meta name="author" content="Peelcode" />
 
-  <!-- Open Graph / Social -->
+  <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Free JavaScript Functional Programming 5-Day Course" />
-  <meta property="og:description" content="Master predictable, scalable JavaScript in 5 days. Free email course with real-world FP examples." />
+  <meta property="og:description" content="Build predictable, scalable JavaScript in 5 days with practical functional programming patterns." />
   <meta property="og:image" content="https://peelcode.com/fp-course-banner.png" />
   <meta property="og:url" content="https://peelcode.com/free-course" />
   <meta name="twitter:card" content="summary_large_image" />
 
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
   <style>
-        .course-stats {
-      max-width: 700px;
-      margin: 2rem auto 0 auto;
-      padding: 1.5rem 1rem;
-      text-align: center;
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
       font-family: "Inter", sans-serif;
+      background: #ffffff;
+      color: #0f172a;
+      line-height: 1.6;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 4rem 1.25rem 5rem;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+      font-weight: 500;
+      color: #334155;
+      max-width: 700px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .course-stats {
+      max-width: 700px;
+      margin: 0 auto 2.5rem;
+      padding: 1.5rem 1rem;
     }
 
     .badges {
       display: flex;
       justify-content: center;
-      gap: 1.5rem;
+      gap: 1.25rem;
       flex-wrap: wrap;
       margin-bottom: 1.75rem;
     }
 
     .badge {
-      background: #e0f7ff; /* light blue background for white page */
+      background: #e0f7ff;
       border: 1px solid #38bdf8;
-      border-radius: 14px;
-      padding: 0.6rem 1.2rem;
-      font-size: 0.95rem;
+      border-radius: 999px;
+      padding: 0.55rem 1.1rem;
+      font-size: 0.9rem;
       font-weight: 600;
-      color: #0f172a; /* dark text for contrast */
+      color: #0f172a;
       transition: all 0.2s ease;
     }
 
     .badge:hover {
-      background: #b0e5ff; /* slightly darker on hover */
+      background: #b0e5ff;
       transform: translateY(-2px);
     }
 
@@ -59,55 +95,77 @@
     }
 
     .feature {
-      background: #f0f9ff; /* very light blue block */
+      background: #f0f9ff;
       border: 1px solid #c0e7ff;
       border-radius: 12px;
       padding: 0.75rem 0.5rem;
       font-size: 0.9rem;
       font-weight: 500;
-      color: #0f172a; /* dark text */
-      text-align: center;
+      color: #0f172a;
       transition: all 0.2s ease;
     }
 
     .feature:hover {
       border-color: #38bdf8;
       transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.2);
+      box-shadow: 0 6px 16px rgba(56, 189, 248, 0.2);
     }
 
-    /* Responsive adjustments */
-    @media(max-width:640px){
-      .features { grid-template-columns: 1fr 1fr; gap:0.5rem; }
-      .badge { font-size:0.85rem; padding:0.5rem 1rem; }
-    }
-    @media(max-width:400px){
-      .features { grid-template-columns: 1fr; }
+    .cta-text {
+      max-width: 620px;
+      margin: 2.25rem auto 1.75rem;
+      font-size: 1rem;
+      color: #334155;
     }
 
+    @media (max-width: 640px) {
+      .badge {
+        font-size: 0.85rem;
+        padding: 0.45rem 0.9rem;
+      }
+
+      .features {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .features {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
+
 <body>
-<h2>Master JavaScript Functional Programming in Just 5 Days</h2>
-<h3>Build predictable, scalable JavaScript using real-world FP patterns — no theory overload, 100% practical</h3>
-    <!-- Badges and Features Section -->
-<div class="course-stats">
-  <div class="badges">
-    <div class="badge">✓ 10–15 min/day</div>
-    <div class="badge">✓ Code-first</div>
-    <div class="badge">✓ Production-ready</div>
-  </div>
+  <main>
+    <h1>Master JavaScript Functional Programming in Just 5 Days</h1>
+    <h2>
+      Build predictable, scalable JavaScript using real-world functional programming patterns — no theory overload, 100% practical.
+    </h2>
 
-  <div class="features">
-    <div class="feature">⚡ Pure Functions</div>
-    <div class="feature">🔒 Immutability</div>
-    <div class="feature">🔗 Composition</div>
-    <div class="feature">🎯 Currying</div>
-    <div class="feature">💼 Real-World FP</div>
-  </div>
-</div>
+    <div class="course-stats">
+      <div class="badges">
+        <div class="badge">✓ 10–15 min/day</div>
+        <div class="badge">✓ Code-first</div>
+        <div class="badge">✓ Production-ready</div>
+      </div>
 
-</main>
- <script async data-uid="f7908c83bf" src="https://devsip.kit.com/f7908c83bf/index.js"></script>
+      <div class="features">
+        <div class="feature">⚡ Pure Functions</div>
+        <div class="feature">🔒 Immutability</div>
+        <div class="feature">🔗 Composition</div>
+        <div class="feature">🎯 Currying</div>
+        <div class="feature">💼 Real-World FP</div>
+      </div>
+    </div>
+
+    <p class="cta-text">
+      Built for busy developers, this short daily course helps you write cleaner, more predictable JavaScript you can confidently use in real projects.
+    </p>
+
+    <!-- ConvertKit Form -->
+    <script async data-uid="f7908c83bf" src="https://devsip.kit.com/f7908c83bf/index.js"></script>
+  </main>
 </body>
 </html>
