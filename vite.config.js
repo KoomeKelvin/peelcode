@@ -26,7 +26,7 @@ export default defineConfig({
         main: resolve(__dirname, 'index.html'),
         closure: resolve(__dirname, 'peel/closure/index.html'),
          functional: resolve(__dirname, 'peel/functional-programming/index.html'),
-         freecourse: resolve(__dirname, 'peel/free-course.html')
+         freecourse: resolve(__dirname, 'peel/spendgauge.html')
       },
     },
   },
