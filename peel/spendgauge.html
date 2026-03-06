@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpendGauge – Take Control of Your Money</title>
+
+  <!-- SEO -->
+  <meta name="description" content="SpendGauge helps you plan budgets, track expenses, and know how much you can safely spend. Join our free early access waitlist today!" />
+  <meta name="keywords" content="budget tracker, expense tracker, personal finance, safe to spend, budgeting app, money management, early access, free MVP" />
+  <meta name="author" content="SpendGauge" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Inter', sans-serif; background: #f8fafc; color: #0f172a; line-height: 1.6; }
+    main { max-width: 900px; margin: 0 auto; padding: 4rem 1.5rem 6rem; text-align: center; }
+
+    h1 { font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 800; margin-bottom: 0.75rem; letter-spacing: -0.02em; }
+    h2 { font-size: clamp(1.1rem, 2.5vw, 1.35rem); font-weight: 500; color: #334155; max-width: 700px; margin: 0 auto 2rem; }
+
+    .highlight { color: #14b8a6; font-weight: 700; }
+
+    .app-stats { max-width: 700px; margin: 0 auto 3rem; padding: 2rem 1rem; border-radius: 16px; background: #ffffff; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+    .badges { display: flex; justify-content: center; gap: 1.25rem; flex-wrap: wrap; margin-bottom: 2rem; }
+    .badge { background: #e0fdf4; border: 1px solid #14b8a6; border-radius: 999px; padding: 0.55rem 1.2rem; font-size: 0.95rem; font-weight: 600; color: #0f172a; transition: all 0.2s ease; }
+    .badge:hover { background: #a7f0e4; transform: translateY(-2px); }
+
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.85rem; }
+    .feature { background: #ecfdf5; border: 1px solid #a7f0e4; border-radius: 12px; padding: 0.75rem 0.5rem; font-size: 0.95rem; font-weight: 500; color: #0f172a; transition: all 0.2s ease; }
+    .feature:hover { border-color: #14b8a6; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(20,184,166,0.15); }
+
+    .cta-text { max-width: 620px; margin: 2.5rem auto 2rem; font-size: 1rem; color: #334155; }
+
+    .form-container { display: flex; justify-content: center; margin-top: 2rem; }
+    .formkit-form { display: flex; flex-direction: column; align-items: center; gap: 1rem; max-width: 480px; width: 100%; }
+    .formkit-input { width: 100%; padding: 12px 16px; font-size: 1rem; border: 1px solid #cbd5e1; border-radius: 8px; outline: none; transition: all 0.2s; }
+    .formkit-input:focus { border-color: #14b8a6; box-shadow: 0 0 0 3px rgba(20,184,166,0.2); }
+    .formkit-submit { background: #14b8a6; color: #fff; font-weight: 600; padding: 12px 24px; font-size: 1rem; border-radius: 8px; cursor: pointer; transition: all 0.2s ease; border: none; }
+    .formkit-submit:hover { background: #0e8075; transform: translateY(-1px); box-shadow: 0 6px 12px rgba(20,184,166,0.3); }
+
+    @media (max-width: 640px) { .features { grid-template-columns: 1fr 1fr; } .badge { font-size: 0.85rem; padding: 0.45rem 1rem; } }
+    @media (max-width: 400px) { .features { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+   <h1>
+Know exactly how much money you can safely spend - before you spend it.
+<span class="highlight">SpendGauge</span> makes it simple.
+</h1>
+    <h2>Plan budgets, track expenses, and always stay in control of your money.
+Join our <span class="highlight">free early access MVP</span> and be the first to try SpendGauge.</h2>
+
+    <div class="app-stats">
+      <div class="badges">
+        <div class="badge">✓ Free Early Access</div>
+        <div class="badge">✓ Budget Planning</div>
+        <div class="badge">✓ Expense Tracking</div>
+        <div class="badge">✓ Safe-to-Spend Amount</div>
+      </div>
+
+      <div class="features">
+        <div class="feature">📊 Visual Dashboard (MVP)</div>
+        <div class="feature">📈 Smart Insights & Forecasts (Future)</div>
+        <div class="feature">⚡ Quick & Easy to Use</div>
+      </div>
+    </div>
+
+    <p class="cta-text">
+      SpendGauge is built for anyone who wants to take control of their finances without feeling overwhelmed. 
+      See where your money goes, set budgets that work for you, and get alerts before you overspend. 
+      Our MVP is <strong>completely free</strong> — no credit card required.
+    </p>
+
+    <div class="form-container">
+      <form action="https://app.kit.com/forms/9027133/subscriptions" class="formkit-form" method="post">
+        <input class="formkit-input" type="email" name="email_address" placeholder="Your email address" required />
+        <button class="formkit-submit" type="submit">Join Early Access</button>
+        <p style="font-size:0.85rem; color:#64748b;">No spam. Early access only.</p>
+      </form>
+    </div>
+
+    <p style="margin-top:2rem; font-size:0.9rem; color:#64748b;">
+      Share SpendGauge with your friends and grow your financial control together!
+    </p>
+  </main>
+
+  <script src="https://f.convertkit.com/ckjs/ck.5.js"></script>
+</body>
+</html>
